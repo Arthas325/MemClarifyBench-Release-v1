@@ -1,0 +1,100 @@
+﻿// 路径：src/main/java/com/example/payment/retry/PaymentRetryService.java
+// 仓库快照：payment-service-2026.10.18；以下为脱敏片段
+
+public class PaymentRetryService {
+    private static final int MAX_ATTEMPTS = 3;
+    private static final Duration BASE_BACKOFF = Duration.ofMillis(250);
+
+    private final PaymentGateway gateway;
+    private final PaymentAttemptRepository attemptRepository;
+    private final IdempotencyStore idempotencyStore;
+
+    public PaymentRetryService(PaymentGateway gateway,
+                               PaymentAttemptRepository attemptRepository,
+                               IdempotencyStore idempotencyStore) {
+        this.gateway = gateway;
+        this.attemptRepository = attemptRepository;
+        this.idempotencyStore = idempotencyStore;
+    }
+
+    public PaymentResult pay(PaymentCommand command) {
+        String key = command.requestId();
+        PaymentAttempt existing = attemptRepository.findLatestByRequestKey(key);
+        if (existing != null && existing.status() == AttemptStatus.SUCCESS) {
+            return PaymentResult.replayed(existing.externalTradeNo());
+        }
+
+        RuntimeException lastError = null;
+        for (int attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+            PaymentAttempt record = attemptRepository.start(key, command.paymentRequestId(), attempt);
+            try {
+                GatewayResponse response = gateway.charge(command, key);
+                if (response.approved()) {
+                    attemptRepository.markSuccess(record.id(), response.externalTradeNo());
+                    idempotencyStore.put(command.paymentRequestId(), response.externalTradeNo());
+                    return PaymentResult.approved(response.externalTradeNo());
+                }
+                attemptRepository.markFailed(record.id(), response.code(), response.message());
+                throw new PaymentRejectedException(response.code(), response.message());
+            } catch (PaymentTimeoutException | GatewayBusyException retryable) {
+                attemptRepository.markRetryable(record.id(), retryable.code());
+                lastError = retryable;
+                if (attempt < MAX_ATTEMPTS) {
+                    sleep(BASE_BACKOFF.multipliedBy(attempt));
+                }
+            } catch (PaymentRejectedException terminal) {
+                lastError = terminal;
+                break;
+            }
+        }
+
+        throw new PaymentFinalFailureException("payment retry exhausted", lastError);
+    }
+
+    private void sleep(Duration duration) {
+        try {
+            Thread.sleep(duration.toMillis());
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+            throw new PaymentFinalFailureException("retry interrupted", interrupted);
+        }
+    }
+}
+
+// 路径：src/main/java/com/example/payment/gateway/PaymentGateway.java
+public interface PaymentGateway {
+    GatewayResponse charge(PaymentCommand command, String idempotencyKey)
+        throws PaymentTimeoutException, GatewayBusyException, PaymentRejectedException;
+}
+
+// 路径：src/main/java/com/example/payment/retry/PaymentAttemptRepository.java
+public interface PaymentAttemptRepository {
+    PaymentAttempt start(String requestKey, String paymentRequestId, int attemptNo);
+    PaymentAttempt findLatestByRequestKey(String requestKey);
+    Optional<PaymentAttempt> findByExternalTradeNo(String externalTradeNo);
+    void markRetryable(long attemptId, String errorCode);
+    void markFailed(long attemptId, String errorCode, String errorMessage);
+    void markSuccess(long attemptId, String externalTradeNo);
+}
+
+// 路径：src/main/java/com/example/payment/retry/IdempotencyStore.java
+public interface IdempotencyStore {
+    Optional<String> get(String paymentRequestId);
+    void put(String paymentRequestId, String externalTradeNo);
+}
+
+// 路径：src/main/java/com/example/payment/retry/PaymentCommand.java
+public record PaymentCommand(
+    String requestId,
+    String paymentRequestId,
+    String merchantId,
+    long amountMinor,
+    String currency,
+    String channel,
+    Map<String, String> attributes
+) {}
+
+// 当前数据库约束摘录
+// payment_attempt 唯一索引：ux_payment_attempt_request_attempt (request_key, attempt_no)
+// external_trade_no 上有普通索引，没有唯一约束
+// payment_request_id 在应用层写入幂等缓存，缓存 key 前缀为 payreq:

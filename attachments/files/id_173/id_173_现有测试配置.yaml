@@ -1,0 +1,31 @@
+project: orders-web
+test_runner: jest
+config_file: jest.config.js
+environment: jsdom
+test_match:
+  - "<rootDir>/src/**/*.test.{ts,tsx}"
+module_name_mapper:
+  "\\.(css|less)$": "identity-obj-proxy"
+setup_files:
+  - "<rootDir>/src/test/setupTests.ts"
+coverage_threshold:
+  branches: 55
+  functions: 55
+  lines: 60
+  statements: 60
+scripts:
+  test: jest --watchAll=false
+  test:coverage: jest --watchAll=false --coverage
+current_order_tests:
+  - file: src/pages/Orders/OrdersPage.test.tsx
+    cases:
+      - "renders first page from /orders"
+      - "loads next page when page query parameter changes"
+      - "shows empty state when API returns zero rows"
+  - file: src/pages/Orders/filterState.test.ts
+    cases:
+      - "parses all four filters from URLSearchParams"
+      - "uses empty string when a filter is absent"
+notes:
+  - "repository snapshot contains no Playwright or Cypress configuration"
+  - "Jest module mapper for SVG files is declared in jest.config.js, omitted here"

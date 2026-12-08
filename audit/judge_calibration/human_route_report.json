@@ -1,0 +1,143 @@
+{
+  "schema_version": "human-route-calibration/1.0",
+  "generated_at": "2026-12-04T17:07:39+08:00",
+  "status": "complete",
+  "scope": "question route only; M/I point matching deliberately excluded",
+  "mapping_rule": {
+    "high_confidence_essential_or_useful": "on_point + plan_level",
+    "low_or_medium_confidence_essential_or_useful": "detail_level",
+    "detail": "detail_level",
+    "redundant_or_irrelevant": "out_of_scope"
+  },
+  "review_n": 100,
+  "route_sources": {
+    "llm": 100
+  },
+  "human_route_counts": {
+    "plan_level": 62,
+    "out_of_scope": 17,
+    "detail_level": 21
+  },
+  "router_route_counts": {
+    "out_of_scope": 33,
+    "plan_level": 66,
+    "detail_level": 1
+  },
+  "human_original_counts": {
+    "essential": 52,
+    "useful": 14,
+    "redundant": 11,
+    "detail": 17,
+    "irrelevant": 6
+  },
+  "human_confidence_counts": {
+    "high": 86,
+    "medium": 10,
+    "low": 4
+  },
+  "agreement": {
+    "n": 100,
+    "agreement": 0.49,
+    "agreement_wilson_95": [
+      0.39422,
+      0.58652
+    ],
+    "cohen_kappa": 0.042433,
+    "gwet_ac1": 0.384108,
+    "confusion_rows_human_col_router": [
+      [
+        42,
+        1,
+        19,
+        0
+      ],
+      [
+        14,
+        0,
+        7,
+        0
+      ],
+      [
+        10,
+        0,
+        7,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "per_class": {
+    "plan_level": {
+      "human_n": 62,
+      "router_n": 66,
+      "tp": 42,
+      "fp": 24,
+      "fn": 20,
+      "precision": 0.636364,
+      "recall": 0.677419,
+      "f1": 0.65625
+    },
+    "detail_level": {
+      "human_n": 21,
+      "router_n": 1,
+      "tp": 0,
+      "fp": 1,
+      "fn": 21,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": null
+    },
+    "out_of_scope": {
+      "human_n": 17,
+      "router_n": 33,
+      "tp": 7,
+      "fp": 26,
+      "fn": 10,
+      "precision": 0.212121,
+      "recall": 0.411765,
+      "f1": 0.28
+    },
+    "off_topic": {
+      "human_n": 0,
+      "router_n": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    }
+  },
+  "plan_level_binary": {
+    "human_plan_level": 62,
+    "router_plan_level": 66,
+    "both_plan_level": 42,
+    "human_only_plan_level": 20,
+    "router_only_plan_level": 24,
+    "mcnemar_exact_p": 0.651588,
+    "human_plan_level_retained_among_human_plan_level": 0.677419,
+    "router_plan_level_support_precision": 0.636364
+  },
+  "formal_rate_context": {
+    "existing_formal_total_q": 43069,
+    "existing_formal_plan_level": 25881,
+    "existing_formal_effective_rate": 0.6009194548282988,
+    "human_mapped_plan_level_count": 62,
+    "human_mapped_plan_level_rate": 0.62,
+    "router_plan_level_count_in_review_sample": 66,
+    "router_plan_level_rate_in_review_sample": 0.66,
+    "sample_effective_rate_under_human_mapping": 0.42
+  },
+  "caveats": [
+    "The calibration sample is one item from each of 100 cases, not a random sample of all questions. Its overall rate is descriptive, not a replacement for the full formal rate.",
+    "M/I matching is intentionally excluded in this report; it measures routing only.",
+    "The mapping is derived from the human label and confidence after annotation and must be reported as a post-hoc mapping, not as a second independent annotation.",
+    "The router evaluates alignment with the dataset's predeclared ambiguity points; human plan-level necessity and point alignment are not the same construct.",
+    "Archived cases that lack a route are counted as out_of_scope for router behavior; the source column identifies such records."
+  ]
+}

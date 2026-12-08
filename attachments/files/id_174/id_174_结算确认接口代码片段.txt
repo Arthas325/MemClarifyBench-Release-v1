@@ -1,0 +1,71 @@
+﻿// SettlementController.java
+@PostMapping("/api/v1/settlement/confirm")
+public ResponseEntity<SettlementResponse> confirm(
+        @RequestHeader("X-Request-Id") String requestId,
+        @Valid @RequestBody SettlementConfirmRequest request) {
+    return ResponseEntity.ok(settlementService.confirm(requestId, request));
+}
+
+// SettlementService.java（节选）
+@Transactional
+public SettlementResponse confirm(String requestId, SettlementConfirmRequest request) {
+    authGateway.validate(request.serviceCredential());
+
+    SettlementRecord existing = repository.findByRequestId(requestId);
+    if (existing != null) {
+        return SettlementResponse.duplicate(existing);
+    }
+
+    SettlementRecord locked = repository.lockByMerchant(request.merchantId());
+    long sequence = sequenceClient.next("SETTLE");
+    SettlementRecord created = repository.insertPending(requestId, request, sequence);
+    auditWriter.write(requestId, created.id(), "CREATED");
+    return SettlementResponse.created(created);
+}
+
+// SettlementRepository.java（节选）
+@Repository
+public class SettlementRepository {
+    private final JdbcTemplate jdbcTemplate;
+
+    public SettlementRecord lockByMerchant(String merchantId) {
+        return jdbcTemplate.queryForObject(
+            "select id, merchant_id, version, status from settlement_account where merchant_id = ? for update",
+            settlementRowMapper,
+            merchantId
+        );
+    }
+
+    public SettlementRecord insertPending(String requestId,
+                                          SettlementConfirmRequest request,
+                                          long sequence) {
+        jdbcTemplate.update(
+            "insert into settlement_record(request_id, merchant_id, amount, status, seq) values (?, ?, ?, 'PENDING', ?)",
+            requestId, request.merchantId(), request.amount(), sequence
+        );
+        return findByRequestId(requestId);
+    }
+}
+
+// AuthGateway.java（节选）
+public void validate(ServiceCredential credential) {
+    try {
+        AuthResponse response = restClient.post()
+            .uri(authProperties.getBaseUrl() + "/internal/validate")
+            .body(credential)
+            .retrieve()
+            .body(AuthResponse.class);
+        if (response == null || !response.valid()) {
+            throw new AuthRejectedException("credential rejected");
+        }
+    } catch (ResourceAccessException error) {
+        throw new AuthUnavailableException("auth service did not answer before deadline", error);
+    }
+}
+
+// 错误处理映射（节选）
+@ExceptionHandler({CannotGetJdbcConnectionException.class, AuthUnavailableException.class})
+public ResponseEntity<ApiError> handleUnavailable(Exception error) {
+    return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+        .body(ApiError.of("DEPENDENCY_UNAVAILABLE"));
+}

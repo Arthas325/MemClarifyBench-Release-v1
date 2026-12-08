@@ -1,0 +1,81 @@
+﻿// 文件：src/pages/Orders/OrdersPage.tsx（仓库快照 2026-10-18）
+import { useEffect, useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { fetchOrders } from "../../api/orders";
+import { parseOrderFilters } from "./filterState";
+import type { OrderFilters, OrderPage } from "./types";
+
+export function OrdersPage() {
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const filters = parseOrderFilters(searchParams);
+  const pageFromUrl = Number(searchParams.get("page") ?? "1");
+  const [result, setResult] = useState<OrderPage | null>(null);
+
+  useEffect(() => {
+    fetchOrders({ ...filters, page: pageFromUrl, pageSize: 20 })
+      .then(setResult)
+      .catch((error) => setResult({ items: [], total: 0, error: String(error) }));
+  }, [filters.status, filters.keyword, filters.from, filters.to, pageFromUrl]);
+
+  function goToPage(page: number) {
+    const next = new URLSearchParams();
+    next.set("page", String(page));
+    navigate(`/orders?${next.toString()}`);
+  }
+
+  return (
+    <section>
+      <OrderFilterPanel initialValue={filters} />
+      <OrderTable rows={result?.items ?? []} />
+      <Pagination
+        page={pageFromUrl}
+        total={result?.total ?? 0}
+        pageSize={20}
+        onChange={goToPage}
+      />
+    </section>
+  );
+}
+
+// 文件：src/pages/Orders/filterState.ts
+export function parseOrderFilters(params: URLSearchParams): OrderFilters {
+  return {
+    status: params.get("status") ?? "",
+    keyword: params.get("keyword") ?? "",
+    from: params.get("from") ?? "",
+    to: params.get("to") ?? "",
+  };
+}
+
+// 文件：src/api/orders.ts
+export async function fetchOrders(input: OrderFilters & { page: number; pageSize: number }) {
+  const query = new URLSearchParams({
+    page: String(input.page),
+    pageSize: String(input.pageSize),
+  });
+  if (input.status) query.set("status", input.status);
+  if (input.keyword) query.set("keyword", input.keyword);
+  if (input.from) query.set("from", input.from);
+  if (input.to) query.set("to", input.to);
+
+  const response = await fetch(`/api/orders?${query.toString()}`);
+  if (!response.ok) throw new Error(`orders request failed: ${response.status}`);
+  return response.json();
+}
+
+// 文件：package.json 中相关依赖（节选）
+{
+  "dependencies": {
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "react-router-dom": "6.22.3"
+  },
+  "devDependencies": {
+    "@testing-library/react": "14.2.1",
+    "@testing-library/user-event": "14.5.2",
+    "jest": "29.7.0",
+    "jest-environment-jsdom": "29.7.0",
+    "ts-jest": "29.1.2"
+  }
+}

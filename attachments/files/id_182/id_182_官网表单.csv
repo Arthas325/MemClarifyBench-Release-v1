@@ -1,0 +1,11 @@
+﻿submission_id,full_name,company,corporate_email,phone,service_interest,message,submitted_at,marketing_consent,privacy_notice_version
+W-24001,联系人甲,星河智能科技（上海）有限公司,contact-001@xinghe-ai.example,+86 138****1101,数据集成,希望了解多系统数据同步,2026-09-02 09:18:34,是,v3.1
+W-24002,联系人乙,云桥供应链集团,contact-002@yunqiao.example,139****2202,流程自动化,目前使用多个审批工具,2026-09-03 14:05:12,是,v3.1
+W-24003,联系人丙,明拓制造,contact-003@mingtuo.example,137****3303,采购协同,希望安排产品演示,2026-09-03 16:42:07,是,v3.1
+W-24004,联系人子,云桥供应链集团,contact-011@yunqiao.example,139****2288,数据集成,咨询接口能力,2026-09-04 10:22:51,是,v3.1
+W-24005,联系人丁,海岳医疗科技,contact-004@haiyue.example,021********,合规管理,关注数据留存,2026-09-05 11:37:29,是,v3.1
+W-24006,联系人戊,蓝川零售,contact-005@lanchuan.example,136****5505,门店运营,咨询连锁门店配置,2026-09-05 15:48:03,否,v3.1
+W-24007,联系人丑,辰光教育科技,contact-012@chenguang.example,133****8818,流程自动化,下载白皮书后提交,2026-09-06 08:56:40,未同意,v3.1
+W-24008,联系人寅,汇达物流,contact-013@huida-logistics.example,134****7717,数据集成,需要连接运输管理系统,2026-09-07 13:14:26,是,v3.1
+W-24009,联系人甲,XINGHE AI,contact-001@xinghe-ai.example,138****1101,数据集成,再次提交，补充上海团队需求,2026-09-08 09:01:55,是,v3.2
+W-24010,联系人辛,云桥供应链（上海）,contact-008@yunqiao.example,139****2203,流程自动化,上海团队单独咨询,2026-09-08 17:36:19,是,v3.2

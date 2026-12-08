@@ -1,0 +1,40 @@
+﻿2026-10-16 10:03:22.481 INFO [transaction-api,8f3a2c771bc94d21,5c2ee0b3147a9908] request received path=/api/v1/settlement/confirm requestId=REQ-7D81A2
+2026-10-16 10:03:22.483 INFO [transaction-api,8f3a2c771bc94d21,5c2ee0b3147a9908] auth validate start subject=SERVICE_ACCOUNT_3
+2026-10-16 10:03:25.488 WARN [transaction-api,8f3a2c771bc94d21,5c2ee0b3147a9908] auth client timeout elapsed=3005ms endpoint=AUTH-CORE-01
+2026-10-16 10:03:25.491 INFO [transaction-api,8f3a2c771bc94d21,5c2ee0b3147a9908] auth retry start attempt=2
+2026-10-16 10:03:28.506 WARN [transaction-api,8f3a2c771bc94d21,5c2ee0b3147a9908] auth client timeout elapsed=3015ms endpoint=AUTH-CORE-02
+2026-10-16 10:03:28.508 ERROR [transaction-api,8f3a2c771bc94d21,5c2ee0b3147a9908] unhandled exception handling request path=/api/v1/settlement/confirm
+com.example.trade.gateway.AuthUnavailableException: auth service did not answer before deadline
+	at com.example.trade.gateway.AuthGateway.validate(AuthGateway.java:68)
+	at com.example.trade.settlement.SettlementService.confirm(SettlementService.java:121)
+	at com.example.trade.settlement.SettlementController.confirm(SettlementController.java:39)
+2026-10-16 10:03:28.510 INFO [transaction-api,8f3a2c771bc94d21,5c2ee0b3147a9908] response status=500 elapsed=6029ms
+
+2026-10-16 10:04:07.112 INFO [transaction-api,88bc18f62e414d19,a01d600e92ba2c15] request received path=/api/v1/settlement/confirm requestId=REQ-7D81B4
+2026-10-16 10:04:07.114 INFO [transaction-api,88bc18f62e414d19,a01d600e92ba2c15] auth validate ok elapsed=84ms
+2026-10-16 10:04:07.117 WARN [hikari-housekeeping] connection is not available, request timed out after 3002ms (total=20, active=20, idle=0, waiting=17)
+2026-10-16 10:04:10.126 ERROR [transaction-api,88bc18f62e414d19,a01d600e92ba2c15] unhandled exception handling request path=/api/v1/settlement/confirm
+org.springframework.jdbc.CannotGetJdbcConnectionException: Failed to obtain JDBC Connection
+	at com.example.trade.settlement.SettlementRepository.lockByMerchant(SettlementRepository.java:84)
+	at com.example.trade.settlement.SettlementService.confirm(SettlementService.java:129)
+	at com.example.trade.settlement.SettlementController.confirm(SettlementController.java:39)
+Caused by: java.sql.SQLTransientConnectionException: pool timeout
+	at com.zaxxer.hikari.pool.HikariPool.createTimeoutException(HikariPool.java:696)
+2026-10-16 10:04:10.130 INFO [transaction-api,88bc18f62e414d19,a01d600e92ba2c15] response status=500 elapsed=3020ms
+
+2026-10-16 10:05:41.902 WARN [transaction-api,02d98133ad8742f0,4a2c69a1a986deb0] slow database statement elapsed=2258ms sqlId=SettlementRepository.lockByMerchant
+2026-10-16 10:05:41.906 WARN [transaction-api,02d98133ad8742f0,4a2c69a1a986deb0] connection hold over 2000ms requestId=REQ-7D81C7
+2026-10-16 10:05:41.910 INFO [transaction-api,02d98133ad8742f0,4a2c69a1a986deb0] response status=200 elapsed=2418ms
+
+2026-10-16 10:06:19.311 INFO [transaction-api,cc78553af77d4421,62c5fc900f61c7a2] request received path=/api/v1/settlement/query requestId=REQ-7D81D1
+2026-10-16 10:06:19.312 INFO [transaction-api,cc78553af77d4421,62c5fc900f61c7a2] request skipped auth cache=hit elapsed=1ms
+2026-10-16 10:06:19.315 WARN [hikari-housekeeping] connection is not available, request timed out after 3001ms (total=20, active=20, idle=0, waiting=31)
+2026-10-16 10:06:22.321 ERROR [transaction-api,cc78553af77d4421,62c5fc900f61c7a2] response status=500 elapsed=3020ms exception=CannotGetJdbcConnectionException
+
+2026-10-16 10:07:04.020 WARN [retry-audit] duplicate request marker observed requestId=REQ-7D81B4 marker=SETTLE-88104 count=2
+2026-10-16 10:07:04.022 INFO [transaction-api] previous failed response was not cached requestId=REQ-7D81B4
+
+2026-10-16 10:12:52.712 ERROR [monitor-agent] metric scrape timeout target=transaction-api instance=APP-NODE-02 elapsed=5000ms
+2026-10-16 10:12:58.481 INFO [monitor-agent] metric scrape recovered target=transaction-api instance=APP-NODE-02
+
+注：日志由检索条件 status=500 OR level=WARN OR duplicate marker 导出，未包含未发生异常时段的完整请求记录。

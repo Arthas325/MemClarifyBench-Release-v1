@@ -1,0 +1,23 @@
+﻿题号,维度,问卷版本,语言,题目原文,量表,字段说明
+Q1,工作负荷,V1/V2,中文,我的工作量在合理范围内,1-5，1为非常不同意，5为非常同意,无
+Q1,工作负荷,V1/V2,英文,My workload is reasonable,1-5，1为Strongly disagree，5为Strongly agree,英文版本
+Q2,主管支持,V1/V2,中文,遇到困难时，我能得到直属主管的支持,1-5，1为非常不同意，5为非常同意,无
+Q2,主管支持,V1/V2,英文,I receive support from my direct manager when needed,1-5，1为Strongly disagree，5为Strongly agree,英文版本
+Q3,团队协作,V1,中文,我所在团队能及时解决协作冲突,1-5，1为非常不同意，5为非常同意,V1措辞
+Q3,团队协作,V2,中文,我所在团队能够高效协作,1-5，1为非常不同意，5为非常同意,V2措辞较V1更宽泛
+Q3,团队协作,V1,英文,My team resolves disagreements promptly,1-5，1为Strongly disagree，5为Strongly agree,英文V1措辞
+Q3,团队协作,V2,英文,My team collaborates effectively,1-5，1为Strongly disagree，5为Strongly agree,英文V2措辞
+Q4,成长机会,V1/V2,中文,我在公司有学习和成长机会,1-5，1为非常不同意，5为非常同意,无
+Q4,成长机会,V1/V2,英文,I have opportunities to learn and grow here,1-5，1为Strongly disagree，5为Strongly agree,英文版本
+Q5,认可,V1/V2,中文,我的贡献能得到认可,1-5，1为非常不同意，5为非常同意,无
+Q5,认可,V1/V2,英文,My contributions are recognized,1-5，1为Strongly disagree，5为Strongly agree,英文版本
+Q6,客户导向,V1/V2,中文,团队会根据客户反馈调整服务,1-5，1为非常不同意，5为非常同意,无
+Q6,客户导向,V1/V2,英文,Our team changes service based on customer feedback,1-5，1为Strongly disagree，5为Strongly agree,英文版本
+Q7,工具资源,V1/V2,中文,我拥有完成工作所需的工具和资源,1-5，1为非常不同意，5为非常同意,无
+Q7,工具资源,V1/V2,英文,I have the tools and resources needed to do my job,1-5，1为Strongly disagree，5为Strongly agree,英文版本
+Q8,留任意愿,V1/V2,中文,未来一年我愿意继续留在公司工作,1-5，1为非常不同意，5为非常同意,无
+Q8,留任意愿,V1/V2,英文,I intend to stay with the company for the next year,1-5，1为Strongly disagree，5为Strongly agree,英文版本
+OVERALL,总体敬业度,V1/V2,中文,总体来说，我对在公司的任职体验感到满意,1-5,单题总体评分
+OVERALL,总体敬业度,V1/V2,英文,"Overall, I am satisfied with my experience working here",1-5,单题总体评分
+ENPS,推荐意愿,V1/V2,中文,您有多大可能向朋友推荐本公司作为工作场所,0-10,原始评分，无分类标签
+ENPS,推荐意愿,V1/V2,英文,How likely are you to recommend this company as a place to work,0-10,原始评分，无分类标签

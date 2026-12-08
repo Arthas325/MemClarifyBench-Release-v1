@@ -1,0 +1,33 @@
+# Repository bytes are authoritative for benchmark source and fixtures.
+* text=auto eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.cff text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.csv text eol=lf
+*.html text eol=lf
+*.txt text eol=lf
+*.toml text eol=lf
+*.ps1 text eol=lf
+data/**/*.json -text
+data/**/*.csv -text
+README text eol=lf
+# Release manifests are exact-byte records, not line-ending-normalized prose.
+MANIFEST.json -text
+SHA256SUMS.txt -text
+LICENSE-* text eol=lf
+requirements-*.txt text eol=lf
+.env.example text eol=lf
+.gitignore text eol=lf
+
+# The dataset's UTF-8 BOM and CRLF endings are part of its contract.
+data/dataset.csv -text
+
+# Synthetic fixtures include deliberate encodings and must not be line-ending converted.
+# The fixture override comes after the global text rules because later patterns win.
+attachments/** -text
+audit/human_review/** -text
+results/formal/** -text

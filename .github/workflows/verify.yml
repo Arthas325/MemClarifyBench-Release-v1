@@ -1,0 +1,42 @@
+name: Verify release (manual)
+
+# Kept as an optional maintainer check. Publication does not depend on this workflow.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Verify package
+        run: |
+          set +e
+          python verify_release.py 2>&1 | tee verification.log
+          status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ]; then
+            tail -n 20 verification.log
+          fi
+          exit "$status"
+      - name: Bind and verify release manifest
+        run: |
+          set -e
+          python -B code/scripts/build_public_manifest.py
+          python verify_release.py
+      - name: Check dataset structure
+        run: python -B -m code.scripts.check_dataset
+      - name: Run contract tests
+        run: python -B -m unittest discover -s code/tests -v
+      - name: Check batch preview
+        run: python -B run.py runner.par_batch --cases 1 --conditions NoMem --agent codex --check --jobs 1
+      - name: Check C3 launch wiring
+        run: python -B run.py runner.par_batch --cases 1 --conditions Oracle-P --agent codex --injection mcp --check --jobs 1

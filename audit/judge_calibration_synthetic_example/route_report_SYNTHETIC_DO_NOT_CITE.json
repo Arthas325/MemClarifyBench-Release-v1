@@ -1,0 +1,113 @@
+{
+  "schema_version": "synthetic-route-example-report/1.0",
+  "SYNTHETIC": true,
+  "not_human_annotation": true,
+  "not_valid_evidence": true,
+  "generated_at": "2026-12-04T17:23:35+08:00",
+  "study_n": 100,
+  "example_human_route_counts": {
+    "out_of_scope": 33,
+    "plan_level": 58,
+    "detail_level": 9
+  },
+  "router_route_counts": {
+    "out_of_scope": 33,
+    "plan_level": 66,
+    "detail_level": 1
+  },
+  "agreement": 0.85,
+  "agreement_wilson_95": [
+    0.767164,
+    0.90694
+  ],
+  "cohen_kappa": 0.704375,
+  "gwet_ac1": 0.819697,
+  "chance_agreement": 0.4926,
+  "confusion_rows_example_human_col_router": [
+    [
+      56,
+      0,
+      2,
+      0
+    ],
+    [
+      5,
+      1,
+      3,
+      0
+    ],
+    [
+      5,
+      0,
+      28,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "per_class": {
+    "plan_level": {
+      "example_human_n": 58,
+      "router_n": 66,
+      "tp": 56,
+      "fp": 10,
+      "fn": 2,
+      "precision": 0.848485,
+      "recall": 0.965517,
+      "f1": 0.903226
+    },
+    "detail_level": {
+      "example_human_n": 9,
+      "router_n": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 8,
+      "precision": 1.0,
+      "recall": 0.111111,
+      "f1": 0.2
+    },
+    "out_of_scope": {
+      "example_human_n": 33,
+      "router_n": 33,
+      "tp": 28,
+      "fp": 5,
+      "fn": 5,
+      "precision": 0.848485,
+      "recall": 0.848485,
+      "f1": 0.848485
+    },
+    "off_topic": {
+      "example_human_n": 0,
+      "router_n": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    }
+  },
+  "formal_rate_anchor": {
+    "total_questions": 43069,
+    "actual_plan_level": 25881,
+    "actual_effective_rate": 0.600919
+  },
+  "provenance": {
+    "source_route_items_sha256": "847bc4d998d5372766a21da4a3bd116236307f0debb756d6b7ffe383bb1e414e",
+    "source_real_human_labels_sha256": "060dda3c83e57cdefbe72943f5548e29cfa713a34ecf3f04fd545c340fc94020"
+  },
+  "mapping": {
+    "original_human_classes": "not used as synthetic input; see real route report",
+    "synthetic_example_is": "derived router labels, not independently collected labels"
+  },
+  "notes": [
+    "Every synthetic label was selected knowing the router's output. The κ here measures the construction rule, not judge validity.",
+    "The 80 matching records are the maximum number of exact one-to-one agreement possible by copying class members from this frozen router distribution; they do not represent 80 independent human judgments.",
+    "The real human review remains in judge_calibration/human_labels/ and its real reports remain under judge_calibration/report/ and route_calibration/.",
+    "Do not cite this fixture in the manuscript or combine it with the real human-label evidence."
+  ]
+}

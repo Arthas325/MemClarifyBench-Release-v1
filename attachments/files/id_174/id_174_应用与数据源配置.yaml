@@ -1,0 +1,47 @@
+server:
+  port: 8080
+  tomcat:
+    threads:
+      max: 200
+      min-spare: 20
+    connection-timeout: 2000
+
+spring:
+  datasource:
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 3000
+      validation-timeout: 1000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+    hibernate:
+      dialect: org.hibernate.dialect.PostgreSQLDialect
+
+settlement:
+  query-timeout-ms: 5000
+  auth-cache-ttl-seconds: 60
+
+auth-client:
+  base-url: https://auth-gateway.internal
+  connect-timeout-ms: 1000
+  read-timeout-ms: 3000
+  retry:
+    enabled: true
+    max-attempts: 2
+    backoff-ms: 100
+
+feature:
+  fail-open-auth-cache: false
+  async-audit: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  metrics:
+    tags:
+      application: transaction-api
+
+# 文件来源：配置快照 CONFIG-PROD-20261014，已移除主机、账号、令牌和证书字段。

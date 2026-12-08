@@ -1,0 +1,104 @@
+{
+  "schema_version": "人工审查指标/1.0",
+  "language": "en",
+  "audit_date": "2026-12-02",
+  "scope": {
+    "case_count": 40,
+    "case_ids": [
+      "140",
+      "1",
+      "3",
+      "2",
+      "13",
+      "6",
+      "4",
+      "15",
+      "8",
+      "5",
+      "21",
+      "16",
+      "10",
+      "23",
+      "18",
+      "19",
+      "24",
+      "25",
+      "41",
+      "29",
+      "32",
+      "33",
+      "35",
+      "44",
+      "45",
+      "49",
+      "50",
+      "52",
+      "57",
+      "59",
+      "66",
+      "70",
+      "72",
+      "74",
+      "75",
+      "79",
+      "85",
+      "98",
+      "116",
+      "122"
+    ],
+    "reviewers": 2,
+    "annotator_1": "Independently wrote ambiguity points for each case",
+    "annotator_2": "Mapped human ambiguity points to existing dataset points and verified the correspondence",
+    "P_review": "Human coverage judgment for every M-P pair in the 40 cases",
+    "selection_note": "The 40 cases form a targeted audit subset, not a random sample of the 200 cases"
+  },
+  "dataset_point_coverage": {
+    "name": "Dataset-point coverage by human points",
+    "numerator": 152,
+    "denominator": 198,
+    "rate": 0.7676767676767676,
+    "definition": "Existing dataset points mapped by at least one human ambiguity point / all existing points in the 40 cases",
+    "type_breakdown": {
+      "M": [
+        49,
+        61
+      ],
+      "I": [
+        103,
+        137
+      ]
+    },
+    "interpretation": "Measures whether independent human annotation rediscovers existing dataset points"
+  },
+  "manual_point_coverage": {
+    "name": "Human-point coverage by dataset points",
+    "numerator": 114,
+    "denominator": 118,
+    "rate": 0.9661016949152542,
+    "definition": "Human ambiguity points mapped to existing dataset points / all human points",
+    "new_candidates": 4,
+    "interpretation": "Measures whether existing dataset points accommodate ambiguities found by annotators"
+  },
+  "P_M_coverage": {
+    "name": "P-memory coverage pass rate for M points",
+    "numerator": 60,
+    "denominator": 61,
+    "rate": 0.9836065573770492,
+    "partial": 1,
+    "definition": "Human passes, meeting relevance plus correct and complete coverage of M / all M-P pairs in the 40 cases",
+    "sample_note": "All 61 M-P pairs in the 40 cases were reviewed; no additional random sampling was used"
+  },
+  "evidence_boundaries": {
+    "agreement_note": "The two annotators performed the writing and mapping stages under separate roles. No independent duplicate annotation was used to estimate inter-annotator agreement or Cohen's κ.",
+    "completeness_note": "Dataset-point coverage is calculated over the 40 audited cases and is not extrapolated to all 200 cases or to a theoretical complete ambiguity set."
+  },
+  "source": {
+    "raw_audit_export": "Archived original audit export used to construct the workbook",
+    "raw_audit_sha256": "a176e20f4442b4cc0633f408c391cc0952a3c36276aca1b1e9a1f886a86bf723",
+    "dataset_sha256": "624a9464928859b67df45997a833eeee0bf7537673c37ccfd4741b3342eab9e0",
+    "case_level_revision_range": [
+      "r000034",
+      "r000981"
+    ]
+  }
+}

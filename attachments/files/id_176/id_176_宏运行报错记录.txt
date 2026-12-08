@@ -1,0 +1,49 @@
+﻿运行时间：2026-10-08 14:23:09
+计算机标识：FIN-WS-07
+Office：Microsoft 365 企业应用版
+文件：月度汇总_V7.xlsm
+
+14:23:09 [INFO] 汇总部门工作簿 开始
+14:23:09 [INFO] CollectWorkbooks path=[共享盘]/制造财务/部门月报/2026-09/
+14:23:09 [INFO] pattern=*.xlsx
+14:23:09 [INFO] enumerated_count=12
+14:23:09 [INFO] file_01=01_一号车间制造费用_202609.xlsx
+14:23:09 [INFO] file_02=02_二号车间制造费用_202609.xlsx
+14:23:09 [INFO] file_03=03_三号车间制造费用_202609_修订.xlsx
+14:23:09 [INFO] file_04=04_四号车间制造费用  202609.xlsx
+14:23:09 [INFO] file_05=05_动力站费用_202609.xlsx
+14:23:09 [INFO] file_06=06_包装组费用_202609.xlsx
+14:23:09 [INFO] file_07=07_质量部费用_202609.xlsx
+14:23:09 [INFO] file_08=08_仓储组费用_202609.xlsx
+14:23:09 [INFO] file_09=09_机修组费用_202609.xlsx
+14:23:09 [INFO] file_10=10_工艺组费用_202609.xlsx
+14:23:09 [INFO] file_11=11_安全环保费用_202609.xlsx
+14:23:09 [INFO] file_12=12_厂务公共费用_202609.xlsx
+14:23:10 [INFO] opened 01_一号车间制造费用_202609.xlsx header_row=3 data_rows=6
+14:23:11 [INFO] opened 02_二号车间制造费用_202609.xlsx header_row=2 data_rows=6
+14:23:12 [INFO] attempted 03_三号车间制造费用_202609_修订.xlsx
+14:23:12 [INFO] header_probe A3=部门名称 B3=费用科目
+14:23:12 [INFO] FindHeaderRow expected A="部门" B="科目"
+14:23:13 [ERROR] VBA runtime error 4101: 未找到部门/科目表头
+14:23:13 [INFO] current macro stopped before opening 04; result workbook not saved
+14:23:13 [ERROR] current_run copied_rows_before_abort=12 from_files_completed=2 output_saved=0; files 11 and 12 were not reached
+
+14:38:20 [INFO] 手工将 03_三号车间制造费用_202609_修订.xlsx 单独加入临时宏测试
+14:38:20 [INFO] header_probe A1=制造中心月度费用汇总（2026年9月）
+14:38:20 [INFO] header_probe A2=填报日期：2026-10-05
+14:38:20 [INFO] header_probe A3=部门名称
+14:38:20 [INFO] FindHeaderRow expected A="部门" B="科目"
+14:38:21 [ERROR] VBA runtime error 4101: 未找到部门/科目表头
+14:38:21 [INFO] temporary macro stopped; source workbook closed without save
+
+14:45:02 [INFO] 单独打开 04_四号车间制造费用  202609.xlsx
+14:45:02 [INFO] Worksheet name=费用明细
+14:45:02 [INFO] A3=部门 B3=科目 C3=本月金额 D3=预算 E3=差异 F3=说明
+14:45:02 [INFO] 文件名空格保留；手动打开正常
+
+14:52:16 [INFO] operator copied 11_安全环保费用_202609.xlsx and 12_厂务公共费用_202609.xlsx to local test folder
+14:52:16 [INFO] temporary loop changed to process all files
+14:52:21 [ERROR] runtime error 4101 at 11_安全环保费用_202609.xlsx
+14:52:21 [INFO] header_probe A3=部门 B3=会计科目
+
+说明：只记录了 2026-09 实际目录和两次手工测试，未包含共享目录的权限审计或历史全部月份文件。

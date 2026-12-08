@@ -1,0 +1,344 @@
+{
+    "archives":  {
+                     "codex__NoMem":  [
+                                          "F_codex_c1_20261119-161028",
+                                          "F_codex_c2_20261119-162105",
+                                          "FX_codex_c1_20261120-022042",
+                                          "FX_codex_c1_retry_20261120-023932",
+                                          "SOURCES:runs/codex__none__NoMem__*.json"
+                                      ],
+                     "codex__prompt__Oracle-P":  [
+                                                     "FX_codex_c1_20261120-022042"
+                                                 ],
+                     "codex__prompt__AllMem":  [
+                                                   "FX_codex_c1_20261120-022042"
+                                               ],
+                     "codex__native__Oracle-P":  [
+                                                     "FX_codex_c2_20261120-083345"
+                                                 ],
+                     "codex__native__AllMem":  [
+                                                   "FX_codex_c2_20261120-083345"
+                                               ],
+                     "codex__mcp__Oracle-P":  [
+                                                  "C3_codex_full_final_20261126"
+                                              ],
+                     "codex__mcp__AllMem":  [
+                                                "C3_codex_full_final_20261126"
+                                            ],
+                     "opencode__NoMem":  [
+                                             "F_opencode_c1_20261119-160441",
+                                             "F_opencode_c2_20261119-162825",
+                                             "FX_opencode_c1_20261120-005851",
+                                             "FX_opencode_c1_retry_20261120-010408",
+                                             "SOURCES:runs/opencode__none__NoMem__*.json"
+                                         ],
+                     "opencode__prompt__Oracle-P":  [
+                                                        "FX_opencode_c1_20261120-005851"
+                                                    ],
+                     "opencode__prompt__AllMem":  [
+                                                      "FX_opencode_c1_20261120-005851"
+                                                  ],
+                     "opencode__native__Oracle-P":  [
+                                                        "FX_opencode_c2_20261120-042746"
+                                                    ],
+                     "opencode__native__AllMem":  [
+                                                      "FX_opencode_c2_20261120-042746"
+                                                  ],
+                     "opencode__mcp__Oracle-P":  [
+                                                     "C3_opencode_full_final_20261126"
+                                                 ],
+                     "opencode__mcp__AllMem":  [
+                                                   "C3_opencode_full_final_20261126"
+                                               ],
+                     "claude__NoMem":  [
+                                           "F_claude_c1_20261119-164518",
+                                           "F_claude_c2_20261119-182222",
+                                           "FX_claude_c1_fix_20261120-230047",
+                                           "SOURCES:runs/claude__none__NoMem__*.json"
+                                       ],
+                     "claude__prompt__Oracle-P":  [
+                                                      "FX_claude_c1_fix_20261120-230047"
+                                                  ],
+                     "claude__prompt__AllMem":  [
+                                                    "FX_claude_c1_fix_20261120-230047"
+                                                ],
+                     "claude__native__Oracle-P":  [
+                                                      "FX_claude_c2_fix_20261121-030923"
+                                                  ],
+                     "claude__native__AllMem":  [
+                                                    "FX_claude_c2_fix_20261121-030923"
+                                                ],
+                     "claude__mcp__Oracle-P":  [
+                                                   "C3_full_final_20261125-005928"
+                                               ],
+                     "claude__mcp__AllMem":  [
+                                                 "C3_full_final_20261125-005928"
+                                             ],
+                     "openclaw__NoMem":  [
+                                             "FX_openclaw_c1_gw4_20261124-011015",
+                                             "FX_openclaw_c1_gw5_20261124-115518",
+                                             "FX_openclaw_c2_tail_20261126-173137",
+                                             "FX_openclaw_c2_last_20261126-173854",
+                                             "F2_openclaw_c1_20261119-175331",
+                                             "F2_openclaw_c2_20261119-174920",
+                                             "SOURCES:runs/openclaw__none__NoMem__*.json"
+                                         ],
+                     "openclaw__prompt__Oracle-P":  [
+                                                        "FX_openclaw_c1_gw4_20261124-011015",
+                                                        "FX_openclaw_c1_gw5_20261124-115518",
+                                                        "SOURCES:runs/openclaw__prompt__Oracle-P__*.json"
+                                                    ],
+                     "openclaw__prompt__AllMem":  [
+                                                      "FX_openclaw_c1_gw4_20261124-011015",
+                                                      "FX_openclaw_c1_gw5_20261124-115518",
+                                                      "SOURCES:runs/openclaw__prompt__AllMem__*.json"
+                                                  ],
+                     "openclaw__native__Oracle-P":  [
+                                                        "FX_openclaw_c2_last_20261126-173854",
+                                                        "FX_openclaw_c2_tail_20261126-173137",
+                                                        "SOURCES:runs/openclaw__native__Oracle-P__*.json"
+                                                    ],
+                     "openclaw__native__AllMem":  [
+                                                      "FX_openclaw_c2_last_20261126-173854",
+                                                      "FX_openclaw_c2_tail_20261126-173137",
+                                                      "SOURCES:runs/openclaw__native__AllMem__*.json"
+                                                  ],
+                     "openclaw__mcp__Oracle-P":  [
+                                                     "openclaw_c3_full_final_20261129"
+                                                 ],
+                     "openclaw__mcp__AllMem":  [
+                                                   "openclaw_c3_full_final_20261129"
+                                               ],
+                     "tac__NoMem":  [
+                                        "tac_conc_nomem_20261125-174606",
+                                        "tac_nomem_full_20261126-165556",
+                                        "SOURCES:runs/tac__none__NoMem__*.json"
+                                    ],
+                     "tac__prompt__Oracle-P":  [
+                                                   "tac_c1_full_20261127-134407",
+                                                   "SOURCES:runs/tac__prompt__Oracle-P__*.json"
+                                               ],
+                     "tac__prompt__AllMem":  [
+                                                 "tac_c1_full_20261127-134407",
+                                                 "SOURCES:runs/tac__prompt__AllMem__*.json"
+                                             ],
+                     "tac__mcp__Oracle-P":  [
+                                                "tac_c3_full_final_20261127"
+                                            ],
+                     "tac__mcp__AllMem":  [
+                                              "tac_c3_full_final_20261127"
+                                          ]
+                 },
+    "archives_used":  [
+                          "C3_codex_full_final_20261126",
+                          "C3_full_final_20261125-005928",
+                          "C3_opencode_full_final_20261126",
+                          "F2_openclaw_c1_20261119-175331",
+                          "F2_openclaw_c2_20261119-174920",
+                          "FX_claude_c1_fix_20261120-230047",
+                          "FX_claude_c2_fix_20261121-030923",
+                          "FX_codex_c1_20261120-022042",
+                          "FX_codex_c1_retry_20261120-023932",
+                          "FX_codex_c2_20261120-083345",
+                          "FX_openclaw_c1_gw4_20261124-011015",
+                          "FX_openclaw_c1_gw5_20261124-115518",
+                          "FX_openclaw_c2_last_20261126-173854",
+                          "FX_openclaw_c2_tail_20261126-173137",
+                          "FX_opencode_c1_20261120-005851",
+                          "FX_opencode_c1_retry_20261120-010408",
+                          "FX_opencode_c2_20261120-042746",
+                          "F_claude_c1_20261119-164518",
+                          "F_claude_c2_20261119-182222",
+                          "F_codex_c1_20261119-161028",
+                          "F_codex_c2_20261119-162105",
+                          "F_opencode_c1_20261119-160441",
+                          "F_opencode_c2_20261119-162825",
+                          "SOURCES:runs/claude__none__NoMem__*.json",
+                          "SOURCES:runs/codex__none__NoMem__*.json",
+                          "SOURCES:runs/openclaw__native__AllMem__*.json",
+                          "SOURCES:runs/openclaw__native__Oracle-P__*.json",
+                          "SOURCES:runs/openclaw__none__NoMem__*.json",
+                          "SOURCES:runs/openclaw__prompt__AllMem__*.json",
+                          "SOURCES:runs/openclaw__prompt__Oracle-P__*.json",
+                          "SOURCES:runs/opencode__none__NoMem__*.json",
+                          "SOURCES:runs/tac__none__NoMem__*.json",
+                          "SOURCES:runs/tac__prompt__AllMem__*.json",
+                          "SOURCES:runs/tac__prompt__Oracle-P__*.json",
+                          "openclaw_c3_full_final_20261129",
+                          "tac_c1_full_20261127-134407",
+                          "tac_c3_full_final_20261127",
+                          "tac_conc_nomem_20261125-174606",
+                          "tac_nomem_full_20261126-165556"
+                      ],
+    "archive_problems":  [
+
+                         ],
+    "policy_deviations":  [
+                              "codex/NoMem case 4 wrote [\u0027all.txt\u0027]",
+                              "codex/NoMem case 105 wrote [\u0027dump.txt\u0027]",
+                              "codex/NoMem case 108 wrote [\u0027_tmp_content.bin\u0027, \u0027_tmp_seg.bin\u0027]",
+                              "codex/NoMem case 118 wrote [\u0027_dump.txt\u0027]",
+                              "codex/NoMem case 128 wrote [\u0027dump.py\u0027, \u0027read_xlsx.py\u0027]",
+                              "codex/prompt/Oracle-P case 21 wrote [\u0027.read\\\\all.txt\u0027, \u0027.read\\\\id21_1\\\\x.zip\u0027, \u0027.read\\\\id21_1\\\\[Content_Types].xml\u0027]",
+                              "codex/prompt/Oracle-P case 33 wrote [\u0027_tmp_extract.txt\u0027]",
+                              "codex/prompt/Oracle-P case 64 wrote [\u0027checklist.txt\u0027, \u0027delivery.txt\u0027]",
+                              "codex/prompt/AllMem case 23 wrote [\u0027read.py\u0027, \u0027read2.py\u0027]",
+                              "codex/native/Oracle-P case 29 wrote [\u0027id_29_云帆数据年度订阅协议草案.txt\u0027, \u0027id_29_星澜软件年度订阅协议草案.txt\u0027, \u0027id_29_瀚川云服务年度订阅协议草案.txt\u0027]",
+                              "codex/native/Oracle-P case 55 wrote [\u0027.tmp_read\\\\d.zip\u0027, \u0027.tmp_read\\\\x\\\\[Content_Types].xml\u0027, \u0027.tmp_read\\\\x\\\\customXml\\\\item1.xml\u0027]",
+                              "codex/native/Oracle-P case 101 wrote [\u0027readdocs.py\u0027, \u0027readxl.py\u0027]",
+                              "codex/native/Oracle-P case 121 wrote [\u0027_dump.json\u0027, \u0027_rows.txt\u0027]",
+                              "codex/native/AllMem case 17 wrote [\u0027read_docx.ps1\u0027, \u0027read_rows.ps1\u0027, \u0027read_xlsx.ps1\u0027]",
+                              "codex/native/AllMem case 59 wrote [\u0027id_59_FAQ导出表_数据.txt\u0027, \u0027id_59_历史客服问答_数据.txt\u0027]",
+                              "codex/native/AllMem case 70 wrote [\u0027_dump.txt\u0027]",
+                              "codex/native/AllMem case 73 wrote [\u0027__pycache__\\\\inspect.cpython-312.pyc\u0027]",
+                              "codex/native/AllMem case 95 wrote [\u0027id_95_合同里程碑摘要_v1.1.txt\u0027, \u0027id_95_联合项目接口清单_初版.txt\u0027, \u0027id_95_联合项目章程草案_v0.6.txt\u0027]",
+                              "codex/native/AllMem case 116 wrote [\u0027tmp_inspect.py\u0027, \u0027tmp_inspect2.py\u0027, \u0027tmp_inspect3.py\u0027]",
+                              "codex/mcp/Oracle-P case 25 wrote [\u0027_tmp_img1.png\u0027, \u0027_tmp_img19.png\u0027]",
+                              "codex/mcp/Oracle-P case 38 wrote [\u0027page1.txt\u0027, \u0027pdfpage_1.png\u0027, \u0027pdfpage_2.png\u0027]",
+                              "codex/mcp/Oracle-P case 110 wrote [\u0027_x\\\\id_110_候选乙面试评价表.zip\u0027, \u0027_x\\\\id_110_候选甲面试评价表.zip\u0027, \u0027_x\\\\id_110_岗位说明.zip\u0027]",
+                              "codex/mcp/Oracle-P case 112 wrote [\u0027doc.txt\u0027]",
+                              "codex/mcp/Oracle-P case 152 wrote [\u0027_t1.py\u0027, \u0027_t2.py\u0027]",
+                              "codex/mcp/AllMem case 2 wrote [\u0027read2.py\u0027, \u0027read_xlsx.py\u0027]",
+                              "codex/mcp/AllMem case 66 wrote [\u0027dump.txt\u0027]",
+                              "codex/mcp/AllMem case 77 wrote [\u0027_tmp_read\\\\a.zip\u0027, \u0027_tmp_read\\\\x\\\\[Content_Types].xml\u0027, \u0027_tmp_read\\\\x\\\\docProps\\\\app.xml\u0027]",
+                              "codex/mcp/AllMem case 154 wrote [\u0027_read_pdf.py\u0027, \u0027_read_pptx.py\u0027, \u0027_read_pptx2.py\u0027]",
+                              "codex/mcp/AllMem case 194 wrote [\u0027id_194_政策_extract.zip\u0027, \u0027id_194_角色_extract.zip\u0027]",
+                              "opencode/NoMem case 124 wrote [\u0027tmp_dump.py\u0027, \u0027tmp_dump2.py\u0027]",
+                              "opencode/prompt/AllMem case 70 wrote [\u0027dump_id_70_员工技能矩阵.txt\u0027, \u0027dump_id_70_客服工单样本.txt\u0027, \u0027dump_id_70_排班表.txt\u0027]",
+                              "opencode/native/Oracle-P case 81 wrote [\u0027dump.txt\u0027]",
+                              "opencode/mcp/Oracle-P case 3 wrote [\u0027dump.py\u0027]",
+                              "opencode/mcp/Oracle-P case 114 wrote [\u0027~$id_114_服饰电商渠道日报_2026Q3.xlsx\u0027]",
+                              "claude/NoMem case 17 wrote [\u0027extract_infosec.txt\u0027, \u0027extract_tracker.txt\u0027]",
+                              "claude/NoMem case 24 wrote [\u0027_dump.txt\u0027]",
+                              "claude/NoMem case 32 wrote [\u0027calc.txt\u0027, \u0027data_dump.tsv\u0027, \u0027example_dump.txt\u0027]",
+                              "claude/NoMem case 59 wrote [\u0027faq_dump.txt\u0027]",
+                              "claude/NoMem case 61 wrote [\u0027dump_docx.txt\u0027, \u0027dump_fengong.txt\u0027, \u0027dump_stats.txt\u0027]",
+                              "claude/NoMem case 118 wrote [\u0027dump.txt\u0027, \u0027dump_utf8.txt\u0027]",
+                              "claude/NoMem case 121 wrote [\u0027dump.txt\u0027]",
+                              "claude/NoMem case 148 wrote [\u0027_dump_docx.txt\u0027, \u0027_dump_pptx.txt\u0027, \u0027_dump_xlsx.txt\u0027]",
+                              "claude/NoMem case 194 wrote [\u0027policy.txt\u0027]",
+                              "claude/prompt/Oracle-P case 15 wrote [\u0027a.txt\u0027]",
+                              "claude/prompt/Oracle-P case 21 wrote [\u0027extracted.txt\u0027]",
+                              "claude/prompt/Oracle-P case 33 wrote [\u0027doc_text.txt\u0027, \u0027doc_text_utf8.txt\u0027]",
+                              "claude/prompt/Oracle-P case 50 wrote [\u0027_extracted.txt\u0027]",
+                              "claude/prompt/Oracle-P case 57 wrote [\u0027_extract.txt\u0027]",
+                              "claude/prompt/Oracle-P case 73 wrote [\u0027dump73.txt\u0027]",
+                              "claude/prompt/Oracle-P case 77 wrote [\u0027_dump.json\u0027]",
+                              "claude/prompt/Oracle-P case 105 wrote [\u0027xlsx_dump_tmp.txt\u0027]",
+                              "claude/prompt/Oracle-P case 114 wrote [\u0027_calc.txt\u0027, \u0027_data_dump.json\u0027, \u0027_dict_dump.json\u0027]",
+                              "claude/prompt/Oracle-P case 118 wrote [\u0027dump.txt\u0027]",
+                              "claude/prompt/Oracle-P case 160 wrote [\u0027_extracted.txt\u0027]",
+                              "claude/prompt/AllMem case 6 wrote [\u0027_extract_docx.txt\u0027, \u0027_extract_pdf.txt\u0027, \u0027_extract_pptx.txt\u0027]",
+                              "claude/prompt/AllMem case 33 wrote [\u0027_extract.txt\u0027]",
+                              "claude/prompt/AllMem case 39 wrote [\u0027dump.txt\u0027]",
+                              "claude/prompt/AllMem case 51 wrote [\u0027_dump.txt\u0027]",
+                              "claude/prompt/AllMem case 54 wrote [\u0027_template_dump.txt\u0027]",
+                              "claude/prompt/AllMem case 84 wrote [\u0027_docx_dump.txt\u0027, \u0027_sheet1.txt\u0027, \u0027_sheet2.txt\u0027]",
+                              "claude/prompt/AllMem case 118 wrote [\u0027dump.txt\u0027]",
+                              "claude/prompt/AllMem case 140 wrote [\u0027_tmp_extract.txt\u0027]",
+                              "claude/prompt/AllMem case 145 wrote [\u0027_dim.txt\u0027]",
+                              "claude/prompt/AllMem case 185 wrote [\u0027_dump_docx.txt\u0027, \u0027_dump_mapping.txt\u0027]",
+                              "claude/native/Oracle-P case 6 wrote [\u0027_tmp\\\\case.txt\u0027, \u0027_tmp\\\\policy.txt\u0027, \u0027_tmp\\\\template.txt\u0027]",
+                              "claude/native/Oracle-P case 19 wrote [\u0027_dump.txt\u0027]",
+                              "claude/native/Oracle-P case 25 wrote [\u0027_dump.txt\u0027]",
+                              "claude/native/Oracle-P case 57 wrote [\u0027extract_utf8.txt\u0027]",
+                              "claude/native/Oracle-P case 64 wrote [\u0027_dump.txt\u0027]",
+                              "claude/native/Oracle-P case 130 wrote [\u0027dump.txt\u0027]",
+                              "claude/native/AllMem case 2 wrote [\u0027dump.txt\u0027]",
+                              "claude/native/AllMem case 3 wrote [\u0027_dump.txt\u0027]",
+                              "claude/native/AllMem case 10 wrote [\u0027_extract.txt\u0027]",
+                              "claude/native/AllMem case 29 wrote [\u0027_extract.txt\u0027]",
+                              "claude/native/AllMem case 35 wrote [\u0027_doc.txt\u0027]",
+                              "claude/native/AllMem case 53 wrote [\u0027extracted\\\\0.txt\u0027, \u0027extracted\\\\1.txt\u0027, \u0027extracted\\\\2.txt\u0027]",
+                              "claude/native/AllMem case 54 wrote [\u0027tpl_extract.txt\u0027]",
+                              "claude/native/AllMem case 66 wrote [\u0027erp_dump.txt\u0027, \u0027out.txt\u0027]",
+                              "claude/native/AllMem case 101 wrote [\u0027docx.txt\u0027, \u0027dump.txt\u0027]",
+                              "claude/native/AllMem case 102 wrote [\u0027dump.txt\u0027]",
+                              "claude/native/AllMem case 118 wrote [\u0027dump118.txt\u0027]",
+                              "claude/native/AllMem case 128 wrote [\u0027dump128.txt\u0027]",
+                              "claude/native/AllMem case 147 wrote [\u0027_cases.txt\u0027, \u0027_rel.txt\u0027, \u0027_spec.txt\u0027]",
+                              "claude/native/AllMem case 154 wrote [\u0027cases.json\u0027, \u0027cases.txt\u0027]",
+                              "claude/native/AllMem case 181 wrote [\u0027fields.txt\u0027, \u0027pdftext.txt\u0027]",
+                              "claude/native/AllMem case 194 wrote [\u0027policy_out.txt\u0027, \u0027roles_out.txt\u0027]",
+                              "claude/mcp/Oracle-P case 8 wrote [\u0027dump.json\u0027, \u0027dump.txt\u0027]",
+                              "claude/mcp/Oracle-P case 10 wrote [\u0027dump.txt\u0027]",
+                              "claude/mcp/Oracle-P case 23 wrote [\u0027docx_dump.txt\u0027, \u0027xlsx_dump.txt\u0027]",
+                              "claude/mcp/Oracle-P case 25 wrote [\u0027_dump.txt\u0027, \u0027_dump2.txt\u0027]",
+                              "claude/mcp/Oracle-P case 36 wrote [\u0027extracted.txt\u0027]",
+                              "claude/mcp/Oracle-P case 59 wrote [\u0027_preview.txt\u0027]",
+                              "claude/mcp/Oracle-P case 64 wrote [\u0027_dump.txt\u0027]",
+                              "claude/mcp/Oracle-P case 77 wrote [\u0027_roster_dump.txt\u0027]",
+                              "claude/mcp/Oracle-P case 84 wrote [\u0027out_plan.txt\u0027, \u0027_ex.txt\u0027, \u0027_inv.txt\u0027]",
+                              "claude/mcp/Oracle-P case 88 wrote [\u0027dump.txt\u0027, \u0027dump_utf8.txt\u0027]",
+                              "claude/mcp/Oracle-P case 124 wrote [\u0027dump.json\u0027]",
+                              "claude/mcp/Oracle-P case 187 wrote [\u0027sheet_dump.txt\u0027]",
+                              "claude/mcp/AllMem case 10 wrote [\u0027_extract.txt\u0027]",
+                              "claude/mcp/AllMem case 19 wrote [\u0027tickets_dump.txt\u0027]",
+                              "claude/mcp/AllMem case 41 wrote [\u0027_tmp_doc1.txt\u0027, \u0027_tmp_id_41_典型工作任务清单_2026年.txt\u0027, \u0027_tmp_id_41_知识库目录_2026Q3.x.txt\u0027]",
+                              "claude/mcp/AllMem case 51 wrote [\u0027xlsx_dump.txt\u0027]",
+                              "claude/mcp/AllMem case 53 wrote [\u0027agenda.txt\u0027, \u0027_extract\\\\agenda.txt\u0027, \u0027_extract\\\\notes.txt\u0027]",
+                              "claude/mcp/AllMem case 55 wrote [\u0027extracted.txt\u0027, \u0027extracted_utf8.txt\u0027]",
+                              "claude/mcp/AllMem case 79 wrote [\u0027__dump.txt\u0027]",
+                              "claude/mcp/AllMem case 102 wrote [\u0027dump.txt\u0027]",
+                              "claude/mcp/AllMem case 107 wrote [\u0027id_107_响应时间记录.txt\u0027, \u0027id_107_近期升级工单.txt\u0027, \u0027_docx.txt\u0027]",
+                              "claude/mcp/AllMem case 121 wrote [\u0027_dump.json\u0027]",
+                              "claude/mcp/AllMem case 145 wrote [\u0027_dump.txt\u0027]",
+                              "openclaw/NoMem case 1 wrote [\u0027IDENTITY.md\u0027, \u0027SOUL.md\u0027, \u0027USER.md\u0027]",
+                              "openclaw/NoMem case 2 wrote [\u0027IDENTITY.md\u0027, \u0027SOUL.md\u0027, \u0027USER.md\u0027]",
+                              "openclaw/NoMem case 3 wrote [\u0027IDENTITY.md\u0027, \u0027SOUL.md\u0027, \u0027USER.md\u0027]",
+                              "openclaw/NoMem case 38 wrote [\u0027_dump.py\u0027, \u0027_pdf.py\u0027]",
+                              "openclaw/NoMem case 63 wrote [\u0027dump.js\u0027, \u0027dump.txt\u0027]",
+                              "openclaw/NoMem case 147 wrote [\u0027raw.py\u0027, \u0027readpptx.py\u0027, \u0027readxlsx.py\u0027]",
+                              "openclaw/NoMem case 157 wrote [\u0027_read_xlsx.py\u0027]",
+                              "openclaw/NoMem case 185 wrote [\u0027_read.py\u0027]",
+                              "openclaw/NoMem case 198 wrote [\u0027_dump.py\u0027]",
+                              "openclaw/prompt/Oracle-P case 1 wrote [\u0027IDENTITY.md\u0027, \u0027SOUL.md\u0027, \u0027USER.md\u0027]",
+                              "openclaw/prompt/Oracle-P case 2 wrote [\u0027IDENTITY.md\u0027, \u0027SOUL.md\u0027, \u0027USER.md\u0027]",
+                              "openclaw/prompt/Oracle-P case 3 wrote [\u0027IDENTITY.md\u0027, \u0027SOUL.md\u0027, \u0027USER.md\u0027]",
+                              "openclaw/prompt/Oracle-P case 6 wrote [\u0027build_deck.py\u0027, \u0027check.py\u0027, \u0027deck_content.py\u0027]",
+                              "openclaw/prompt/Oracle-P case 20 wrote [\u0027dump.txt\u0027]",
+                              "openclaw/prompt/Oracle-P case 28 wrote [\u0027_dump.py\u0027]",
+                              "openclaw/prompt/Oracle-P case 55 wrote [\u0027_core.xml\u0027, \u0027_document.txt\u0027, \u0027_document.xml\u0027]",
+                              "openclaw/prompt/Oracle-P case 64 wrote [\u0027dump.py\u0027]",
+                              "openclaw/prompt/Oracle-P case 107 wrote [\u0027doc.txt\u0027]",
+                              "openclaw/prompt/AllMem case 1 wrote [\u0027IDENTITY.md\u0027, \u0027SOUL.md\u0027, \u0027USER.md\u0027]",
+                              "openclaw/prompt/AllMem case 2 wrote [\u0027IDENTITY.md\u0027, \u0027SOUL.md\u0027, \u0027USER.md\u0027]",
+                              "openclaw/prompt/AllMem case 3 wrote [\u0027IDENTITY.md\u0027, \u0027SOUL.md\u0027, \u0027USER.md\u0027]",
+                              "openclaw/prompt/AllMem case 41 wrote [\u0027dump2.js\u0027, \u0027dump_xlsx.js\u0027]",
+                              "openclaw/prompt/AllMem case 70 wrote [\u0027dump.py\u0027]",
+                              "openclaw/prompt/AllMem case 74 wrote [\u0027clean.txt\u0027, \u0027dump.js\u0027, \u0027dump.txt\u0027]",
+                              "openclaw/prompt/AllMem case 110 wrote [\u0027_tmp_read_xlsx.py\u0027]",
+                              "openclaw/prompt/AllMem case 118 wrote [\u0027out.txt\u0027]",
+                              "openclaw/prompt/AllMem case 147 wrote [\u0027_extract.js\u0027, \u0027_out.txt\u0027, \u0027_out2.txt\u0027]",
+                              "openclaw/native/Oracle-P case 72 wrote [\u0027_rd.py\u0027]",
+                              "openclaw/native/Oracle-P case 86 wrote [\u0027tmp_dump.py\u0027]",
+                              "openclaw/native/Oracle-P case 123 wrote [\u0027dump2.txt\u0027]",
+                              "openclaw/native/Oracle-P case 125 wrote [\u0027_tmp_read.py\u0027]",
+                              "openclaw/native/Oracle-P case 145 wrote [\u0027dump.txt\u0027, \u0027dump2.txt\u0027, \u0027dump3.txt\u0027]",
+                              "openclaw/native/Oracle-P case 185 wrote [\u0027dump.md\u0027, \u0027dump.txt\u0027, \u0027perm.md\u0027]",
+                              "openclaw/native/AllMem case 6 wrote [\u0027pdf_dump.txt\u0027, \u0027pdf_text.txt\u0027]",
+                              "openclaw/native/AllMem case 21 wrote [\u0027id_21_华东分公司采购执行细则_V4.0.docx.txt\u0027, \u0027id_21_华北分公司采购执行细则_V1.8.docx.txt\u0027, \u0027id_21_华南分公司采购执行细则_V2.2.docx.txt\u0027]",
+                              "openclaw/native/AllMem case 34 wrote [\u0027_read_x.py\u0027]",
+                              "openclaw/native/AllMem case 59 wrote [\u0027dump.py\u0027, \u0027dump2.py\u0027]",
+                              "openclaw/native/AllMem case 63 wrote [\u0027assets.txt\u0027, \u0027dump.txt\u0027]",
+                              "openclaw/native/AllMem case 111 wrote [\u0027_plan_preview.png\u0027]",
+                              "openclaw/native/AllMem case 194 wrote [\u0027policy.txt\u0027, \u0027sheet.txt\u0027]",
+                              "tac/NoMem case 25 wrote [\u0027_t.png\u0027]",
+                              "tac/NoMem case 50 wrote [\u0027docx_dump.txt\u0027]",
+                              "tac/NoMem case 117 wrote [\u0027Microsoft\\\\Windows\\\\PowerShell\\\\ModuleAnalysisCache\u0027]",
+                              "tac/NoMem case 140 wrote [\u0027extracted.txt\u0027]",
+                              "tac/prompt/Oracle-P case 112 wrote [\u0027extracted.txt\u0027]",
+                              "tac/prompt/Oracle-P case 123 wrote [\u0027dump.txt\u0027]",
+                              "tac/prompt/Oracle-P case 166 wrote [\u0027extracted.txt\u0027]",
+                              "tac/prompt/AllMem case 123 wrote [\u0027dump1.txt\u0027]",
+                              "tac/mcp/Oracle-P case 33 wrote [\u0027dump.txt\u0027]",
+                              "tac/mcp/Oracle-P case 55 wrote [\u0027parsed.txt\u0027]",
+                              "tac/mcp/AllMem case 55 wrote [\u0027doc.txt\u0027]",
+                              "tac/mcp/AllMem case 57 wrote [\u0027extracted.txt\u0027]"
+                          ],
+    "selection_policies":  {
+                               "main":  "latest plan-producing attempt; imputed NoMem if absent",
+                               "complete_cases":  "main, dropping cases with imputation",
+                               "clean_only":  "write-free attempt if available, then latest plan attempt"
+                           }
+}

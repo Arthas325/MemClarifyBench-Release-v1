@@ -1,0 +1,3 @@
+# Live runner and C3 memory route. The offline verifier and contract tests need no install.
+websockets>=15,<16
+jsonschema>=4,<5

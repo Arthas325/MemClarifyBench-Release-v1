@@ -1,0 +1,56 @@
+﻿-- 现有脚本：monthly_revenue_current.sql
+-- 快照日期：2026-10-09
+-- 用途栏填写：月度经营分析
+
+WITH bill_month AS (
+    SELECT
+        b.contract_id,
+        date_trunc('month', b.issue_date)::date AS month_start,
+        SUM(b.amount) AS gross_bill_amount,
+        SUM(COALESCE(b.tax_amount, 0)) AS tax_amount,
+        MIN(b.currency) AS currency
+    FROM subscription.bill b
+    WHERE b.status IN ('issued', 'partially_paid', 'paid')
+      AND b.issue_date >= DATE '2026-01-01'
+      AND b.issue_date < DATE '2026-10-01'
+    GROUP BY b.contract_id, date_trunc('month', b.issue_date)
+), refund_month AS (
+    SELECT
+        r.contract_id,
+        date_trunc('month', r.refund_date)::date AS month_start,
+        SUM(r.amount) AS refund_amount
+    FROM subscription.refund r
+    WHERE r.refund_date >= DATE '2026-01-01'
+      AND r.refund_date < DATE '2026-10-01'
+    GROUP BY r.contract_id, date_trunc('month', r.refund_date)
+), joined AS (
+    SELECT
+        c.contract_id,
+        c.customer_id,
+        c.product_code,
+        bm.month_start,
+        bm.gross_bill_amount,
+        bm.tax_amount,
+        COALESCE(rm.refund_amount, 0) AS refund_amount,
+        bm.currency
+    FROM bill_month bm
+    JOIN subscription.contract c ON c.contract_id = bm.contract_id
+    LEFT JOIN refund_month rm
+      ON rm.contract_id = bm.contract_id
+     AND rm.month_start = bm.month_start
+)
+SELECT
+    month_start,
+    product_code,
+    currency,
+    SUM(gross_bill_amount - refund_amount) AS monthly_revenue,
+    SUM(tax_amount) AS monthly_tax
+FROM joined
+GROUP BY month_start, product_code, currency
+ORDER BY month_start, product_code, currency;
+
+-- 本地备注（原样保留）：
+-- 1. 这张表被经营分析、财务月结和抽样审计三个页面复用。
+-- 2. 业务同事一直按合同或下达金额看数，财务月结表标题写的是收入。
+-- 3. 2026-09 结果与手工笔记本对不上，差额分别约为 21,510、14,170 或 35,680，取决于拿哪张表比较。
+-- 4. 汇率表不在当前数据库，笔记本使用财务导入的月均汇率。

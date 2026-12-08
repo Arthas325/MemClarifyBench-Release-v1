@@ -1,0 +1,32 @@
+﻿from pathlib import Path
+import pandas as pd
+
+INPUT_DIR = Path("weekly_store_exports")
+OUTPUT_FILE = INPUT_DIR / "merged_weekly.csv"
+DATE_COLUMN = "日期"
+
+
+def read_store_file(path: Path) -> pd.DataFrame:
+    # 当前脚本统一按逗号分隔、UTF-8 读取
+    df = pd.read_csv(path, encoding="utf-8")
+    if DATE_COLUMN not in df.columns:
+        raise KeyError(f"{path.name} 缺少日期列")
+    df["日期"] = pd.to_datetime(df[DATE_COLUMN])
+    df["来源文件"] = path.name
+    return df
+
+
+def main() -> None:
+    frames = []
+    for path in sorted(INPUT_DIR.glob("*.csv")):
+        print(f"reading {path.name}")
+        frames.append(read_store_file(path))
+
+    merged = pd.concat(frames, ignore_index=True)
+    merged = merged.sort_values(["日期", "门店编码"])
+    merged.to_csv(OUTPUT_FILE, index=False, encoding="utf-8-sig")
+    print(f"wrote {len(merged)} rows to {OUTPUT_FILE}")
+
+
+if __name__ == "__main__":
+    main()

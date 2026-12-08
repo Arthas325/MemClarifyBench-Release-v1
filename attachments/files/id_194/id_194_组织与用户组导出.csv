@@ -1,0 +1,21 @@
+﻿directory_user_id,display_name,personnel_type,department,group_codes,project_codes,employment_status,account_enabled,last_synced_at,source_note
+U-1001,员工A,正式员工,信息技术部,GRP-IT-ALL;GRP-IT-PLATFORM;GRP-ONCALL-IT,,在职,是,2026-10-20 02:10,人事主数据同步
+U-1002,员工B,正式员工,客户服务部,GRP-CS-ALL;GRP-CS-TEAM-A,PRJ-CUSTOMER-A,在职,是,2026-10-20 02:10,人事主数据同步
+U-1003,员工C,正式员工,客户服务部,GRP-CS-ALL;GRP-CS-TEAM-B,PRJ-CUSTOMER-A;PRJ-RENEWAL,在职,是,2026-10-20 02:10,人事主数据同步
+U-1004,员工D,正式员工,财务部,GRP-FIN-ALL;GRP-FIN-REVIEW,,在职,是,2026-10-20 02:10,人事主数据同步
+U-1005,员工E,正式员工,运营部,GRP-OPS-ALL;GRP-OPS-REGIONAL,PRJ-DELIVERY-27,在职,是,2026-10-20 02:10,人事主数据同步
+U-1006,员工F,正式员工,运营部,GRP-OPS-ALL;GRP-OPS-REPORT,PRJ-DELIVERY-27,在职,是,2026-10-20 02:10,人事主数据同步
+U-1007,员工G,正式员工,法务部,GRP-LEGAL-ALL;GRP-CONTRACT-REVIEW,,在职,是,2026-10-20 02:10,人事主数据同步
+U-1008,员工H,正式员工,信息技术部,GRP-IT-ALL;GRP-IT-ADMIN,PRJ-PLATFORM-MIGRATION,在职,是,2026-10-20 02:10,人事主数据同步
+U-1009,员工I,正式员工,人力资源部,GRP-HR-ALL,,待离职,是,2026-10-20 02:10,离职流程尚未完成
+U-1010,员工J,正式员工,市场部,GRP-MKT-ALL;GRP-MKT-CAMPAIGN,PRJ-SEASON,在职,是,2026-10-20 02:10,人事主数据同步
+U-2001,外包A,外包人员,客户服务部,EXT-CS-SUPPORT,PRJ-CUSTOMER-A,合同有效,是,2026-10-19 02:05,供应商上传，未同步人事部门字段
+U-2002,外包B,外包人员,信息技术部,EXT-IT-SUPPORT,PRJ-PLATFORM-MIGRATION,合同有效,是,2026-10-19 02:05,供应商上传，未同步人事部门字段
+U-2003,外包C,外包人员,运营部,EXT-OPS-DATA,PRJ-DELIVERY-27,合同到期,否,2026-10-19 02:05,账号已禁用，项目组仍保留
+U-1011,员工K,正式员工,客户服务部,GRP-CS-ALL;GRP-CS-TEAM-A;GRP-CS-SUPERVISOR,PRJ-CUSTOMER-A,在职,是,2026-10-20 02:10,同时拥有组内主管组
+U-1012,员工L,正式员工,财务部,GRP-FIN-ALL;GRP-FIN-REVIEW;GRP-COST-CENTER-REVIEW,,在职,是,2026-10-20 02:10,历史手工角色组仍保留
+U-1013,员工M,正式员工,信息技术部,GRP-IT-ALL;GRP-IT-ONCALL;GRP-CHANGE-APPROVER,PRJ-CUSTOMER-A;PRJ-PLATFORM-MIGRATION,在职,是,2026-10-20 02:10,跨两个项目
+U-3001,合同人员A,合同人员,项目部,CONTRACT-PROJECT-A,PRJ-CUSTOMER-A,合同有效,是,2026-10-18 02:15,由项目负责人手工登记
+U-3002,合同人员B,合同人员,项目部,CONTRACT-PROJECT-A;CONTRACT-REPORT-VIEW,PRJ-CUSTOMER-A,合同有效,是,2026-10-18 02:15,由项目负责人手工登记
+U-1014,员工N,正式员工,客户服务部,GRP-CS-ALL,PRJ-RENEWAL,已离职,否,2026-10-20 02:10,人事状态已更新，用户组清理记录不在本次导出中
+U-1015,员工O,正式员工,信息技术部,GRP-IT-ALL;GRP-IT-ADMIN,PRJ-PLATFORM-MIGRATION,在职,是,2026-10-20 02:10,旧版管理员组，来源系统备注为迁移遗留

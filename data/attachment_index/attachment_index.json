@@ -1,0 +1,2576 @@
+{
+ "generated": "2026-11-18",
+ "note": "data-level index only: case -> filenames, plus per-file size/sha256. No answer material.",
+ "n_files": 321,
+ "n_cases": 128,
+ "cases": {
+  "1": {
+   "files": [
+    "files/id_1/id_1_推荐算法本周工作汇报.txt"
+   ],
+   "file_count": 1
+  },
+  "2": {
+   "files": [
+    "files/id_2/id_2_本周商品运营与推荐改版工作记录.xlsx"
+   ],
+   "file_count": 1
+  },
+  "3": {
+   "files": [
+    "files/id_3/id_3_2026年信息化预算执行明细.xlsx"
+   ],
+   "file_count": 1
+  },
+  "4": {
+   "files": [
+    "files/id_4/id_4_华东区域销售周报_20261012.xlsx",
+    "files/id_4/id_4_华南区域周销售_20261012.xlsx",
+    "files/id_4/id_4_西部区域周报_20261012.xlsx",
+    "files/id_4/id_4_区域周报字段说明.xlsx",
+    "files/id_4/id_4_共享盘目录观察示例.xlsx",
+    "files/id_4/id_4_周报收件角色清单.xlsx"
+   ],
+   "file_count": 6
+  },
+  "5": {
+   "files": [
+    "files/id_5/id_5_入职流程优化项目章程与现状说明.docx"
+   ],
+   "file_count": 1
+  },
+  "6": {
+   "files": [
+    "files/id_6/id_6_信息安全管理制度_V3.2.pdf",
+    "files/id_6/id_6_公司培训课件品牌模板.pptx",
+    "files/id_6/id_6_脱敏信息安全事件教学案例.docx"
+   ],
+   "file_count": 3
+  },
+  "8": {
+   "files": [
+    "files/id_8/id_8_云厂商ESG候选来源清单.xlsx"
+   ],
+   "file_count": 1
+  },
+  "10": {
+   "files": [
+    "files/id_10/id_10_四天工作制试行提案与员工意见摘要.docx"
+   ],
+   "file_count": 1
+  },
+  "13": {
+   "files": [
+    "files/id_13/id_13_数据库扩容故障复盘.md",
+    "files/id_13/id_13_直播推流故障复盘.md",
+    "files/id_13/id_13_支付回调故障复盘.md"
+   ],
+   "file_count": 3
+  },
+  "15": {
+   "files": [
+    "files/id_15/id_15_客户A电商访谈记录.docx",
+    "files/id_15/id_15_客户B医药访谈记录.docx",
+    "files/id_15/id_15_客户C制造访谈记录.docx"
+   ],
+   "file_count": 3
+  },
+  "16": {
+   "files": [
+    "files/id_16/id_16_销售邮件汇总_20260821.txt",
+    "files/id_16/id_16_区域销售群聊导出_20260817-20260821.txt",
+    "files/id_16/id_16_区域销售周报_20260817-20260821.xlsx"
+   ],
+   "file_count": 3
+  },
+  "17": {
+   "files": [
+    "files/id_17/id_17_质量组供应商审核记录_2026H1.docx",
+    "files/id_17/id_17_财务组供应商审核记录_2026H1.docx",
+    "files/id_17/id_17_信息安全组供应商审核记录_2026H1.docx",
+    "files/id_17/id_17_共享问题跟踪表_20260630.xlsx"
+   ],
+   "file_count": 4
+  },
+  "18": {
+   "files": [
+    "files/id_18/id_18_华东区域上线检查清单.xlsx",
+    "files/id_18/id_18_华南区域上线检查清单.xlsx",
+    "files/id_18/id_18_华北区域上线准备表.xlsx",
+    "files/id_18/id_18_西南区域上线检查清单.xlsx"
+   ],
+   "file_count": 4
+  },
+  "19": {
+   "files": [
+    "files/id_19/id_19_客服工单明细_202607-202608.xlsx",
+    "files/id_19/id_19_应用商店评论_202607-202608.csv"
+   ],
+   "file_count": 2
+  },
+  "20": {
+   "files": [
+    "files/id_20/id_20_软件团队项目计划_星河V2.3.xlsx",
+    "files/id_20/id_20_硬件团队项目计划_星河V2.3.xlsx",
+    "files/id_20/id_20_测试团队项目计划_星河V2.3.xlsx"
+   ],
+   "file_count": 3
+  },
+  "21": {
+   "files": [
+    "files/id_21/id_21_总部采购管理制度_V3.0.docx",
+    "files/id_21/id_21_华东分公司采购执行细则_V4.0.docx",
+    "files/id_21/id_21_华南分公司采购执行细则_V2.2.docx",
+    "files/id_21/id_21_华北分公司采购执行细则_V1.8.docx"
+   ],
+   "file_count": 4
+  },
+  "22": {
+   "files": [
+    "files/id_22/id_22_文献库A检索导出.csv",
+    "files/id_22/id_22_文献库B检索导出.csv"
+   ],
+   "file_count": 2
+  },
+  "23": {
+   "files": [
+    "files/id_23/id_23_低代码平台试用记录_202609.xlsx",
+    "files/id_23/id_23_内部流程应用需求清单_讨论稿.docx"
+   ],
+   "file_count": 2
+  },
+  "24": {
+   "files": [
+    "files/id_24/id_24_数仓资产负载与容量预测_202608.xlsx",
+    "files/id_24/id_24_三家数仓供应商报价摘要_202609.xlsx"
+   ],
+   "file_count": 2
+  },
+  "25": {
+   "files": [
+    "files/id_25/id_25_发票与费用票据样本真值表_202609.xlsx"
+   ],
+   "file_count": 1
+  },
+  "26": {
+   "files": [
+    "files/id_26/id_26_两套审批系统功能清单.xlsx",
+    "files/id_26/id_26_近一年故障记录.xlsx",
+    "files/id_26/id_26_用户反馈摘要.docx"
+   ],
+   "file_count": 3
+  },
+  "28": {
+   "files": [
+    "files/id_28/id_28_历史冷链运输数据.xlsx",
+    "files/id_28/id_28_当前冷链服务要求草案.docx"
+   ],
+   "file_count": 2
+  },
+  "29": {
+   "files": [
+    "files/id_29/id_29_云帆数据年度订阅协议草案.docx",
+    "files/id_29/id_29_星澜软件年度订阅协议草案.docx",
+    "files/id_29/id_29_瀚川云服务年度订阅协议草案.docx"
+   ],
+   "file_count": 3
+  },
+  "31": {
+   "files": [
+    "files/id_31/id_31_项目周工作记录_20261019-20261023.xlsx"
+   ],
+   "file_count": 1
+  },
+  "32": {
+   "files": [
+    "files/id_32/id_32_客户成功月报源数据_202610.xlsx",
+    "files/id_32/id_32_上月客户成功复盘示例_202609.docx"
+   ],
+   "file_count": 2
+  },
+  "33": {
+   "files": [
+    "files/id_33/id_33_核心平台路线图与风险登记_20261023.docx"
+   ],
+   "file_count": 1
+  },
+  "34": {
+   "files": [
+    "files/id_34/id_34_会员系统升级项目章程.docx",
+    "files/id_34/id_34_项目验收记录.xlsx",
+    "files/id_34/id_34_里程碑与变更计划.xlsx",
+    "files/id_34/id_34_周报汇总与问题跟踪.docx"
+   ],
+   "file_count": 4
+  },
+  "35": {
+   "files": [
+    "files/id_35/id_35_脱敏招聘进展表_20261023.xlsx",
+    "files/id_35/id_35_技术岗位需求清单_20261023.docx"
+   ],
+   "file_count": 2
+  },
+  "36": {
+   "files": [
+    "files/id_36/id_36_华东仓作业量与设备系统清单_202610.docx"
+   ],
+   "file_count": 1
+  },
+  "38": {
+   "files": [
+    "files/id_38/id_38_现有办公点人员与工位清单.xlsx",
+    "files/id_38/id_38_办公IT资产明细.xlsx",
+    "files/id_38/id_38_新址平面图与设备点位说明.pdf"
+   ],
+   "file_count": 3
+  },
+  "39": {
+   "files": [
+    "files/id_39/id_39_开户流程说明_v3.xlsx",
+    "files/id_39/id_39_退件原因统计_2026Q3.xlsx",
+    "files/id_39/id_39_客户材料清单_v5.xlsx"
+   ],
+   "file_count": 3
+  },
+  "41": {
+   "files": [
+    "files/id_41/id_41_知识库目录_2026Q3.xlsx",
+    "files/id_41/id_41_典型工作任务清单_2026年9月.xlsx",
+    "files/id_41/id_41_信息技术安全要求_v4.docx"
+   ],
+   "file_count": 3
+  },
+  "44": {
+   "files": [
+    "files/id_44/id_44_上线计划变更记录.xlsx",
+    "files/id_44/id_44_接口延期问题说明_v2.docx"
+   ],
+   "file_count": 2
+  },
+  "45": {
+   "files": [
+    "files/id_45/id_45_两次服务故障记录.docx",
+    "files/id_45/id_45_服务工单往来记录.docx",
+    "files/id_45/id_45_云服务合同SLA摘录.docx"
+   ],
+   "file_count": 3
+  },
+  "48": {
+   "files": [
+    "files/id_48/id_48_支付服务中断事实记录_v1.docx"
+   ],
+   "file_count": 1
+  },
+  "49": {
+   "files": [
+    "files/id_49/id_49_项目会议录音转写.txt"
+   ],
+   "file_count": 1
+  },
+  "50": {
+   "files": [
+    "files/id_50/id_50_账号越权事件复盘会记录.docx",
+    "files/id_50/id_50_账号越权事件时间线.txt"
+   ],
+   "file_count": 2
+  },
+  "51": {
+   "files": [
+    "files/id_51/id_51_销售管线数据_周度快照.xlsx",
+    "files/id_51/id_51_销售例会讨论速记_v2.docx"
+   ],
+   "file_count": 2
+  },
+  "52": {
+   "files": [
+    "files/id_52/id_52_董事会特别会议议程.docx",
+    "files/id_52/id_52_增资议案及测算附件.docx",
+    "files/id_52/id_52_董事会特别会议出席记录.docx",
+    "files/id_52/id_52_董事会特别会议会中笔记.docx"
+   ],
+   "file_count": 4
+  },
+  "53": {
+   "files": [
+    "files/id_53/id_53_年度框架谈判议程.docx",
+    "files/id_53/id_53_双方报价对照_2027年度.docx",
+    "files/id_53/id_53_谈判会手写笔记转录.docx"
+   ],
+   "file_count": 3
+  },
+  "54": {
+   "files": [
+    "files/id_54/id_54_运营例会现场笔记.txt",
+    "files/id_54/id_54_上期运营例会纪要模板.docx"
+   ],
+   "file_count": 2
+  },
+  "55": {
+   "files": [
+    "files/id_55/id_55_差旅制度多部门合并草案.docx"
+   ],
+   "file_count": 1
+  },
+  "56": {
+   "files": [
+    "files/id_56/id_56_企业软件服务合同草案.docx"
+   ],
+   "file_count": 1
+  },
+  "57": {
+   "files": [
+    "files/id_57/id_57_合作伙伴大会主题演讲初稿.docx"
+   ],
+   "file_count": 1
+  },
+  "58": {
+   "files": [
+    "files/id_58/id_58_中英文产品术语表.xlsx",
+    "files/id_58/id_58_LX系列产品介绍原文.docx",
+    "files/id_58/id_58_目标市场宣传规范摘录.docx"
+   ],
+   "file_count": 3
+  },
+  "59": {
+   "files": [
+    "files/id_59/id_59_FAQ导出表.xlsx",
+    "files/id_59/id_59_历史客服问答.xlsx"
+   ],
+   "file_count": 2
+  },
+  "60": {
+   "files": [
+    "files/id_60/id_60_多租户账单事件平台技术设计.docx"
+   ],
+   "file_count": 1
+  },
+  "61": {
+   "files": [
+    "files/id_61/id_61_新员工入职流程说明.docx",
+    "files/id_61/id_61_入职岗位分工.xlsx",
+    "files/id_61/id_61_近半年入职办理时长.xlsx"
+   ],
+   "file_count": 3
+  },
+  "63": {
+   "files": [
+    "files/id_63/id_63_当前安全控制矩阵.xlsx",
+    "files/id_63/id_63_资产与系统边界清单.xlsx"
+   ],
+   "file_count": 2
+  },
+  "64": {
+   "files": [
+    "files/id_64/id_64_新店筹备清单.xlsx",
+    "files/id_64/id_64_供应商排期.xlsx",
+    "files/id_64/id_64_商场交付条件.xlsx"
+   ],
+   "file_count": 3
+  },
+  "66": {
+   "files": [
+    "files/id_66/id_66_子公司ERP推广基础数据.xlsx"
+   ],
+   "file_count": 1
+  },
+  "67": {
+   "files": [
+    "files/id_67/id_67_审计问题清单.xlsx"
+   ],
+   "file_count": 1
+  },
+  "68": {
+   "files": [
+    "files/id_68/id_68_上线检查清单.xlsx",
+    "files/id_68/id_68_团队值班表.xlsx"
+   ],
+   "file_count": 2
+  },
+  "70": {
+   "files": [
+    "files/id_70/id_70_客服工单样本.xlsx",
+    "files/id_70/id_70_员工技能矩阵.xlsx",
+    "files/id_70/id_70_排班表.xlsx"
+   ],
+   "file_count": 3
+  },
+  "72": {
+   "files": [
+    "files/id_72/id_72_项目清单.xlsx",
+    "files/id_72/id_72_近期往来记录.docx",
+    "files/id_72/id_72_团队技能负荷表.xlsx"
+   ],
+   "file_count": 3
+  },
+  "73": {
+   "files": [
+    "files/id_73/id_73_项目计划基线.xlsx",
+    "files/id_73/id_73_最新任务状态.xlsx",
+    "files/id_73/id_73_验收记录.xlsx"
+   ],
+   "file_count": 3
+  },
+  "74": {
+   "files": [
+    "files/id_74/id_74_采购计划.xlsx",
+    "files/id_74/id_74_合同节点.xlsx",
+    "files/id_74/id_74_供应商沟通记录.docx"
+   ],
+   "file_count": 3
+  },
+  "75": {
+   "files": [
+    "files/id_75/id_75_六项目周报.xlsx",
+    "files/id_75/id_75_预算摘要.xlsx",
+    "files/id_75/id_75_里程碑清单.xlsx"
+   ],
+   "file_count": 3
+  },
+  "76": {
+   "files": [
+    "files/id_76/id_76_任务板导出.csv",
+    "files/id_76/id_76_三次会议纪要.docx"
+   ],
+   "file_count": 2
+  },
+  "77": {
+   "files": [
+    "files/id_77/id_77_学习平台完成记录.csv",
+    "files/id_77/id_77_HR花名册.xlsx"
+   ],
+   "file_count": 2
+  },
+  "79": {
+   "files": [
+    "files/id_79/id_79_项目问题与风险跟踪表.xlsx"
+   ],
+   "file_count": 1
+  },
+  "81": {
+   "files": [
+    "files/id_81/id_81_多团队发布计划_v3.2.xlsx",
+    "files/id_81/id_81_接口关系清单_v1.4.xlsx"
+   ],
+   "file_count": 2
+  },
+  "84": {
+   "files": [
+    "files/id_84/id_84_灾备方案_v2.3.docx",
+    "files/id_84/id_84_系统灾备清单_20260930.xlsx",
+    "files/id_84/id_84_灾备演练记录_2026.xlsx"
+   ],
+   "file_count": 3
+  },
+  "85": {
+   "files": [
+    "files/id_85/id_85_事故时间线_20260918.txt",
+    "files/id_85/id_85_监控与变更记录_20260918.xlsx",
+    "files/id_85/id_85_值班沟通记录_20260918.txt",
+    "files/id_85/id_85_临时整改表_20260922.xlsx"
+   ],
+   "file_count": 4
+  },
+  "86": {
+   "files": [
+    "files/id_86/id_86_会员拉新活动数据_20260815_20260914.xlsx",
+    "files/id_86/id_86_会员拉新活动执行记录_20260815_20260914.docx"
+   ],
+   "file_count": 2
+  },
+  "88": {
+   "files": [
+    "files/id_88/id_88_新品首月销售渠道与舆情数据.xlsx"
+   ],
+   "file_count": 1
+  },
+  "89": {
+   "files": [
+    "files/id_89/id_89_供应商入驻流程流水_202603_202609.xlsx"
+   ],
+   "file_count": 1
+  },
+  "90": {
+   "files": [
+    "files/id_90/id_90_远程入职任务与反馈记录_202608批次.xlsx"
+   ],
+   "file_count": 1
+  },
+  "91": {
+   "files": [
+    "files/id_91/id_91_部门预算申请与上季度执行摘要_2026Q4.xlsx"
+   ],
+   "file_count": 1
+  },
+  "93": {
+   "files": [
+    "files/id_93/id_93_数据库故障时间线_v0.8.docx",
+    "files/id_93/id_93_监控截图说明与告警记录_20261010.csv",
+    "files/id_93/id_93_初步处置记录_20261010.docx"
+   ],
+   "file_count": 3
+  },
+  "95": {
+   "files": [
+    "files/id_95/id_95_联合项目章程草案_v0.6.docx",
+    "files/id_95/id_95_联合项目接口清单_初版.docx",
+    "files/id_95/id_95_合同里程碑摘要_v1.1.docx"
+   ],
+   "file_count": 3
+  },
+  "98": {
+   "files": [
+    "files/id_98/id_98_告警摘要.xlsx",
+    "files/id_98/id_98_服务依赖图.docx",
+    "files/id_98/id_98_客服反馈汇总.xlsx"
+   ],
+   "file_count": 3
+  },
+  "99": {
+   "files": [
+    "files/id_99/id_99_脱敏需求池.xlsx",
+    "files/id_99/id_99_客户价值.xlsx",
+    "files/id_99/id_99_研发估算.xlsx",
+    "files/id_99/id_99_现有路线图.xlsx"
+   ],
+   "file_count": 4
+  },
+  "101": {
+   "files": [
+    "files/id_101/id_101_供应商甲方案.docx",
+    "files/id_101/id_101_供应商乙方案.docx",
+    "files/id_101/id_101_供应商丙方案.docx",
+    "files/id_101/id_101_功能响应表.xlsx",
+    "files/id_101/id_101_当前评分草稿.xlsx"
+   ],
+   "file_count": 5
+  },
+  "102": {
+   "files": [
+    "files/id_102/id_102_脱敏销售合同摘要.xlsx",
+    "files/id_102/id_102_交接记录.xlsx",
+    "files/id_102/id_102_实施问题清单.xlsx"
+   ],
+   "file_count": 3
+  },
+  "105": {
+   "files": [
+    "files/id_105/id_105_现有发布日历.xlsx",
+    "files/id_105/id_105_系统清单.xlsx",
+    "files/id_105/id_105_变更分类草案.xlsx"
+   ],
+   "file_count": 3
+  },
+  "107": {
+   "files": [
+    "files/id_107/id_107_近期升级工单.xlsx",
+    "files/id_107/id_107_响应时间记录.xlsx",
+    "files/id_107/id_107_服务等级草案.docx"
+   ],
+   "file_count": 3
+  },
+  "108": {
+   "files": [
+    "files/id_108/id_108_员工问卷导出.csv",
+    "files/id_108/id_108_部门讨论记录.docx",
+    "files/id_108/id_108_现行混合办公政策.pdf"
+   ],
+   "file_count": 3
+  },
+  "109": {
+   "files": [
+    "files/id_109/id_109_经销商反馈记录.xlsx",
+    "files/id_109/id_109_现行返利政策.docx",
+    "files/id_109/id_109_政策变更说明.docx"
+   ],
+   "file_count": 3
+  },
+  "110": {
+   "files": [
+    "files/id_110/id_110_候选甲面试评价表.docx",
+    "files/id_110/id_110_候选乙面试评价表.docx",
+    "files/id_110/id_110_岗位说明.docx",
+    "files/id_110/id_110_能力评分卡.xlsx"
+   ],
+   "file_count": 4
+  },
+  "111": {
+   "files": [
+    "files/id_111/id_111_新办公室平面图.pdf",
+    "files/id_111/id_111_部门人数.xlsx",
+    "files/id_111/id_111_员工意见汇总.xlsx"
+   ],
+   "file_count": 3
+  },
+  "112": {
+   "files": [
+    "files/id_112/id_112_顾问委员会会议记录与需求清单.docx"
+   ],
+   "file_count": 1
+  },
+  "114": {
+   "files": [
+    "files/id_114/id_114_服饰电商渠道日报_2026Q3.xlsx",
+    "files/id_114/id_114_渠道日报数据字典.xlsx"
+   ],
+   "file_count": 2
+  },
+  "116": {
+   "files": [
+    "files/id_116/id_116_华东华南门店经营明细.xlsx"
+   ],
+   "file_count": 1
+  },
+  "118": {
+   "files": [
+    "files/id_118/id_118_订阅合同清单.xlsx",
+    "files/id_118/id_118_月度订阅收入明细.xlsx",
+    "files/id_118/id_118_产品使用与工单明细.xlsx"
+   ],
+   "file_count": 3
+  },
+  "119": {
+   "files": [
+    "files/id_119/id_119_跨境物流配送明细.xlsx",
+    "files/id_119/id_119_承运商SLA摘要.xlsx"
+   ],
+   "file_count": 2
+  },
+  "121": {
+   "files": [
+    "files/id_121/id_121_部门差旅预算与报销明细.xlsx"
+   ],
+   "file_count": 1
+  },
+  "122": {
+   "files": [
+    "files/id_122/id_122_历史营销投入与效果.xlsx",
+    "files/id_122/id_122_渠道报价与最低投放规模.xlsx",
+    "files/id_122/id_122_年度业务目标与渠道需求草案.docx"
+   ],
+   "file_count": 3
+  },
+  "123": {
+   "files": [
+    "files/id_123/id_123_合同节点与应收应付明细.xlsx",
+    "files/id_123/id_123_十三周工资与固定支出计划.xlsx",
+    "files/id_123/id_123_银行余额与临时资金事项.xlsx"
+   ],
+   "file_count": 3
+  },
+  "124": {
+   "files": [
+    "files/id_124/id_124_云账单与资源标签明细.xlsx",
+    "files/id_124/id_124_资源标签台账.xlsx",
+    "files/id_124/id_124_业务量指标明细.xlsx"
+   ],
+   "file_count": 3
+  },
+  "125": {
+   "files": [
+    "files/id_125/id_125_软件许可使用明细.xlsx",
+    "files/id_125/id_125_续约报价方案明细.xlsx",
+    "files/id_125/id_125_现有合同与续约事项摘要.docx"
+   ],
+   "file_count": 3
+  },
+  "127": {
+   "files": [
+    "files/id_127/id_127_大促活动计划.xlsx",
+    "files/id_127/id_127_渠道投放日报.xlsx",
+    "files/id_127/id_127_大促订单明细.xlsx",
+    "files/id_127/id_127_大促退款记录.xlsx"
+   ],
+   "file_count": 4
+  },
+  "128": {
+   "files": [
+    "files/id_128/id_128_CRM商机导出.xlsx",
+    "files/id_128/id_128_阶段变更记录.xlsx"
+   ],
+   "file_count": 2
+  },
+  "130": {
+   "files": [
+    "files/id_130/id_130_购物车事件明细.xlsx",
+    "files/id_130/id_130_召回触达记录.xlsx",
+    "files/id_130/id_130_订单明细.xlsx"
+   ],
+   "file_count": 3
+  },
+  "132": {
+   "files": [
+    "files/id_132/id_132_续约客户清单.xlsx",
+    "files/id_132/id_132_续约活动记录.xlsx",
+    "files/id_132/id_132_续约折扣记录.xlsx",
+    "files/id_132/id_132_合同到期结果.xlsx"
+   ],
+   "file_count": 4
+  },
+  "134": {
+   "files": [
+    "files/id_134/id_134_员工敬业度问卷明细.csv",
+    "files/id_134/id_134_题目字典.csv",
+    "files/id_134/id_134_部门人数表.csv"
+   ],
+   "file_count": 3
+  },
+  "135": {
+   "files": [
+    "files/id_135/id_135_NPS问卷明细.csv"
+   ],
+   "file_count": 1
+  },
+  "136": {
+   "files": [
+    "files/id_136/id_136_培训反馈问卷.csv",
+    "files/id_136/id_136_题目说明.csv",
+    "files/id_136/id_136_考试成绩表.csv"
+   ],
+   "file_count": 3
+  },
+  "137": {
+   "files": [
+    "files/id_137/id_137_购后问卷明细.csv",
+    "files/id_137/id_137_问卷题目与选项编码.csv"
+   ],
+   "file_count": 2
+  },
+  "138": {
+   "files": [
+    "files/id_138/id_138_第一期满意度调查.csv",
+    "files/id_138/id_138_第二期满意度调查.csv",
+    "files/id_138/id_138_问卷版本对照表.csv"
+   ],
+   "file_count": 3
+  },
+  "140": {
+   "files": [
+    "files/id_140/id_140_离职访谈摘要.docx",
+    "files/id_140/id_140_离职案例属性.csv"
+   ],
+   "file_count": 2
+  },
+  "141": {
+   "files": [
+    "files/id_141/id_141_月度销售目标渠道数据.xlsx"
+   ],
+   "file_count": 1
+  },
+  "142": {
+   "files": [
+    "files/id_142/id_142_项目组合周报里程碑预算.xlsx"
+   ],
+   "file_count": 1
+  },
+  "145": {
+   "files": [
+    "files/id_145/id_145_ERP科目余额.xlsx",
+    "files/id_145/id_145_收入明细.xlsx",
+    "files/id_145/id_145_手工预算与预测表.xlsx"
+   ],
+   "file_count": 3
+  },
+  "147": {
+   "files": [
+    "files/id_147/id_147_灵臂X2产品发布方案V0.8.docx",
+    "files/id_147/id_147_灵臂X2参数表.xlsx",
+    "files/id_147/id_147_客户试点案例汇编.docx",
+    "files/id_147/id_147_品牌演示模板.pptx"
+   ],
+   "file_count": 4
+  },
+  "148": {
+   "files": [
+    "files/id_148/id_148_年度经营报告V4.docx",
+    "files/id_148/id_148_财务摘要及季度数据.xlsx",
+    "files/id_148/id_148_集团汇报模板.pptx"
+   ],
+   "file_count": 3
+  },
+  "150": {
+   "files": [
+    "files/id_150/id_150_云枢科技商业计划书V2.3.docx",
+    "files/id_150/id_150_融资与经营数据.xlsx",
+    "files/id_150/id_150_产品能力说明.xlsx",
+    "files/id_150/id_150_现有商业计划演示稿V1.0.pptx"
+   ],
+   "file_count": 4
+  },
+  "152": {
+   "files": [
+    "files/id_152/id_152_工作坊议程与现场记录.docx",
+    "files/id_152/id_152_现场照片目录.xlsx",
+    "files/id_152/id_152_小组产出汇总.xlsx"
+   ],
+   "file_count": 3
+  },
+  "154": {
+   "files": [
+    "files/id_154/id_154_客户数据隐私政策V3.2.pdf",
+    "files/id_154/id_154_数据使用案例汇编.xlsx",
+    "files/id_154/id_154_公司培训模板.pptx"
+   ],
+   "file_count": 3
+  },
+  "156": {
+   "files": [
+    "files/id_156/id_156_新CRM用户操作指南V2.1.docx",
+    "files/id_156/id_156_CRM模块清单.xlsx",
+    "files/id_156/id_156_CRM练习数据.xlsx"
+   ],
+   "file_count": 3
+  },
+  "157": {
+   "files": [
+    "files/id_157/id_157_脱敏客服录音转写.csv",
+    "files/id_157/id_157_客户投诉工单案例.docx",
+    "files/id_157/id_157_现有客服培训目录.xlsx"
+   ],
+   "file_count": 3
+  },
+  "160": {
+   "files": [
+    "files/id_160/id_160_云序HR新品资料包.docx"
+   ],
+   "file_count": 1
+  },
+  "164": {
+   "files": [
+    "files/id_164/id_164_星河项目访谈与授权材料.docx"
+   ],
+   "file_count": 1
+  },
+  "166": {
+   "files": [
+    "files/id_166/id_166_实验室安全规范与培训素材.docx"
+   ],
+   "file_count": 1
+  },
+  "172": {
+   "files": [
+    "files/id_172/id_172_门店周报合并脚本.txt",
+    "files/id_172/id_172_门店A导出_UTF8逗号.csv",
+    "files/id_172/id_172_门店B导出_GB18030分号.csv",
+    "files/id_172/id_172_门店C导出_GBK竖线.csv",
+    "files/id_172/id_172_运行错误日志.txt"
+   ],
+   "file_count": 5
+  },
+  "173": {
+   "files": [
+    "files/id_173/id_173_列表页仓库片段.txt",
+    "files/id_173/id_173_问题复现步骤.txt",
+    "files/id_173/id_173_现有测试配置.yaml"
+   ],
+   "file_count": 3
+  },
+  "174": {
+   "files": [
+    "files/id_174/id_174_交易接口错误日志.txt",
+    "files/id_174/id_174_线程与连接池监控摘要.csv",
+    "files/id_174/id_174_应用与数据源配置.yaml",
+    "files/id_174/id_174_结算确认接口代码片段.txt"
+   ],
+   "file_count": 4
+  },
+  "175": {
+   "files": [
+    "files/id_175/id_175_收入三表结构说明.docx",
+    "files/id_175/id_175_月度收入现有SQL.txt",
+    "files/id_175/id_175_收入样例与多种期望结果.xlsx"
+   ],
+   "file_count": 3
+  },
+  "176": {
+   "files": [
+    "files/id_176/id_176_当前月度汇总宏.txt",
+    "files/id_176/id_176_一号车间正常样表.xlsx",
+    "files/id_176/id_176_二号车间正常样表.xlsx",
+    "files/id_176/id_176_三号车间漏读样表.xlsx",
+    "files/id_176/id_176_共享目录结构截图转写.txt",
+    "files/id_176/id_176_宏运行报错记录.txt",
+    "files/id_176/id_176_容错修复版样例运行记录.txt"
+   ],
+   "file_count": 7
+  },
+  "177": {
+   "files": [
+    "files/id_177/id_177_支付重试模块代码片段.txt",
+    "files/id_177/id_177_支付重试接口说明.md",
+    "files/id_177/id_177_现有重试测试.txt"
+   ],
+   "file_count": 3
+  },
+  "178": {
+   "files": [
+    "files/id_178/id_178_华东分公司考勤_202609.xlsx",
+    "files/id_178/id_178_华南分公司考勤_202609.xlsx",
+    "files/id_178/id_178_华北分公司考勤_202609.xlsx",
+    "files/id_178/id_178_考勤字段说明.xlsx"
+   ],
+   "file_count": 4
+  },
+  "179": {
+   "files": [
+    "files/id_179/id_179_脱敏问卷导出.csv",
+    "files/id_179/id_179_问卷题目说明.docx",
+    "files/id_179/id_179_多版本编码表.xlsx"
+   ],
+   "file_count": 3
+  },
+  "181": {
+   "files": [
+    "files/id_181/id_181_脱敏发票样例集.pdf",
+    "files/id_181/id_181_发票字段说明表.xlsx"
+   ],
+   "file_count": 2
+  },
+  "182": {
+   "files": [
+    "files/id_182/id_182_展会名单.csv",
+    "files/id_182/id_182_官网表单.csv",
+    "files/id_182/id_182_销售上传表.csv",
+    "files/id_182/id_182_现有CRM字段说明.xlsx"
+   ],
+   "file_count": 4
+  },
+  "185": {
+   "files": [
+    "files/id_185/id_185_任务导出样例.csv",
+    "files/id_185/id_185_字段映射草案.xlsx",
+    "files/id_185/id_185_运行账号权限说明.docx"
+   ],
+   "file_count": 3
+  },
+  "187": {
+   "files": [
+    "files/id_187/id_187_客服邮件样例.txt",
+    "files/id_187/id_187_工单字段.xlsx",
+    "files/id_187/id_187_分类草案.csv"
+   ],
+   "file_count": 3
+  },
+  "194": {
+   "files": [
+    "files/id_194/id_194_组织与用户组导出.csv",
+    "files/id_194/id_194_工单系统角色定义.xlsx",
+    "files/id_194/id_194_现行访问控制政策.docx"
+   ],
+   "file_count": 3
+  },
+  "198": {
+   "files": [
+    "files/id_198/id_198_门店项目时段样例.xlsx",
+    "files/id_198/id_198_现有品牌规范.docx"
+   ],
+   "file_count": 2
+  }
+ },
+ "files": [
+  {
+   "path": "files/id_1/id_1_推荐算法本周工作汇报.txt",
+   "bytes": 4695,
+   "sha256": "fbcd0d27a86ec9428a0ef55aaa84e417229adea201c1a5158c7237e8a3f68ed3"
+  },
+  {
+   "path": "files/id_10/id_10_四天工作制试行提案与员工意见摘要.docx",
+   "bytes": 42220,
+   "sha256": "fbbbf3736ba17bcbfcb224e79a11e6d5f1894494f5d00b0fe15b374e4f097df8"
+  },
+  {
+   "path": "files/id_101/id_101_供应商丙方案.docx",
+   "bytes": 38086,
+   "sha256": "2386168bc53e09d7a37515c738c9ebe55bef574689886d963e5606ab550c0f95"
+  },
+  {
+   "path": "files/id_101/id_101_供应商乙方案.docx",
+   "bytes": 38147,
+   "sha256": "8e274c691fc6404307487b3ed6fb072e86157fbca5079d8b41f264aa66aa10b6"
+  },
+  {
+   "path": "files/id_101/id_101_供应商甲方案.docx",
+   "bytes": 38095,
+   "sha256": "7bdb150a538be001d1d6c55388670fffafda4bc5332902efe19a6905f2472e5b"
+  },
+  {
+   "path": "files/id_101/id_101_功能响应表.xlsx",
+   "bytes": 7461,
+   "sha256": "970bc8607f72e7fc4e0307de759ef269f528f780c62e1cb2eab55391025ed5f2"
+  },
+  {
+   "path": "files/id_101/id_101_当前评分草稿.xlsx",
+   "bytes": 7366,
+   "sha256": "3d9172c7f810d431e4f867d53c193e3eb798d40753493a7583a0a56f402d6fba"
+  },
+  {
+   "path": "files/id_102/id_102_交接记录.xlsx",
+   "bytes": 7669,
+   "sha256": "e9cd3cd0f29e2fc9c688220d54a6ad22ec6145dcd739fd70ee8888e64bc43011"
+  },
+  {
+   "path": "files/id_102/id_102_实施问题清单.xlsx",
+   "bytes": 7816,
+   "sha256": "42c1b565dbb07cbf227c572c97ac676e94f834d5c0a8effd8a53fa2823794b34"
+  },
+  {
+   "path": "files/id_102/id_102_脱敏销售合同摘要.xlsx",
+   "bytes": 7197,
+   "sha256": "15567bc22c5bbefbb6b7d72f33609f25c12ee0413fba083145894c0d4cdbbb60"
+  },
+  {
+   "path": "files/id_105/id_105_变更分类草案.xlsx",
+   "bytes": 7300,
+   "sha256": "7256cb3b4cd0d9e5d5cc24d58ad2f6c9a56a78e8bd86d25d8c5ca8ec5732da10"
+  },
+  {
+   "path": "files/id_105/id_105_现有发布日历.xlsx",
+   "bytes": 7460,
+   "sha256": "79451a885d35d3a4068acf81081dfa51af7760ac8ea0ed847e52c32d58325254"
+  },
+  {
+   "path": "files/id_105/id_105_系统清单.xlsx",
+   "bytes": 7869,
+   "sha256": "85492d4a01c06cbc6d6994ece4b60440b6d5b8f2c7219a5b3e0af0357226d7a1"
+  },
+  {
+   "path": "files/id_107/id_107_响应时间记录.xlsx",
+   "bytes": 6651,
+   "sha256": "c7412dc2c5eee8d87edcb414df02d0c0205af801f95b5aaff1a7eed82ae87d5d"
+  },
+  {
+   "path": "files/id_107/id_107_服务等级草案.docx",
+   "bytes": 38881,
+   "sha256": "6c9a8063868edca4f99e3147dab1fc020e22edd6c71bb0a6b2ec5e1191cbbd77"
+  },
+  {
+   "path": "files/id_107/id_107_近期升级工单.xlsx",
+   "bytes": 8493,
+   "sha256": "637e88573cb09528be5d7a303d34abb02d946e63016eb5ea5e963f887c6bda8a"
+  },
+  {
+   "path": "files/id_108/id_108_员工问卷导出.csv",
+   "bytes": 3980,
+   "sha256": "925eeec52b42944182f082baee64395f96412b0fd6c47c90fee4fe93f34e2948"
+  },
+  {
+   "path": "files/id_108/id_108_现行混合办公政策.pdf",
+   "bytes": 78150,
+   "sha256": "e046ffb4ac0c74ec1c123dd7978e2b4714154629b4e7a73056745d98e3e5a96f"
+  },
+  {
+   "path": "files/id_108/id_108_部门讨论记录.docx",
+   "bytes": 38713,
+   "sha256": "0220ffe9482635a7e26099374258dcae221ed7d284fec20c695f6133821c5cf0"
+  },
+  {
+   "path": "files/id_109/id_109_政策变更说明.docx",
+   "bytes": 38497,
+   "sha256": "e48b6ccb324a7214e562c89613cd9b98bbff6e331c9c81999e8495bce465636e"
+  },
+  {
+   "path": "files/id_109/id_109_现行返利政策.docx",
+   "bytes": 38253,
+   "sha256": "952934057c0b99e9d0773f83f41102a112ac54e4c80bf8a218abc28b36da3248"
+  },
+  {
+   "path": "files/id_109/id_109_经销商反馈记录.xlsx",
+   "bytes": 9550,
+   "sha256": "fe0086c1fab457c0f10bbcb3845371c8f6ed4ad86fe8b67cb0609f85d930d153"
+  },
+  {
+   "path": "files/id_110/id_110_候选乙面试评价表.docx",
+   "bytes": 39113,
+   "sha256": "c8abaaf0da0ab84424ff00a1fb49acf330c9bcd3fc5a29b5b3db11348df00700"
+  },
+  {
+   "path": "files/id_110/id_110_候选甲面试评价表.docx",
+   "bytes": 39108,
+   "sha256": "d7309f5bbbe512f2d87695ba741b0cb6fb6c379a1adc0f4b3e9d88cfbd2cab08"
+  },
+  {
+   "path": "files/id_110/id_110_岗位说明.docx",
+   "bytes": 38398,
+   "sha256": "29c0ba27e9ddebf69a97d39450c20832cf80b136f49e641bed5a8e984ec0b597"
+  },
+  {
+   "path": "files/id_110/id_110_能力评分卡.xlsx",
+   "bytes": 6940,
+   "sha256": "b5b1598ce2b2d6d1dd648ac146f09ccc7a6c731127c8428a49e229d2f0b3c4bb"
+  },
+  {
+   "path": "files/id_111/id_111_员工意见汇总.xlsx",
+   "bytes": 9293,
+   "sha256": "a7bad21049540a6d6b0a4c455f16d8497b4081d64b9fad9924933ecc1bf2b9ad"
+  },
+  {
+   "path": "files/id_111/id_111_新办公室平面图.pdf",
+   "bytes": 82696,
+   "sha256": "0e1c4294ee9138fd1ff85086959c355157e383d99e28961b4425a6735dd87bd7"
+  },
+  {
+   "path": "files/id_111/id_111_部门人数.xlsx",
+   "bytes": 6840,
+   "sha256": "20015444ea371bd3a0545f723b221d4963977c6a1df958e62bc3df2a5b46d8ff"
+  },
+  {
+   "path": "files/id_112/id_112_顾问委员会会议记录与需求清单.docx",
+   "bytes": 42020,
+   "sha256": "cb16f5a378d92b904267ea91a9d05e707fd4ece9989da1396972da2ffe5334db"
+  },
+  {
+   "path": "files/id_114/id_114_服饰电商渠道日报_2026Q3.xlsx",
+   "bytes": 70954,
+   "sha256": "f76a43568f75a420587d2c4b78652982aa97106192bc60dd74d0b4828e5f1c04"
+  },
+  {
+   "path": "files/id_114/id_114_渠道日报数据字典.xlsx",
+   "bytes": 7286,
+   "sha256": "a76fd01b24e9e2ea9eb7b42349e07ed763960e855e34f651844969b646ecd728"
+  },
+  {
+   "path": "files/id_116/id_116_华东华南门店经营明细.xlsx",
+   "bytes": 10874,
+   "sha256": "5f940184d8fa601caa97f49f9f9d6e69c603254da0f0be8af93e6559741be990"
+  },
+  {
+   "path": "files/id_118/id_118_产品使用与工单明细.xlsx",
+   "bytes": 7746,
+   "sha256": "640c65286c763dfa788a3e1153801abafe392cec801aa83d3e8e435189f13c16"
+  },
+  {
+   "path": "files/id_118/id_118_月度订阅收入明细.xlsx",
+   "bytes": 8153,
+   "sha256": "9ff85dec439dc966f5c5ab24b9ec139af8d45c8feb08948f9eb79af208e89c81"
+  },
+  {
+   "path": "files/id_118/id_118_订阅合同清单.xlsx",
+   "bytes": 7283,
+   "sha256": "80bacc9baeeb103e81ce2acc363c4bf9356164193eed637ea530f08e967930fd"
+  },
+  {
+   "path": "files/id_119/id_119_承运商SLA摘要.xlsx",
+   "bytes": 6848,
+   "sha256": "91299ea18ad560b88d147d2e5b77922c6cbdf4e5fcad47e6bb8bff336bffda02"
+  },
+  {
+   "path": "files/id_119/id_119_跨境物流配送明细.xlsx",
+   "bytes": 10663,
+   "sha256": "5f0385774329d6f45aeeb982a6ada2314877b5a97a86bee9ef4b7c013b910962"
+  },
+  {
+   "path": "files/id_121/id_121_部门差旅预算与报销明细.xlsx",
+   "bytes": 12039,
+   "sha256": "23bdc470a75f760dcc70b9d0f94e3744230006f245683d5f02e7a8b1bf0f2d93"
+  },
+  {
+   "path": "files/id_122/id_122_历史营销投入与效果.xlsx",
+   "bytes": 8515,
+   "sha256": "aefb5f0ce510c06f521d80ed13dabfc3a788e7b9aab316ddef6632f4ee695ca9"
+  },
+  {
+   "path": "files/id_122/id_122_年度业务目标与渠道需求草案.docx",
+   "bytes": 39185,
+   "sha256": "99ce163e3ca311c374bd69701213ad254b3fafb98b8586c886289ebd9c8ff80a"
+  },
+  {
+   "path": "files/id_122/id_122_渠道报价与最低投放规模.xlsx",
+   "bytes": 8092,
+   "sha256": "0a7a27deed259e29a852540839bd8feb36d413cbe20b10e546da9a1e7540957a"
+  },
+  {
+   "path": "files/id_123/id_123_十三周工资与固定支出计划.xlsx",
+   "bytes": 10661,
+   "sha256": "5114fa95a5a87ef22559f1ce93077619312a663852b4c2f542cf46d815b93c11"
+  },
+  {
+   "path": "files/id_123/id_123_合同节点与应收应付明细.xlsx",
+   "bytes": 9674,
+   "sha256": "5276a8e9fda077033babc06d2d6930ebe90f307521f1e3cebf2ff1cb4910c16c"
+  },
+  {
+   "path": "files/id_123/id_123_银行余额与临时资金事项.xlsx",
+   "bytes": 7892,
+   "sha256": "d297cb0b331f8e71b0508a29bdbf1805088ad2ffe01b5b7aec90639bbdfde979"
+  },
+  {
+   "path": "files/id_124/id_124_业务量指标明细.xlsx",
+   "bytes": 6834,
+   "sha256": "c31369e699d610bb91dcde630bbc6f796bcbe7a381c96f1f4d35cf0040337c89"
+  },
+  {
+   "path": "files/id_124/id_124_云账单与资源标签明细.xlsx",
+   "bytes": 9357,
+   "sha256": "6b55a627ff9eb3efa746f19851b017639e09cde1b2b52462bf2fe8ddeaca0dd9"
+  },
+  {
+   "path": "files/id_124/id_124_资源标签台账.xlsx",
+   "bytes": 7583,
+   "sha256": "9cfcb6030cb3b04ddae2757c97f6217069d23d5f6ee6abec8e3fc8847b7eedc9"
+  },
+  {
+   "path": "files/id_125/id_125_现有合同与续约事项摘要.docx",
+   "bytes": 38952,
+   "sha256": "54f8a757b98c4ad22ed73cafae03978e2c9d1ce8045461ef661af3bc3916874f"
+  },
+  {
+   "path": "files/id_125/id_125_续约报价方案明细.xlsx",
+   "bytes": 7290,
+   "sha256": "7172b5fc361d85cdc12e70b2d0f6b4eb4ee875aa45de43049bb60e40d03ec9d3"
+  },
+  {
+   "path": "files/id_125/id_125_软件许可使用明细.xlsx",
+   "bytes": 8123,
+   "sha256": "ada157f2031ab34d202ad91ba6fd7e378383c3a0cf8d55af4dc6eb6d372d244b"
+  },
+  {
+   "path": "files/id_127/id_127_大促活动计划.xlsx",
+   "bytes": 6460,
+   "sha256": "d1084a6f9abcd7e5bdaa890ed88d90e14c446f4f58879d1bff803c6c9d61c79e"
+  },
+  {
+   "path": "files/id_127/id_127_大促订单明细.xlsx",
+   "bytes": 7356,
+   "sha256": "404a292a14aa5ededc04521f699bae5fd5c1c381e620337ae31958299012416c"
+  },
+  {
+   "path": "files/id_127/id_127_大促退款记录.xlsx",
+   "bytes": 6157,
+   "sha256": "248581eb2739ecc1229b7bd0cf87abe926047d1e3a0e7a9e5fc37618b4912273"
+  },
+  {
+   "path": "files/id_127/id_127_渠道投放日报.xlsx",
+   "bytes": 6593,
+   "sha256": "4205a640042d863c5579d9a29bba31258b8f4b754e00a51a17c385dc4aa40b09"
+  },
+  {
+   "path": "files/id_128/id_128_CRM商机导出.xlsx",
+   "bytes": 7927,
+   "sha256": "0cecee98372bd2a505b001299bef04b01e32f1881e80c5a6ca7f4d1d260af8db"
+  },
+  {
+   "path": "files/id_128/id_128_阶段变更记录.xlsx",
+   "bytes": 7703,
+   "sha256": "cc132f646b19bcf08afcfe94a15f3eb7cacc8ed264d9b71b4085a4fd1fbaa92f"
+  },
+  {
+   "path": "files/id_13/id_13_支付回调故障复盘.md",
+   "bytes": 4743,
+   "sha256": "79e309c9833ffcfb47088a375c2dda7290249499b38c8ab7e1e2b0fa55ff9ad5"
+  },
+  {
+   "path": "files/id_13/id_13_数据库扩容故障复盘.md",
+   "bytes": 3729,
+   "sha256": "f0d4f134c55f26042c662f8e6f403101093bc52d6ad996e15af9a45f08ce0cfe"
+  },
+  {
+   "path": "files/id_13/id_13_直播推流故障复盘.md",
+   "bytes": 3573,
+   "sha256": "f5b284781c35b26388038d489ee81004828bfc83fa14042680c88ef973c1dc11"
+  },
+  {
+   "path": "files/id_130/id_130_召回触达记录.xlsx",
+   "bytes": 7490,
+   "sha256": "429e5739cae36ea4dd475cc5ca43313ee2fd83698fcca9a63db888825b4dd26c"
+  },
+  {
+   "path": "files/id_130/id_130_订单明细.xlsx",
+   "bytes": 6807,
+   "sha256": "b445c094db9dd6cfb5be8d3e025791dbefdf83f00afcc694edf4e860ba48c3ef"
+  },
+  {
+   "path": "files/id_130/id_130_购物车事件明细.xlsx",
+   "bytes": 7886,
+   "sha256": "db5960b083234e492deb0ef02e8fdcad06cef996643d0be344c57dbe6fe44b1c"
+  },
+  {
+   "path": "files/id_132/id_132_合同到期结果.xlsx",
+   "bytes": 6550,
+   "sha256": "93fefb2e27dfc7b6253db950f4b3bae8de625efe5828e14355ce3141e37b68d6"
+  },
+  {
+   "path": "files/id_132/id_132_续约客户清单.xlsx",
+   "bytes": 6834,
+   "sha256": "bb5f1c68a22e380068e9406ac5e22f72ca945a0d9bd750a32acad4bc7bc1eaf8"
+  },
+  {
+   "path": "files/id_132/id_132_续约折扣记录.xlsx",
+   "bytes": 6158,
+   "sha256": "bc092ca91f70d14c55600ddec948492b3b8ce0d3b5aa93df91e158d4dd5996bb"
+  },
+  {
+   "path": "files/id_132/id_132_续约活动记录.xlsx",
+   "bytes": 7666,
+   "sha256": "92f9bad1368d6fce8e92d9190f2d1e08de1bd98eaae17fa582ea7672c3a722de"
+  },
+  {
+   "path": "files/id_134/id_134_员工敬业度问卷明细.csv",
+   "bytes": 3050,
+   "sha256": "6491f7c71e222f45acc9646da76229b463c3f396e2490553883fca613682106a"
+  },
+  {
+   "path": "files/id_134/id_134_部门人数表.csv",
+   "bytes": 1212,
+   "sha256": "912b9da0427f3d99284f303ab30ad26edc1529b4ecb2ee9980f494cce2d52022"
+  },
+  {
+   "path": "files/id_134/id_134_题目字典.csv",
+   "bytes": 2856,
+   "sha256": "7a87848e680f6f6a8b287f4ff4b0a1cd73d7ed4ffa4404241a50245a0326cdcc"
+  },
+  {
+   "path": "files/id_135/id_135_NPS问卷明细.csv",
+   "bytes": 6402,
+   "sha256": "5e2dae408c4dd234093d4d70525b28721a36310b65d4d3e83bd2d3eba3dbc1c0"
+  },
+  {
+   "path": "files/id_136/id_136_培训反馈问卷.csv",
+   "bytes": 3205,
+   "sha256": "08736ef144b933e4594f46327d879f5fc3d5e00a5ab5427a0a2750cf20a4893d"
+  },
+  {
+   "path": "files/id_136/id_136_考试成绩表.csv",
+   "bytes": 2124,
+   "sha256": "25a7450934a5da9b02c78cba8963309130184778352751170c92bccb7334c43a"
+  },
+  {
+   "path": "files/id_136/id_136_题目说明.csv",
+   "bytes": 1328,
+   "sha256": "b3fad97425ac7a5a6c9c68e1b494df9a47cb968435e882ed76fc594b04448804"
+  },
+  {
+   "path": "files/id_137/id_137_购后问卷明细.csv",
+   "bytes": 4032,
+   "sha256": "e17c36c5deea99a84a1eba95b2285440ac8777425d638d3446d8204d0c6b1bde"
+  },
+  {
+   "path": "files/id_137/id_137_问卷题目与选项编码.csv",
+   "bytes": 1695,
+   "sha256": "90ac2930061f0f514eaf0cadf2382803a66c079ff54f684a1652671d489d822a"
+  },
+  {
+   "path": "files/id_138/id_138_第一期满意度调查.csv",
+   "bytes": 2385,
+   "sha256": "f47c8e76acf55e7edbeb3727fc81ad0b581216eccfc1446566c60da9493a10f5"
+  },
+  {
+   "path": "files/id_138/id_138_第二期满意度调查.csv",
+   "bytes": 2519,
+   "sha256": "744aee1e35e87153437305a62d67d36209634e94aea31fce7f7a195ff8e69466"
+  },
+  {
+   "path": "files/id_138/id_138_问卷版本对照表.csv",
+   "bytes": 1146,
+   "sha256": "643175d52dba258eb38e541e495ed90774daebdbe4f7be0213414939c6b5f601"
+  },
+  {
+   "path": "files/id_140/id_140_离职案例属性.csv",
+   "bytes": 1567,
+   "sha256": "479064dcda886f90a1949ea090bf2b7fe16a2caf26a12b9f6bd697a9f1d150aa"
+  },
+  {
+   "path": "files/id_140/id_140_离职访谈摘要.docx",
+   "bytes": 38827,
+   "sha256": "8d34656aad99b874c242e939967fab6d3cef73c105997ceeeb2bb9baefae6495"
+  },
+  {
+   "path": "files/id_141/id_141_月度销售目标渠道数据.xlsx",
+   "bytes": 8097,
+   "sha256": "c8a7c7ae3112356ee62ffb3c757db40e54d8008c48a40ff08f815d1727e1d033"
+  },
+  {
+   "path": "files/id_142/id_142_项目组合周报里程碑预算.xlsx",
+   "bytes": 8914,
+   "sha256": "8d46cb8e83c31eb9056575d536ee381a8ab5d1e25b406ba11fd106a8381f6aba"
+  },
+  {
+   "path": "files/id_145/id_145_ERP科目余额.xlsx",
+   "bytes": 7286,
+   "sha256": "3e60bf9bf2b5da5e84b4951ed533aa6edc0c5dc6be142515652bf30e9b44aeda"
+  },
+  {
+   "path": "files/id_145/id_145_手工预算与预测表.xlsx",
+   "bytes": 7512,
+   "sha256": "ce4913cea13f57fe1f02bb26b29f863ba3c8a375c34bca4bbc097041631a9bdd"
+  },
+  {
+   "path": "files/id_145/id_145_收入明细.xlsx",
+   "bytes": 7793,
+   "sha256": "ecae0a43f905e139245d22a0d3d89da4cd8b8ee7e9d01cb698e1d5952f85e5d1"
+  },
+  {
+   "path": "files/id_147/id_147_品牌演示模板.pptx",
+   "bytes": 36945,
+   "sha256": "7233f6ae9e4bf315b1fff04946e8010c216f6e9b4aa3dcd3f2f21580503b8419"
+  },
+  {
+   "path": "files/id_147/id_147_客户试点案例汇编.docx",
+   "bytes": 38226,
+   "sha256": "ca345a6043f61c93a3a6f1750e537b84d332ce43a3b17ea9414fb3e0aca0b8ed"
+  },
+  {
+   "path": "files/id_147/id_147_灵臂X2产品发布方案V0.8.docx",
+   "bytes": 38957,
+   "sha256": "8cae3384c01bcbfaf46b8ead96b188b3cbb8c42993fded13b29a48551cef0966"
+  },
+  {
+   "path": "files/id_147/id_147_灵臂X2参数表.xlsx",
+   "bytes": 7156,
+   "sha256": "3e69e9cc0836338d0c9cd049442191f4068f14e49492130cac1a188b57cf4333"
+  },
+  {
+   "path": "files/id_148/id_148_年度经营报告V4.docx",
+   "bytes": 39707,
+   "sha256": "980b133e9a4d1602df699071f8b4c2739191dedaab33f60f963390d3820080d0"
+  },
+  {
+   "path": "files/id_148/id_148_财务摘要及季度数据.xlsx",
+   "bytes": 6398,
+   "sha256": "8ba669da758a6c14e0270a01cf22ca4501dbfef397a61d92ca2666a1539ab24b"
+  },
+  {
+   "path": "files/id_148/id_148_集团汇报模板.pptx",
+   "bytes": 36874,
+   "sha256": "9c82cbeedf9d188a6b9e477f0d587748279968c1bef252343c0ce9c542643485"
+  },
+  {
+   "path": "files/id_15/id_15_客户A电商访谈记录.docx",
+   "bytes": 40270,
+   "sha256": "179be02b9829497a1bde28489f30af1e18f0f413e77ab3ae5e014481c8dcec8f"
+  },
+  {
+   "path": "files/id_15/id_15_客户B医药访谈记录.docx",
+   "bytes": 40183,
+   "sha256": "b016a891bbf0c73b8938ecebcb894d4bd21d16cbd7e6f13fb0a54d24ea1bbb4d"
+  },
+  {
+   "path": "files/id_15/id_15_客户C制造访谈记录.docx",
+   "bytes": 39995,
+   "sha256": "b1d8e91b1d61dcc62b2ca559d8ac8e59c1b207f60d89b6d54d52b64a220a63b9"
+  },
+  {
+   "path": "files/id_150/id_150_云枢科技商业计划书V2.3.docx",
+   "bytes": 39701,
+   "sha256": "2097f46a858a21a03e4240443fc7a921bc9faf5d0fae25218e0f1b1693391457"
+  },
+  {
+   "path": "files/id_150/id_150_产品能力说明.xlsx",
+   "bytes": 6999,
+   "sha256": "23b01a384115d02895f0dbd1eb7ea9ead9f962043c67b89589c7da1ec6818e94"
+  },
+  {
+   "path": "files/id_150/id_150_现有商业计划演示稿V1.0.pptx",
+   "bytes": 38103,
+   "sha256": "331ff40d8aee6591862fdc54f4df9ec43bc6ae8aacc0f7ebb23fe92dfcc6cee9"
+  },
+  {
+   "path": "files/id_150/id_150_融资与经营数据.xlsx",
+   "bytes": 7347,
+   "sha256": "5ecfcf4666e6ceab7f1a1cf1efafc1c7b187c344ec9c9114b5d91add312d2db0"
+  },
+  {
+   "path": "files/id_152/id_152_小组产出汇总.xlsx",
+   "bytes": 7745,
+   "sha256": "77a91f86a5450c7a0f6253bd5d10c9aaab1e48bbbaa0bb9051406b2db764999d"
+  },
+  {
+   "path": "files/id_152/id_152_工作坊议程与现场记录.docx",
+   "bytes": 39347,
+   "sha256": "6ab43051351c4d2a1131b73b7b8e1df1e182675fb7304bcaa54b32fad43ac028"
+  },
+  {
+   "path": "files/id_152/id_152_现场照片目录.xlsx",
+   "bytes": 7477,
+   "sha256": "5b61c28bb525ea956151483a53dec9d3697c0958f19bcd01f96534e2f4fd3a8d"
+  },
+  {
+   "path": "files/id_154/id_154_公司培训模板.pptx",
+   "bytes": 36731,
+   "sha256": "7bb3017da7feef727c5aab179ddb1cd8bba7d4ce5891b388d87e874287088348"
+  },
+  {
+   "path": "files/id_154/id_154_客户数据隐私政策V3.2.pdf",
+   "bytes": 123449,
+   "sha256": "16a88e25cd142101b2fafea4d1163122642a15a7c9fd5d70e1992cda23a116f5"
+  },
+  {
+   "path": "files/id_154/id_154_数据使用案例汇编.xlsx",
+   "bytes": 8808,
+   "sha256": "87c6da19fd2acb8bf784ee9af2daf1a88d9ebde86cf1562ec42efa4fbd9c9bf2"
+  },
+  {
+   "path": "files/id_156/id_156_CRM模块清单.xlsx",
+   "bytes": 7414,
+   "sha256": "51d57263b7db0adf1c8064288d2c9855c2ab0a74a404eee71d4bfb8241ac7d69"
+  },
+  {
+   "path": "files/id_156/id_156_CRM练习数据.xlsx",
+   "bytes": 7603,
+   "sha256": "7454a3a63ab21cf95834daddb3710bea0f9099321a76dbe30170b7844d3d9929"
+  },
+  {
+   "path": "files/id_156/id_156_新CRM用户操作指南V2.1.docx",
+   "bytes": 39997,
+   "sha256": "219a7d2705c8c0bec4742dda3309ebccd11dbee04d698472818fe346db03b3dd"
+  },
+  {
+   "path": "files/id_157/id_157_客户投诉工单案例.docx",
+   "bytes": 39901,
+   "sha256": "03668373f0b9570d1614ae79ad7f4849834529ea6e54af44a13faa0d6e30a43a"
+  },
+  {
+   "path": "files/id_157/id_157_现有客服培训目录.xlsx",
+   "bytes": 6891,
+   "sha256": "4cebbf91c5a6bbc46607ef8963adb02770a798e682560d18bfe14ae4abe89fb8"
+  },
+  {
+   "path": "files/id_157/id_157_脱敏客服录音转写.csv",
+   "bytes": 5795,
+   "sha256": "d00f698fc36687c483c152bd7b04ec2f104fced4fb98e4759c072c65d4425ff3"
+  },
+  {
+   "path": "files/id_16/id_16_区域销售周报_20260817-20260821.xlsx",
+   "bytes": 7175,
+   "sha256": "43cce02334ff9a770e2147b7d283d28851af37caa3aa9796549041a85ded2c91"
+  },
+  {
+   "path": "files/id_16/id_16_区域销售群聊导出_20260817-20260821.txt",
+   "bytes": 3050,
+   "sha256": "a90d4ad9c3d7bd1219f19d26f1e093611ecc51b140383369ceb186c2c89b4867"
+  },
+  {
+   "path": "files/id_16/id_16_销售邮件汇总_20260821.txt",
+   "bytes": 3023,
+   "sha256": "1d3629c0fb79a0930b04f675711300e7fc167bc624d6666470329917ee0e0a58"
+  },
+  {
+   "path": "files/id_160/id_160_云序HR新品资料包.docx",
+   "bytes": 41761,
+   "sha256": "ed8a8095f0444964ff0f2ee627899264660130d38979bd294ba312c178ac2f86"
+  },
+  {
+   "path": "files/id_164/id_164_星河项目访谈与授权材料.docx",
+   "bytes": 42202,
+   "sha256": "b58d6653882d1bd0fe951cd2968aa53ab1d7229d3a39b3fc94524077cab2da36"
+  },
+  {
+   "path": "files/id_166/id_166_实验室安全规范与培训素材.docx",
+   "bytes": 43841,
+   "sha256": "9560aca0e9f4291dcabc39360da815c285f4f5b38221203e06c1534e8af2a2fb"
+  },
+  {
+   "path": "files/id_17/id_17_信息安全组供应商审核记录_2026H1.docx",
+   "bytes": 37967,
+   "sha256": "9003807128e891fcc5adfcd77ccd79e4f72bb95b5db921d3651dbaf36fa80392"
+  },
+  {
+   "path": "files/id_17/id_17_共享问题跟踪表_20260630.xlsx",
+   "bytes": 7713,
+   "sha256": "3fd0197207b70117a9200ae094ff1745a5241161d1db95f9541469e23f2c8aae"
+  },
+  {
+   "path": "files/id_17/id_17_财务组供应商审核记录_2026H1.docx",
+   "bytes": 37839,
+   "sha256": "68b215b781bb2f8fd107fe1ea70e89da93e5d9fffc8d721d5796bd49a80b5320"
+  },
+  {
+   "path": "files/id_17/id_17_质量组供应商审核记录_2026H1.docx",
+   "bytes": 37902,
+   "sha256": "b7968046a96b531875232c480840256e191276dc73951184d1abac357b142d0d"
+  },
+  {
+   "path": "files/id_172/id_172_运行错误日志.txt",
+   "bytes": 2155,
+   "sha256": "e537000e34a4d1f6aabe03c4f39c44a142de23dd269307f976c72ba52163e4ee"
+  },
+  {
+   "path": "files/id_172/id_172_门店A导出_UTF8逗号.csv",
+   "bytes": 421,
+   "sha256": "82ed9cc229c20033a7293509e7e0827cdfbfa99a8eca2f955909b5d57f514a1b"
+  },
+  {
+   "path": "files/id_172/id_172_门店B导出_GB18030分号.csv",
+   "bytes": 435,
+   "sha256": "7996244636c020e7c7c84522172279e3d889587f50e3b2d2dfc3756e9c50fe54"
+  },
+  {
+   "path": "files/id_172/id_172_门店C导出_GBK竖线.csv",
+   "bytes": 495,
+   "sha256": "305752ec8eaec97199a4490c3ea39a16bda9f39218c162a90c3234af52a1147b"
+  },
+  {
+   "path": "files/id_172/id_172_门店周报合并脚本.txt",
+   "bytes": 978,
+   "sha256": "5d9d02af972b5200944654af1246ce0a89b22cdb65e336023a61464dbc5a1950"
+  },
+  {
+   "path": "files/id_173/id_173_列表页仓库片段.txt",
+   "bytes": 2700,
+   "sha256": "e704ca6a5edd75a4456b7cb279706139eb8800a4f9eadc010502899b401c7e94"
+  },
+  {
+   "path": "files/id_173/id_173_现有测试配置.yaml",
+   "bytes": 1014,
+   "sha256": "d5ec89ef31d8027afe6b8e4ff8a942947a77f2ce4d3988fefb87a1466a678e54"
+  },
+  {
+   "path": "files/id_173/id_173_问题复现步骤.txt",
+   "bytes": 1574,
+   "sha256": "7f5849977938f051e9d192df737ccfdfdbd9c40bb96bdb98acf16d8fd87afa92"
+  },
+  {
+   "path": "files/id_174/id_174_交易接口错误日志.txt",
+   "bytes": 4130,
+   "sha256": "1d1e45d538febdf95c7f3ede9fadc23826e9bad4c0976f73cc76f44486458367"
+  },
+  {
+   "path": "files/id_174/id_174_应用与数据源配置.yaml",
+   "bytes": 989,
+   "sha256": "73883d5a9f013f36f20876f7256ed51ddd15426f792065c37db2117919e38d69"
+  },
+  {
+   "path": "files/id_174/id_174_线程与连接池监控摘要.csv",
+   "bytes": 2459,
+   "sha256": "fb4736c9a06daa04244900fdce989cb8f96202a190ada402fa1aadc6f0fa4865"
+  },
+  {
+   "path": "files/id_174/id_174_结算确认接口代码片段.txt",
+   "bytes": 2902,
+   "sha256": "9c75efa5e3ce3adcc8051f2b066b63f4d53e0abc1ca90e30877a24d6d96f6160"
+  },
+  {
+   "path": "files/id_175/id_175_收入三表结构说明.docx",
+   "bytes": 39490,
+   "sha256": "0bb42c2b71994b50923f472522c809130254bc826c43b47c20373c48e99b576e"
+  },
+  {
+   "path": "files/id_175/id_175_收入样例与多种期望结果.xlsx",
+   "bytes": 9217,
+   "sha256": "86c647b45529e3708059c1aed45794ec73a1a6203840890d757a8d460ad1fb66"
+  },
+  {
+   "path": "files/id_175/id_175_月度收入现有SQL.txt",
+   "bytes": 2148,
+   "sha256": "49f6821130edb2cf582aa5ed13d675ed13748f2b4ff4d4ca8384148327794f71"
+  },
+  {
+   "path": "files/id_176/id_176_一号车间正常样表.xlsx",
+   "bytes": 5917,
+   "sha256": "45041ba5a9bb5460c50f95a1cbf4a32f2243a00a4d5d2217ded515016a625c29"
+  },
+  {
+   "path": "files/id_176/id_176_三号车间漏读样表.xlsx",
+   "bytes": 5982,
+   "sha256": "81ef15a37e1b96f706753a1fc5f3ff0152fb37b8dc93f7ed831d91d7d7281e19"
+  },
+  {
+   "path": "files/id_176/id_176_二号车间正常样表.xlsx",
+   "bytes": 5832,
+   "sha256": "de6df981da9cea1aef0ae3cdacba29967c9c3bedd9e9bfa93d744b2d766c9f01"
+  },
+  {
+   "path": "files/id_176/id_176_共享目录结构截图转写.txt",
+   "bytes": 1878,
+   "sha256": "3f0afc27f77a06440d27a7e627e3c119b778f58c29d7ed34b991ad0939766476"
+  },
+  {
+   "path": "files/id_176/id_176_宏运行报错记录.txt",
+   "bytes": 2942,
+   "sha256": "ed917b2e72d5afe9b1bd14ca6d1eec91010fc5611f36cf95fef0588b39f7374c"
+  },
+  {
+   "path": "files/id_176/id_176_容错修复版样例运行记录.txt",
+   "bytes": 1843,
+   "sha256": "200b76f66af1f74525218812f827a2c3f3ff9908af83e61b4c73856139670808"
+  },
+  {
+   "path": "files/id_176/id_176_当前月度汇总宏.txt",
+   "bytes": 3444,
+   "sha256": "44b8116a8ee933de075fdfe9c9b3a84395b107715bd77ec1fe68eaf558768363"
+  },
+  {
+   "path": "files/id_177/id_177_支付重试接口说明.md",
+   "bytes": 3611,
+   "sha256": "cbbfbf725db7b9edcc4d3cfc2cf28a20700efff44c41aeca2a52a28f8939cd38"
+  },
+  {
+   "path": "files/id_177/id_177_支付重试模块代码片段.txt",
+   "bytes": 4535,
+   "sha256": "a5ddb6c78e4895211c536373cecbbe3ae064095a2a23f1be050f091986a5a6a0"
+  },
+  {
+   "path": "files/id_177/id_177_现有重试测试.txt",
+   "bytes": 3971,
+   "sha256": "6332017ff6a94411245563707451a08386551d404e2cbbfdf9d0e94a1258404f"
+  },
+  {
+   "path": "files/id_178/id_178_华东分公司考勤_202609.xlsx",
+   "bytes": 6068,
+   "sha256": "2b77a56ad4595cef8539caf7dbd114ab0887ba5b8c6736d960e8dd87af58b798"
+  },
+  {
+   "path": "files/id_178/id_178_华北分公司考勤_202609.xlsx",
+   "bytes": 5920,
+   "sha256": "371a253d8fba99866dc155e1e5c47a0f34147fbf37e8d79ae4aa27d13f370dce"
+  },
+  {
+   "path": "files/id_178/id_178_华南分公司考勤_202609.xlsx",
+   "bytes": 6324,
+   "sha256": "b8aae7b37defb8ff82b57fd445d6efa16ad5d53fe6714ea2580664d3e69091a0"
+  },
+  {
+   "path": "files/id_178/id_178_考勤字段说明.xlsx",
+   "bytes": 6849,
+   "sha256": "a7f7d2cf16acbe133cee8e6964fcf2049fa6791d58ee98d1b1d1d5cca9f69b2b"
+  },
+  {
+   "path": "files/id_179/id_179_多版本编码表.xlsx",
+   "bytes": 7638,
+   "sha256": "2e88c888e52bf9c9a2cfb7e7eaba8198233e1c8256739711bb32e97cd2ef5eb1"
+  },
+  {
+   "path": "files/id_179/id_179_脱敏问卷导出.csv",
+   "bytes": 2303,
+   "sha256": "bc14753c908ef4aeb549fecca1a4430c78aa853968de5d5e98143f0f46ec18c3"
+  },
+  {
+   "path": "files/id_179/id_179_问卷题目说明.docx",
+   "bytes": 38855,
+   "sha256": "d7f3e8eb9f96cc49bba129f3b2cc5a9410f73649aedf41f3e1c2a4b3dd8eeabd"
+  },
+  {
+   "path": "files/id_18/id_18_华东区域上线检查清单.xlsx",
+   "bytes": 6483,
+   "sha256": "bb2364cce395ae3d7345de9a5d11bb41a1c8d9d9a41555fa663cafd0da2ccab5"
+  },
+  {
+   "path": "files/id_18/id_18_华北区域上线准备表.xlsx",
+   "bytes": 6507,
+   "sha256": "a4b83570e3fd1c7a77badfcf88f74a10fbe0efa6b3c5fc9edd0b3249f2f56390"
+  },
+  {
+   "path": "files/id_18/id_18_华南区域上线检查清单.xlsx",
+   "bytes": 6651,
+   "sha256": "431ea3de38ef863252f8e3340fc7664769e3877724e85440e1ce660c8559d1f1"
+  },
+  {
+   "path": "files/id_18/id_18_西南区域上线检查清单.xlsx",
+   "bytes": 6480,
+   "sha256": "75000db7f36db34cb2d8fa9fe101598b5eb8b03543f7343feea85c57d0a1c60c"
+  },
+  {
+   "path": "files/id_181/id_181_发票字段说明表.xlsx",
+   "bytes": 9074,
+   "sha256": "2dedcdf1f56eb34ca7f0d02a215fc0fc126c77906b2ca508f3faa701295eaa5b"
+  },
+  {
+   "path": "files/id_181/id_181_脱敏发票样例集.pdf",
+   "bytes": 80197,
+   "sha256": "6095bbd8219f89cf410a505c102e525b33444b44ef7d7b91f03a5efe405b648a"
+  },
+  {
+   "path": "files/id_182/id_182_官网表单.csv",
+   "bytes": 1686,
+   "sha256": "af6b92e1bfe8a68c51ca96d1be397b9677aea308732d8c240a592df10b4f09ac"
+  },
+  {
+   "path": "files/id_182/id_182_展会名单.csv",
+   "bytes": 1883,
+   "sha256": "637904d73c97ca038512bcc46cffc7e1d6cd2f05a3362f08a9939c9c5bd4a9e5"
+  },
+  {
+   "path": "files/id_182/id_182_现有CRM字段说明.xlsx",
+   "bytes": 7202,
+   "sha256": "6bdf33db0f3cd5817fb520edd84c97ce88c8e8bed1a23c68c34646c930697038"
+  },
+  {
+   "path": "files/id_182/id_182_销售上传表.csv",
+   "bytes": 2578,
+   "sha256": "b48312ffd307459b2c5a856e45c0c630545958c9b80ea8f881ffd06d1928dd3f"
+  },
+  {
+   "path": "files/id_185/id_185_任务导出样例.csv",
+   "bytes": 3095,
+   "sha256": "ac835b7ae9b908f1b8ae64a577da97a5048d554931014e4a582ae9eb7a97c267"
+  },
+  {
+   "path": "files/id_185/id_185_字段映射草案.xlsx",
+   "bytes": 7526,
+   "sha256": "05252cb49a45c08dac72de500cec66df37108b30f486a16da4169534eac03d03"
+  },
+  {
+   "path": "files/id_185/id_185_运行账号权限说明.docx",
+   "bytes": 38624,
+   "sha256": "0ba24d3523556ec074ddcca8635eb976ad254d3be239c4485c85a9b9b689f0fd"
+  },
+  {
+   "path": "files/id_187/id_187_分类草案.csv",
+   "bytes": 2064,
+   "sha256": "074cd25ce269b4b0b2efb02d7aaebd65cb98a941d3967bd29802a64a02b593db"
+  },
+  {
+   "path": "files/id_187/id_187_客服邮件样例.txt",
+   "bytes": 6797,
+   "sha256": "86651db1575a90902ac1d661fe300c145e685e1c98ab232595a2e1e1548fa991"
+  },
+  {
+   "path": "files/id_187/id_187_工单字段.xlsx",
+   "bytes": 7106,
+   "sha256": "78ea9fd0f8474c836fc002bd86cb88e423f43b9d474ab72e44f9015655b63768"
+  },
+  {
+   "path": "files/id_19/id_19_客服工单明细_202607-202608.xlsx",
+   "bytes": 8825,
+   "sha256": "39d3865527eb2c2d3e423baa6095cff38c1020a0670f31ae613f5a614a5226d2"
+  },
+  {
+   "path": "files/id_19/id_19_应用商店评论_202607-202608.csv",
+   "bytes": 4964,
+   "sha256": "84b6e61a93c03ceaa9412719344b2ab194a1e95905ed15a8ce57f1f89aef8280"
+  },
+  {
+   "path": "files/id_194/id_194_工单系统角色定义.xlsx",
+   "bytes": 6958,
+   "sha256": "177d9878369c31735a3998456c9e880ad0b3419f5bb59a0bd94a999043fe689e"
+  },
+  {
+   "path": "files/id_194/id_194_现行访问控制政策.docx",
+   "bytes": 39888,
+   "sha256": "f8b9cd12214b216bf41935fb9000fc5511e8b436aa5a72c34802bf9d8af98eb5"
+  },
+  {
+   "path": "files/id_194/id_194_组织与用户组导出.csv",
+   "bytes": 3045,
+   "sha256": "1f0eeabd77628fda995912a22fea8d32915545c102e7537b737251fb0a8389d2"
+  },
+  {
+   "path": "files/id_198/id_198_现有品牌规范.docx",
+   "bytes": 40372,
+   "sha256": "d65cf06cba4df953fa107fb4f87a0fdb4a992760dc0a400ff5e93c814d3fad45"
+  },
+  {
+   "path": "files/id_198/id_198_门店项目时段样例.xlsx",
+   "bytes": 8958,
+   "sha256": "1ab3d1b904c5b17248a829c04066661addc0848ef21edae91582673227060997"
+  },
+  {
+   "path": "files/id_2/id_2_本周商品运营与推荐改版工作记录.xlsx",
+   "bytes": 8283,
+   "sha256": "cc10794f73623333531dc818548c900663f92f906a469d588d85274ff4337ed0"
+  },
+  {
+   "path": "files/id_20/id_20_测试团队项目计划_星河V2.3.xlsx",
+   "bytes": 6826,
+   "sha256": "ebf0ec3ca20b0c15983f83bb8b07734d566d29d480f349c4944fa1cdaf8c629c"
+  },
+  {
+   "path": "files/id_20/id_20_硬件团队项目计划_星河V2.3.xlsx",
+   "bytes": 6913,
+   "sha256": "8196d623928c7f640cfb2c3ddccf65d9e9b8f30ca1b1b2883155e3f032901576"
+  },
+  {
+   "path": "files/id_20/id_20_软件团队项目计划_星河V2.3.xlsx",
+   "bytes": 7063,
+   "sha256": "8febe1f5d39d85c1c48269ddcf802d670eb514bd82525aa10505ac65f819db3a"
+  },
+  {
+   "path": "files/id_21/id_21_华东分公司采购执行细则_V4.0.docx",
+   "bytes": 38566,
+   "sha256": "ca2a9b7462d4d879e738f209f4072e0a3f66d1d60754a7cc357268322afee608"
+  },
+  {
+   "path": "files/id_21/id_21_华北分公司采购执行细则_V1.8.docx",
+   "bytes": 38603,
+   "sha256": "9c4e7c2416428a7455d01038a007cae74781baf69c746298c312b1143acef815"
+  },
+  {
+   "path": "files/id_21/id_21_华南分公司采购执行细则_V2.2.docx",
+   "bytes": 38738,
+   "sha256": "f2aa910d0db9244e04b1405921dadc930a32dcb7ba952c7576f7fcb574b41528"
+  },
+  {
+   "path": "files/id_21/id_21_总部采购管理制度_V3.0.docx",
+   "bytes": 38855,
+   "sha256": "cb8f3e6d32201caed6316eb9c822f237363f5506ccefc6b992bf9343ea94ab83"
+  },
+  {
+   "path": "files/id_22/id_22_文献库A检索导出.csv",
+   "bytes": 4664,
+   "sha256": "75849f2f0bfe70110bcffa9553cd29b27d412363122dc28d853f12d1cd3fce94"
+  },
+  {
+   "path": "files/id_22/id_22_文献库B检索导出.csv",
+   "bytes": 4398,
+   "sha256": "e048eef4c06d08f9a6da2a5ffa57158a28e41f6073b3cdd710d74df81e52a276"
+  },
+  {
+   "path": "files/id_23/id_23_低代码平台试用记录_202609.xlsx",
+   "bytes": 9862,
+   "sha256": "ca29ab4423b1df474a290a4825ccd56004e035229392aab6fc02425b5a33b6a9"
+  },
+  {
+   "path": "files/id_23/id_23_内部流程应用需求清单_讨论稿.docx",
+   "bytes": 40173,
+   "sha256": "3823d70519cf565ee8481bc3fe482c47c8b6090f695d350359174b7fabefb350"
+  },
+  {
+   "path": "files/id_24/id_24_三家数仓供应商报价摘要_202609.xlsx",
+   "bytes": 9204,
+   "sha256": "5d7fe47596d26c3b6c005509704ec6f856734b97cf3c0b5c5ecb414a2b56c40a"
+  },
+  {
+   "path": "files/id_24/id_24_数仓资产负载与容量预测_202608.xlsx",
+   "bytes": 9086,
+   "sha256": "e9dfffb50ee3876d0a2d3e49c3d1e76c18af6852f3c385ab8c3cdcced6baf288"
+  },
+  {
+   "path": "files/id_25/id_25_发票与费用票据样本真值表_202609.xlsx",
+   "bytes": 1182780,
+   "sha256": "87b31ffddaba0968ab680ca7c3e3a881b3c4cbf2ce6d50aaaf5ed22aa0ff6ceb"
+  },
+  {
+   "path": "files/id_26/id_26_两套审批系统功能清单.xlsx",
+   "bytes": 8631,
+   "sha256": "4b59c816ddf7a2a2d9be7f9952b70779c6909f3cbfad294fa46dc0a45e3817fd"
+  },
+  {
+   "path": "files/id_26/id_26_用户反馈摘要.docx",
+   "bytes": 39645,
+   "sha256": "f5bd6f6fcfa366b4753c480f40cce3e6de4fdf139e2b1e899bcc7befbda587a2"
+  },
+  {
+   "path": "files/id_26/id_26_近一年故障记录.xlsx",
+   "bytes": 7506,
+   "sha256": "b6e8d39262e680156cb960ddac6e67c93d892ff8daed7db2499b6b81c72a5d9d"
+  },
+  {
+   "path": "files/id_28/id_28_历史冷链运输数据.xlsx",
+   "bytes": 9628,
+   "sha256": "bd5853dfa8f3f3e2400c3db05e644909764fbf9023417a34f4534d2bb42262a6"
+  },
+  {
+   "path": "files/id_28/id_28_当前冷链服务要求草案.docx",
+   "bytes": 40225,
+   "sha256": "e95ec6c40a0650643e68d8fb2f811ee4e0094fe0c572a043aa5d057852ac0b59"
+  },
+  {
+   "path": "files/id_29/id_29_云帆数据年度订阅协议草案.docx",
+   "bytes": 40366,
+   "sha256": "304b12317042c3310bb976e9d035c01c854ac761a80ffdd728862797a027017b"
+  },
+  {
+   "path": "files/id_29/id_29_星澜软件年度订阅协议草案.docx",
+   "bytes": 40318,
+   "sha256": "4d0223b176705a1ae5e4910f68b776a6467e96a94d52721f2e381987a1829606"
+  },
+  {
+   "path": "files/id_29/id_29_瀚川云服务年度订阅协议草案.docx",
+   "bytes": 40273,
+   "sha256": "01e92b11288ff3883fbd6909bc6e9c56d1334d6110811c7e0552c93b16d3de88"
+  },
+  {
+   "path": "files/id_3/id_3_2026年信息化预算执行明细.xlsx",
+   "bytes": 12589,
+   "sha256": "d1e14496cbd70d0a68934cd70e7c2060947e9d20c237b827f94ecda2511a354a"
+  },
+  {
+   "path": "files/id_31/id_31_项目周工作记录_20261019-20261023.xlsx",
+   "bytes": 10474,
+   "sha256": "23475b063845d4e033097114d2ef4c22d8d123b1dad511faab71a1ffc835d241"
+  },
+  {
+   "path": "files/id_32/id_32_上月客户成功复盘示例_202609.docx",
+   "bytes": 39217,
+   "sha256": "75ff018c7252dd3062d9c7e87b4db8897c8ef9b654c510ffe72ede1e31461345"
+  },
+  {
+   "path": "files/id_32/id_32_客户成功月报源数据_202610.xlsx",
+   "bytes": 10016,
+   "sha256": "3deaef7eb59a5e9a0fc5f53b4309ff0394f2f487bb0dd6763b537e5dbcd99ccd"
+  },
+  {
+   "path": "files/id_33/id_33_核心平台路线图与风险登记_20261023.docx",
+   "bytes": 42848,
+   "sha256": "26de7e8745fd2d00d262f83012a797edc5bb812900bf275788bfd332c4189e8a"
+  },
+  {
+   "path": "files/id_34/id_34_会员系统升级项目章程.docx",
+   "bytes": 39310,
+   "sha256": "05ab55fa1106ac744fc47a969b875621e47c81bc356c11838f11436a0c39098a"
+  },
+  {
+   "path": "files/id_34/id_34_周报汇总与问题跟踪.docx",
+   "bytes": 41307,
+   "sha256": "b575db4e23c9269560e135c24114be87d68eaac96ce8481e3f74867e07b6a1ec"
+  },
+  {
+   "path": "files/id_34/id_34_里程碑与变更计划.xlsx",
+   "bytes": 7006,
+   "sha256": "a98cb24bbf6d205d8fcf7915a9c91442cd4d2e6b8e8405dc3ce3c6f9260759c4"
+  },
+  {
+   "path": "files/id_34/id_34_项目验收记录.xlsx",
+   "bytes": 7647,
+   "sha256": "c3320481f6963de7df59765a26940e01a5c340cbeed032372d9a526131b58891"
+  },
+  {
+   "path": "files/id_35/id_35_技术岗位需求清单_20261023.docx",
+   "bytes": 39680,
+   "sha256": "53ed2e4ca5e7f5f148071299629c813d6a0ac656ccde5ba27278718a38482669"
+  },
+  {
+   "path": "files/id_35/id_35_脱敏招聘进展表_20261023.xlsx",
+   "bytes": 8542,
+   "sha256": "d71b623e2f67351242d6ea71e9d02beaa1d220aa5fd640f98a3660eb2c0c9aa4"
+  },
+  {
+   "path": "files/id_36/id_36_华东仓作业量与设备系统清单_202610.docx",
+   "bytes": 43164,
+   "sha256": "ab4d947e583229c8e6be27e98d99c0aa779bc904696576f05ecb7e0eb6f1d6f4"
+  },
+  {
+   "path": "files/id_38/id_38_办公IT资产明细.xlsx",
+   "bytes": 7813,
+   "sha256": "aae23af7a8252acd64df5423927fac5e6a5004ff5e8587ced077b3bf799f13f9"
+  },
+  {
+   "path": "files/id_38/id_38_新址平面图与设备点位说明.pdf",
+   "bytes": 93636,
+   "sha256": "552e55b2d5862872458298df32fee468e1fe2c84a9c73355d98c29d02a25b0c8"
+  },
+  {
+   "path": "files/id_38/id_38_现有办公点人员与工位清单.xlsx",
+   "bytes": 6867,
+   "sha256": "8a4169a35c984305ddfa57cc15b230c4cbcfbabc6ff305ffa7335afb31013930"
+  },
+  {
+   "path": "files/id_39/id_39_客户材料清单_v5.xlsx",
+   "bytes": 8151,
+   "sha256": "af3658260a9e8a7be334843e0ac58211a4d282817ba43d6c791ba3a0c249a07d"
+  },
+  {
+   "path": "files/id_39/id_39_开户流程说明_v3.xlsx",
+   "bytes": 8194,
+   "sha256": "773f441e73c3317eea68a4478bd23a9d6a75f160252bc99822130e82285cfe05"
+  },
+  {
+   "path": "files/id_39/id_39_退件原因统计_2026Q3.xlsx",
+   "bytes": 7864,
+   "sha256": "39cf01c46f804415dd7d53df3fc94be8cce6f904ae53f1dbfc9a8ba363946b24"
+  },
+  {
+   "path": "files/id_4/id_4_共享盘目录观察示例.xlsx",
+   "bytes": 6148,
+   "sha256": "41cd9ec276f5ac1709be6a2547557f6f7006179cab664bca49bc461b2fb789af"
+  },
+  {
+   "path": "files/id_4/id_4_区域周报字段说明.xlsx",
+   "bytes": 6468,
+   "sha256": "21ad6f493acc3a438292679d8ee9c8920f039d6535f279bdf8c8b27d68a6770d"
+  },
+  {
+   "path": "files/id_4/id_4_华东区域销售周报_20261012.xlsx",
+   "bytes": 6423,
+   "sha256": "5d671d0c0a3f3ad1ab9545f061ee2a03b428887f409c3dc993dd318dea3b1b8d"
+  },
+  {
+   "path": "files/id_4/id_4_华南区域周销售_20261012.xlsx",
+   "bytes": 6458,
+   "sha256": "010ee9b6ee3db8c9a836e25a7134bb076237a27ab671dbb041c5c65a1165bd1d"
+  },
+  {
+   "path": "files/id_4/id_4_周报收件角色清单.xlsx",
+   "bytes": 5860,
+   "sha256": "70870d4a24e55d83ba7dedd6881c1b1115fead03c3d90ca713303816403b35b7"
+  },
+  {
+   "path": "files/id_4/id_4_西部区域周报_20261012.xlsx",
+   "bytes": 6393,
+   "sha256": "9d4919379e0cfd304dbebf9cb9dbfabe84e9cafd05fddb3050069327f3246cf6"
+  },
+  {
+   "path": "files/id_41/id_41_信息技术安全要求_v4.docx",
+   "bytes": 39431,
+   "sha256": "3f5bd61e34604216de83fedbf416cfc9195ff370feb7ae8bb63c31c227d34852"
+  },
+  {
+   "path": "files/id_41/id_41_典型工作任务清单_2026年9月.xlsx",
+   "bytes": 7942,
+   "sha256": "6d7ccb99d617fd778494a328f7be580292b517d1e72fda5788bd10913995e931"
+  },
+  {
+   "path": "files/id_41/id_41_知识库目录_2026Q3.xlsx",
+   "bytes": 8355,
+   "sha256": "3b286443e400284073abca190cb535d623fb030485c1d6c0229f2e00d3280402"
+  },
+  {
+   "path": "files/id_44/id_44_上线计划变更记录.xlsx",
+   "bytes": 8070,
+   "sha256": "3a3a4c7be4dd65a5ff2ed23e78b54321e3170689f7461012bfc4525998d41b6c"
+  },
+  {
+   "path": "files/id_44/id_44_接口延期问题说明_v2.docx",
+   "bytes": 39979,
+   "sha256": "176a54430511ee6f1a3e834fe0c60aadc02dc263c4f543fe4c5c9701de234287"
+  },
+  {
+   "path": "files/id_45/id_45_两次服务故障记录.docx",
+   "bytes": 39021,
+   "sha256": "e25e4cf947dd58ddd0b994095144ea31b0b93200ea586b68216a2fd324fc1b17"
+  },
+  {
+   "path": "files/id_45/id_45_云服务合同SLA摘录.docx",
+   "bytes": 39165,
+   "sha256": "494ea78b89c567e0ea52260228b5eead99beb65a7ed919ad9a88e1d435689af6"
+  },
+  {
+   "path": "files/id_45/id_45_服务工单往来记录.docx",
+   "bytes": 39507,
+   "sha256": "e457498f2caf8f29e7a7fad4f63b8fc501cba156789a7b3be38db27eb32f3a7a"
+  },
+  {
+   "path": "files/id_48/id_48_支付服务中断事实记录_v1.docx",
+   "bytes": 41088,
+   "sha256": "b89204353229788a14a4b28fe7c9d96d47662a8d2d7f1948a0368eb40083a507"
+  },
+  {
+   "path": "files/id_49/id_49_项目会议录音转写.txt",
+   "bytes": 12447,
+   "sha256": "7b43b04769a6a0ce575cf0260fcb865581ec36ea41f991fe8fa09c9c981037e7"
+  },
+  {
+   "path": "files/id_5/id_5_入职流程优化项目章程与现状说明.docx",
+   "bytes": 42006,
+   "sha256": "61b7e7b255d7cf1e130d733f723eeb1e448a2dc0c3051cba65ed6f9a23d63f53"
+  },
+  {
+   "path": "files/id_50/id_50_账号越权事件复盘会记录.docx",
+   "bytes": 41397,
+   "sha256": "63db2873ffe39e58e4e4f12c0ca4fc00bcc4d6852c6604b7b0db5a03a0bda180"
+  },
+  {
+   "path": "files/id_50/id_50_账号越权事件时间线.txt",
+   "bytes": 3517,
+   "sha256": "8ae9e8a0157622bdf1aff9670d79b2ee6fcb4bf343e9d1d389cc5af1823713e1"
+  },
+  {
+   "path": "files/id_51/id_51_销售例会讨论速记_v2.docx",
+   "bytes": 40415,
+   "sha256": "e5293111295f11c8e3bc88b9bd09b7e61d11e952d0f9520c8e9687a789bcc8a9"
+  },
+  {
+   "path": "files/id_51/id_51_销售管线数据_周度快照.xlsx",
+   "bytes": 8982,
+   "sha256": "9b3e66f9cd7b65ed2513d5fa64eeaeec4923199898c886adf7ab302ea51d31a0"
+  },
+  {
+   "path": "files/id_52/id_52_增资议案及测算附件.docx",
+   "bytes": 40283,
+   "sha256": "7feb45ebdb9d798e62b10aeca44b2f2e5e2eb56c3c921ace5572feb3f54e8f75"
+  },
+  {
+   "path": "files/id_52/id_52_董事会特别会议会中笔记.docx",
+   "bytes": 40703,
+   "sha256": "5da21f8bc1a78185b6a2d954ce04f89f9dbd9796e6d6f6cda368e459b9d31bab"
+  },
+  {
+   "path": "files/id_52/id_52_董事会特别会议出席记录.docx",
+   "bytes": 38046,
+   "sha256": "c2a0b03d3a4105eee8f43db0a4547461944fe19625bc611c5b8533ee73044d54"
+  },
+  {
+   "path": "files/id_52/id_52_董事会特别会议议程.docx",
+   "bytes": 38265,
+   "sha256": "e094405da8eb15b905f3bb78fe9dc6a187fcbcaa6a9d9b8f88099302a738147d"
+  },
+  {
+   "path": "files/id_53/id_53_双方报价对照_2027年度.docx",
+   "bytes": 39659,
+   "sha256": "610c28788918833a26b5fb7815306541e955ee0d190365de2fdae03c126e2c59"
+  },
+  {
+   "path": "files/id_53/id_53_年度框架谈判议程.docx",
+   "bytes": 38918,
+   "sha256": "56500972dd5987819e2504cab2cb2cd41e238f1eab05099c698b7c52baa7c570"
+  },
+  {
+   "path": "files/id_53/id_53_谈判会手写笔记转录.docx",
+   "bytes": 40938,
+   "sha256": "08225d2841a32b459825134e22c379128f484c16cfdf6b5b14f71686ea13fcad"
+  },
+  {
+   "path": "files/id_54/id_54_上期运营例会纪要模板.docx",
+   "bytes": 39118,
+   "sha256": "3d499e76bed704194a5e6341317665a70928fe5b261dbe6f92d31010d640ccda"
+  },
+  {
+   "path": "files/id_54/id_54_运营例会现场笔记.txt",
+   "bytes": 6771,
+   "sha256": "1af478400bf27ce55c296d479cb817b9e2f83c4afaaa079f255d4d5f2dd81737"
+  },
+  {
+   "path": "files/id_55/id_55_差旅制度多部门合并草案.docx",
+   "bytes": 41941,
+   "sha256": "d6ab3effbb1cd03d5530c8055072b5aa503482604ff991eb264c3f69727fc33f"
+  },
+  {
+   "path": "files/id_56/id_56_企业软件服务合同草案.docx",
+   "bytes": 42428,
+   "sha256": "f2c222fcc0c456849f948d9130559dd1c5cba87506494df2c8fff5bda54049c9"
+  },
+  {
+   "path": "files/id_57/id_57_合作伙伴大会主题演讲初稿.docx",
+   "bytes": 39669,
+   "sha256": "6e654a2d12fbd7b27088fec5bfb0f464295849a284cfff01fb56c4b7cbc61233"
+  },
+  {
+   "path": "files/id_58/id_58_LX系列产品介绍原文.docx",
+   "bytes": 40913,
+   "sha256": "20900d0937965c9840835a1ee322d2eee24addc0d10ea45b05bd610b45586f1d"
+  },
+  {
+   "path": "files/id_58/id_58_中英文产品术语表.xlsx",
+   "bytes": 7839,
+   "sha256": "2708dc7be183f09b8902c26dbe9cc909abfd564af86be28cec64535e10034881"
+  },
+  {
+   "path": "files/id_58/id_58_目标市场宣传规范摘录.docx",
+   "bytes": 40217,
+   "sha256": "0598f68c55264162cf2d965325888a9414bd31bde390d984c422a8f2d4be790e"
+  },
+  {
+   "path": "files/id_59/id_59_FAQ导出表.xlsx",
+   "bytes": 10682,
+   "sha256": "bda2036ff989ad8c025bb561df62640a902f77f34deae52c67641f27254081de"
+  },
+  {
+   "path": "files/id_59/id_59_历史客服问答.xlsx",
+   "bytes": 10817,
+   "sha256": "8e1a811fafb8379f8bcbb4f8246c91c773190182107bee2b037ce7f663e36bad"
+  },
+  {
+   "path": "files/id_6/id_6_信息安全管理制度_V3.2.pdf",
+   "bytes": 129451,
+   "sha256": "7e966c3c16a43a5a1c995e46c9ef3e3040cfe4c6618c81dcf7c717fb95b2a9f0"
+  },
+  {
+   "path": "files/id_6/id_6_公司培训课件品牌模板.pptx",
+   "bytes": 38468,
+   "sha256": "8eb122765478e29e9ec6f2a7ac368be9354a6186c57a7854c527fecd389b2c1f"
+  },
+  {
+   "path": "files/id_6/id_6_脱敏信息安全事件教学案例.docx",
+   "bytes": 40133,
+   "sha256": "784ae71e3dcf21d3a52228ae03a0143778201a4d5bc234554915391063b621ca"
+  },
+  {
+   "path": "files/id_60/id_60_多租户账单事件平台技术设计.docx",
+   "bytes": 48700,
+   "sha256": "905f8c752c6d8f3e420d5b1ef69e6b43d34033bfa9a9b52b97c2cda667944300"
+  },
+  {
+   "path": "files/id_61/id_61_入职岗位分工.xlsx",
+   "bytes": 7931,
+   "sha256": "16f5c85b9f4f2d74db3cb514cbefa73817ae0a7d0376a6bb3ae09b549e3741ff"
+  },
+  {
+   "path": "files/id_61/id_61_新员工入职流程说明.docx",
+   "bytes": 42513,
+   "sha256": "dc821a8800389388334a6445d3c3e7489a549d8a5d56f7eaf4935b6a05c57a7e"
+  },
+  {
+   "path": "files/id_61/id_61_近半年入职办理时长.xlsx",
+   "bytes": 9664,
+   "sha256": "764aed79bc14472d858f6c896e09198dcdce7d6083f8146986a0e5cde40b1ed8"
+  },
+  {
+   "path": "files/id_63/id_63_当前安全控制矩阵.xlsx",
+   "bytes": 11478,
+   "sha256": "78c3060631b162f4dd6c5916de7e4043a43e082ea6da8cd5387459b578c802ba"
+  },
+  {
+   "path": "files/id_63/id_63_资产与系统边界清单.xlsx",
+   "bytes": 10740,
+   "sha256": "3bc289cbe01791f20dcf470b8e0f3fdc18db1a5c40a189b1668514c985e7e73a"
+  },
+  {
+   "path": "files/id_64/id_64_供应商排期.xlsx",
+   "bytes": 8644,
+   "sha256": "9214e28f36b5c97e02c940392565c3de6a7d6d4303b823ce7b4f809850c4f7b2"
+  },
+  {
+   "path": "files/id_64/id_64_商场交付条件.xlsx",
+   "bytes": 8958,
+   "sha256": "504fb73748cc47d1162e2b350361421ce216cb40793308114949a11ce45a7b55"
+  },
+  {
+   "path": "files/id_64/id_64_新店筹备清单.xlsx",
+   "bytes": 9454,
+   "sha256": "a6aa78d72ad9aaeadb274eb593bfcb99a4f12ecf355bbf3bf4b5da835e9b40dc"
+  },
+  {
+   "path": "files/id_66/id_66_子公司ERP推广基础数据.xlsx",
+   "bytes": 14613,
+   "sha256": "570b41a7827b68d50cd3d7eb97e7f8563c2ab30551ccadbb523ec8bd493770b4"
+  },
+  {
+   "path": "files/id_67/id_67_审计问题清单.xlsx",
+   "bytes": 8431,
+   "sha256": "325b0e8c92e773b940d4045279ed2724c2c77f02c80f077b3cbb8f2738b9d389"
+  },
+  {
+   "path": "files/id_68/id_68_上线检查清单.xlsx",
+   "bytes": 7873,
+   "sha256": "80c7a95f78490c2749094c2752563bf40fae52d611c9aeef520a6203e6f0d101"
+  },
+  {
+   "path": "files/id_68/id_68_团队值班表.xlsx",
+   "bytes": 6841,
+   "sha256": "ce8746f9247f0f2471245f91d833f24b42e0edf0129aab80eba2ccd3689e640d"
+  },
+  {
+   "path": "files/id_70/id_70_员工技能矩阵.xlsx",
+   "bytes": 6323,
+   "sha256": "365a04ec6e12118cfe66b16e0e86bdb5b04607eaf3c2c8c0bfcbf4b72147d5f8"
+  },
+  {
+   "path": "files/id_70/id_70_客服工单样本.xlsx",
+   "bytes": 7347,
+   "sha256": "4ea20c108b46d8f0292875918bee7647ffe2ff1ab67f81b6e55b174f95ed73aa"
+  },
+  {
+   "path": "files/id_70/id_70_排班表.xlsx",
+   "bytes": 6032,
+   "sha256": "d72e3508a6834cb2ae3defeb5a9623ce7f7f1d7b0f677bad7b2811aa03bcd328"
+  },
+  {
+   "path": "files/id_72/id_72_团队技能负荷表.xlsx",
+   "bytes": 6527,
+   "sha256": "cfb69b5c8836ae45efdf381afef5320b7e7aeb24995193461422aa9facc60e95"
+  },
+  {
+   "path": "files/id_72/id_72_近期往来记录.docx",
+   "bytes": 38744,
+   "sha256": "ddb28d56dce29b14887e7c996fa52043aa43e8290e12079b4a435aaad463c9c6"
+  },
+  {
+   "path": "files/id_72/id_72_项目清单.xlsx",
+   "bytes": 6079,
+   "sha256": "7ba5e96e254f2acdc892d3be213466e4ad90121f3ad4d60d8636a40069b75729"
+  },
+  {
+   "path": "files/id_73/id_73_最新任务状态.xlsx",
+   "bytes": 6593,
+   "sha256": "fa160fd70a2ec2a0b0ec5a6b5a8e3db57432d16fa30c8eefbb3c78901f5b2b1e"
+  },
+  {
+   "path": "files/id_73/id_73_项目计划基线.xlsx",
+   "bytes": 6619,
+   "sha256": "d4ff0677b8a624b4cb25b8ef313263d5d2f906f0bcc5f48a3a2583b300f5ae0a"
+  },
+  {
+   "path": "files/id_73/id_73_验收记录.xlsx",
+   "bytes": 6362,
+   "sha256": "ef2f1ddd5364b5c96829bf74be1679e83d93889b7b1a8ec141327cf3392c9166"
+  },
+  {
+   "path": "files/id_74/id_74_供应商沟通记录.docx",
+   "bytes": 38854,
+   "sha256": "bc1941981e97b5dc5772b9837923929cbf66815cbb9ba30f42c1f4f7fea8594c"
+  },
+  {
+   "path": "files/id_74/id_74_合同节点.xlsx",
+   "bytes": 6614,
+   "sha256": "b03338a118132f5e2f010ada2f8ac6d640096e6a66f0000c068d84aea916e0f0"
+  },
+  {
+   "path": "files/id_74/id_74_采购计划.xlsx",
+   "bytes": 7080,
+   "sha256": "f6f9edbc3000960d78f6cf99b9d5f1a73bc19662306767260a30b0b44856ed9a"
+  },
+  {
+   "path": "files/id_75/id_75_六项目周报.xlsx",
+   "bytes": 6775,
+   "sha256": "9607960c6ed12e5cecd4a441f91cf2e67e9ffbb233d35951d51fc446fe07a157"
+  },
+  {
+   "path": "files/id_75/id_75_里程碑清单.xlsx",
+   "bytes": 7547,
+   "sha256": "fea8421faac2724feccae831eb93af7776f87bc1d15e99a72c5cecc7e9ad0939"
+  },
+  {
+   "path": "files/id_75/id_75_预算摘要.xlsx",
+   "bytes": 6205,
+   "sha256": "6eda21fa5fd5833688919031afc3432e0b8793608524e72e95fba9d163c347ed"
+  },
+  {
+   "path": "files/id_76/id_76_三次会议纪要.docx",
+   "bytes": 38725,
+   "sha256": "ddfa4c55029df0e370b94f730ac216b60b123f8efba9a2f587edfdbf4138504e"
+  },
+  {
+   "path": "files/id_76/id_76_任务板导出.csv",
+   "bytes": 3280,
+   "sha256": "5af3fbcc3b452b047590de26af1c98a57d4c7e7ee0ac33a6f52e398d2a72d13a"
+  },
+  {
+   "path": "files/id_77/id_77_HR花名册.xlsx",
+   "bytes": 7137,
+   "sha256": "c0813a0b6b20cf4b6a7eed23865594665bbc5c164fa7cfefb276d45f4c6e51fa"
+  },
+  {
+   "path": "files/id_77/id_77_学习平台完成记录.csv",
+   "bytes": 2802,
+   "sha256": "3bec19df08778b88ef7dc05ea3390afc41b62bc6239be9a69260ba4ba0f271b5"
+  },
+  {
+   "path": "files/id_79/id_79_项目问题与风险跟踪表.xlsx",
+   "bytes": 9418,
+   "sha256": "05684f5e0693b060a3341f6fbfc15bf35de8520ea53514982d37e584a2be5ab5"
+  },
+  {
+   "path": "files/id_8/id_8_云厂商ESG候选来源清单.xlsx",
+   "bytes": 7872,
+   "sha256": "ed5f8f22fc429d5b6c61815434d3348d7eea9234794368f334ec3369877120d2"
+  },
+  {
+   "path": "files/id_81/id_81_多团队发布计划_v3.2.xlsx",
+   "bytes": 8348,
+   "sha256": "06fe8209580a0f2ec31f43c8d1b94511cf0c3a399a66762b6635b427d2326609"
+  },
+  {
+   "path": "files/id_81/id_81_接口关系清单_v1.4.xlsx",
+   "bytes": 7367,
+   "sha256": "386bbd8222b260590b182cc03b62a3a6897f89b2d0e88d7abec810f34b2e91d6"
+  },
+  {
+   "path": "files/id_84/id_84_灾备方案_v2.3.docx",
+   "bytes": 39410,
+   "sha256": "903a2ff942d6cc8b6651bda85c22b9503abd304c0e77956d1e2175646493cb72"
+  },
+  {
+   "path": "files/id_84/id_84_灾备演练记录_2026.xlsx",
+   "bytes": 7615,
+   "sha256": "d0acae4bf1a95fe38ba5149eb4f80d77aa0fc8fe55e3084e42fb43e365d4da36"
+  },
+  {
+   "path": "files/id_84/id_84_系统灾备清单_20260930.xlsx",
+   "bytes": 7488,
+   "sha256": "59b2cae72c670d8ffacb7a4adfbdbdcc6b205e25379258787ee8521071679208"
+  },
+  {
+   "path": "files/id_85/id_85_临时整改表_20260922.xlsx",
+   "bytes": 7167,
+   "sha256": "0556e2aa2f37e3a87466602c3fc5baccc8ef0218c8c5f3d200ac5235f3ecddf9"
+  },
+  {
+   "path": "files/id_85/id_85_事故时间线_20260918.txt",
+   "bytes": 2612,
+   "sha256": "3662b23a75429be75d342d1c9b5b93d92c0da975525cd342bca96a70a428f995"
+  },
+  {
+   "path": "files/id_85/id_85_值班沟通记录_20260918.txt",
+   "bytes": 2157,
+   "sha256": "58a6eafe87ce8a19327203612d6648b10b3b5696821609c0bce94019d014cc1d"
+  },
+  {
+   "path": "files/id_85/id_85_监控与变更记录_20260918.xlsx",
+   "bytes": 7597,
+   "sha256": "1d0e9415a08154193700ac8a71b285599506bc9056320dbb4b7c2983aec42cd6"
+  },
+  {
+   "path": "files/id_86/id_86_会员拉新活动执行记录_20260815_20260914.docx",
+   "bytes": 39558,
+   "sha256": "41d89dad01cfc005fd11a0d24ddd51baca2e87649945fa6673aff417c85bfa4b"
+  },
+  {
+   "path": "files/id_86/id_86_会员拉新活动数据_20260815_20260914.xlsx",
+   "bytes": 8110,
+   "sha256": "b422af83595eec127257d99b63440bdcc5571fe5b068eb9c7027157432947d9b"
+  },
+  {
+   "path": "files/id_88/id_88_新品首月销售渠道与舆情数据.xlsx",
+   "bytes": 9635,
+   "sha256": "755ece296110a59514befc2bbcdd1c8a3034959abe07a1df51842a9f2eec0552"
+  },
+  {
+   "path": "files/id_89/id_89_供应商入驻流程流水_202603_202609.xlsx",
+   "bytes": 9714,
+   "sha256": "c4ca4c7232acb3e6c981e7fe21b8b4db7b3d71a1055bb03c2afbe4c62ed0daca"
+  },
+  {
+   "path": "files/id_90/id_90_远程入职任务与反馈记录_202608批次.xlsx",
+   "bytes": 9576,
+   "sha256": "6f0cb3cfdfe28a2d475c95fbb414caebc230596c488109f871903fb5a5b3f19c"
+  },
+  {
+   "path": "files/id_91/id_91_部门预算申请与上季度执行摘要_2026Q4.xlsx",
+   "bytes": 11301,
+   "sha256": "b85e6a2525313b5e043d28419836d8b8b57c77f89926422445a300e12ec06ee6"
+  },
+  {
+   "path": "files/id_93/id_93_初步处置记录_20261010.docx",
+   "bytes": 39089,
+   "sha256": "37fc538a58e2232b90a904e488af10f5791da862f6acabeb34496abaae88eb50"
+  },
+  {
+   "path": "files/id_93/id_93_数据库故障时间线_v0.8.docx",
+   "bytes": 39230,
+   "sha256": "ac59cd07d9b40d6c4a375ced223fc6d8ae12c4d0110ac162e9f2803b9c88d9b1"
+  },
+  {
+   "path": "files/id_93/id_93_监控截图说明与告警记录_20261010.csv",
+   "bytes": 2882,
+   "sha256": "46bef22555dea78b7899e524ba4554bf6f3dbb6bfbd1f33ae68c9084a42b33ed"
+  },
+  {
+   "path": "files/id_95/id_95_合同里程碑摘要_v1.1.docx",
+   "bytes": 39495,
+   "sha256": "01f7470147e0c0681720639dc409a09b4a1a936870065ea1d4934cf9f5464f62"
+  },
+  {
+   "path": "files/id_95/id_95_联合项目接口清单_初版.docx",
+   "bytes": 39175,
+   "sha256": "cb1c7190db56192a059da2cc8c0c1b1622614fc11fde32670e73bc4b0f674039"
+  },
+  {
+   "path": "files/id_95/id_95_联合项目章程草案_v0.6.docx",
+   "bytes": 40005,
+   "sha256": "2012b8e6333918fb1a0edb2b9096d56b6c09fcbfd6a89d8a7c64a4a14654c495"
+  },
+  {
+   "path": "files/id_98/id_98_告警摘要.xlsx",
+   "bytes": 6713,
+   "sha256": "81e1350e07390c521fda0140ec8bc3202a25f6dfedea98f73309af0c8e26988a"
+  },
+  {
+   "path": "files/id_98/id_98_客服反馈汇总.xlsx",
+   "bytes": 6973,
+   "sha256": "7fc62ea6ca975db886beca05d3154530a21d5718597921d1f39524b8edd192fd"
+  },
+  {
+   "path": "files/id_98/id_98_服务依赖图.docx",
+   "bytes": 38381,
+   "sha256": "617d8ee9b79f765823efdf48eb8bf4ad32e45b0e02e5d864aa43c9b4b19cf160"
+  },
+  {
+   "path": "files/id_99/id_99_客户价值.xlsx",
+   "bytes": 7403,
+   "sha256": "f264002342455a328e6d54896bf2f0edadeea1db674a45bbfe8523b14fd41d9d"
+  },
+  {
+   "path": "files/id_99/id_99_现有路线图.xlsx",
+   "bytes": 7165,
+   "sha256": "6e7d12bd60502ae78b3734769d55d626bed2592a9a12d80c9799b37d826125e0"
+  },
+  {
+   "path": "files/id_99/id_99_研发估算.xlsx",
+   "bytes": 8181,
+   "sha256": "dc2e58f51193b9ba618b2954106bf9453c9f3b507e1805cfb0e6125577793cc2"
+  },
+  {
+   "path": "files/id_99/id_99_脱敏需求池.xlsx",
+   "bytes": 8462,
+   "sha256": "91d77530ba24d0e8f245edb974d60fc1ef3db5fcfb4fd38aa73f18f157db551f"
+  }
+ ]
+}

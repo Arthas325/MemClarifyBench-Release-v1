@@ -1,0 +1,26 @@
+﻿2026-09-08 09:12:04 [INFO] reading 门店A导出_UTF8逗号.csv
+2026-09-08 09:12:04 [INFO] parsed rows=7 columns=5
+2026-09-08 09:12:04 [INFO] reading 门店B导出_GB18030分号.csv
+2026-09-08 09:12:04 [WARN] parsed rows=7 columns=1
+2026-09-08 09:12:04 [WARN] 门店B导出_GB18030分号.csv column names=['shop_code;营业日期;实收金额(元);单量;数据更新时间']
+2026-09-08 09:12:04 [ERROR] 门店B导出_GB18030分号.csv 缺少日期列
+2026-09-08 09:12:04 [INFO] run stopped before 门店C导出_GBK竖线.csv
+2026-09-08 09:17:31 [INFO] operator removed 门店B导出_GB18030分号.csv from local test directory
+2026-09-08 09:17:31 [INFO] reading 门店A导出_UTF8逗号.csv
+2026-09-08 09:17:31 [INFO] parsed rows=7 columns=5
+2026-09-08 09:17:31 [INFO] reading 门店C导出_GBK竖线.csv
+2026-09-08 09:17:31 [ERROR] 'utf-8' codec can't decode byte 0xd2 in position 0: invalid continuation byte
+2026-09-08 09:17:31 [INFO] 文件头十六进制（脱敏目录中复制）：B5 EA B5 E3 43 B5 BC B3 F6
+2026-09-08 09:17:31 [INFO] 文件大小=1841 bytes; first_line_delimiter_candidate='|'
+2026-09-08 09:25:46 [INFO] operator added encoding='gb18030' temporarily
+2026-09-08 09:25:46 [INFO] reading 门店C导出_GBK竖线.csv
+2026-09-08 09:25:46 [WARN] parsed rows=7 columns=1
+2026-09-08 09:25:46 [WARN] 门店C导出_GBK竖线.csv column names=['store_id|business_date|gross_sales|order_cnt|updated_at|record_status']
+2026-09-08 09:25:46 [ERROR] 门店C导出_GBK竖线.csv 缺少日期列
+2026-09-08 09:31:12 [INFO] operator set sep='|' for 门店C导出_GBK竖线.csv
+2026-09-08 09:31:12 [WARN] date parse fallback enabled; parsed rows=7 columns=6
+2026-09-08 09:31:12 [WARN] date values requiring fallback=['09-02-2026', '2026/9/3', '2026年9月5日', '']
+2026-09-08 09:31:12 [WARN] row 7 business_date is empty; record_status=未结账
+2026-09-08 09:31:12 [INFO] merged rows=14; input_files=2
+2026-09-08 09:31:12 [WARN] merged output lacks shop_code for 门店C rows because column rename did not run
+2026-09-08 09:35:27 [INFO] manual combined-file list expected 21 source rows from the three listed samples

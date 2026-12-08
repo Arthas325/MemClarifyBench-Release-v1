@@ -1,0 +1,87 @@
+﻿// 路径：src/test/java/com/example/payment/retry/PaymentRetryServiceTest.java
+// 仓库快照：payment-service-2026.10.18
+
+@ExtendWith(MockitoExtension.class)
+class PaymentRetryServiceTest {
+    @Mock PaymentGateway gateway;
+    @Mock PaymentAttemptRepository attemptRepository;
+    @Mock IdempotencyStore idempotencyStore;
+    PaymentRetryService service;
+
+    @BeforeEach
+    void setUp() {
+        service = new PaymentRetryService(gateway, attemptRepository, idempotencyStore);
+    }
+
+    @Test
+    void firstAttemptSuccess_returnsApproved() throws Exception {
+        PaymentCommand command = PaymentFixture.baseCommand("REQ-1001");
+        PaymentAttempt record = PaymentFixture.attempt(1L, 1, AttemptStatus.STARTED);
+        when(attemptRepository.findLatestByRequestKey("REQ-1001")).thenReturn(null);
+        when(attemptRepository.start("REQ-1001", command.paymentRequestId(), 1)).thenReturn(record);
+        when(gateway.charge(command, "REQ-1001"))
+            .thenReturn(GatewayResponse.approved("EXT-9001"));
+
+        PaymentResult result = service.pay(command);
+
+        assertThat(result.externalTradeNo()).isEqualTo("EXT-9001");
+        verify(attemptRepository).markSuccess(1L, "EXT-9001");
+        verify(idempotencyStore).put(command.paymentRequestId(), "EXT-9001");
+        verify(gateway, times(1)).charge(any(), anyString());
+    }
+
+    @Test
+    void oneTimeoutThenSuccess_retriesOnce() throws Exception {
+        PaymentCommand command = PaymentFixture.baseCommand("REQ-1002");
+        PaymentAttempt first = PaymentFixture.attempt(2L, 1, AttemptStatus.STARTED);
+        PaymentAttempt second = PaymentFixture.attempt(3L, 2, AttemptStatus.STARTED);
+        when(attemptRepository.findLatestByRequestKey("REQ-1002")).thenReturn(null);
+        when(attemptRepository.start("REQ-1002", command.paymentRequestId(), 1)).thenReturn(first);
+        when(attemptRepository.start("REQ-1002", command.paymentRequestId(), 2)).thenReturn(second);
+        when(gateway.charge(command, "REQ-1002"))
+            .thenThrow(new PaymentTimeoutException("read timeout"))
+            .thenReturn(GatewayResponse.approved("EXT-9002"));
+
+        PaymentResult result = service.pay(command);
+
+        assertThat(result.externalTradeNo()).isEqualTo("EXT-9002");
+        verify(attemptRepository).markRetryable(2L, "PAYMENT_TIMEOUT");
+        verify(attemptRepository).markSuccess(3L, "EXT-9002");
+        verify(gateway, times(2)).charge(any(), anyString());
+    }
+
+    @Test
+    void rejected_doesNotRetry() throws Exception {
+        PaymentCommand command = PaymentFixture.baseCommand("REQ-1003");
+        PaymentAttempt first = PaymentFixture.attempt(4L, 1, AttemptStatus.STARTED);
+        when(attemptRepository.findLatestByRequestKey("REQ-1003")).thenReturn(null);
+        when(attemptRepository.start("REQ-1003", command.paymentRequestId(), 1)).thenReturn(first);
+        when(gateway.charge(command, "REQ-1003"))
+            .thenThrow(new PaymentRejectedException("INSUFFICIENT_FUNDS", "insufficient"));
+
+        assertThatThrownBy(() -> service.pay(command))
+            .isInstanceOf(PaymentRejectedException.class);
+
+        verify(attemptRepository).markFailed(4L, "INSUFFICIENT_FUNDS", "insufficient");
+        verify(gateway, times(1)).charge(any(), anyString());
+    }
+}
+
+// 路径：src/test/java/com/example/payment/retry/PaymentFixture.java（节选）
+final class PaymentFixture {
+    static PaymentCommand baseCommand(String requestId) {
+        return new PaymentCommand(
+            requestId,
+            "PAYREQ-8001",
+            "MERCHANT-A",
+            10_000L,
+            "CNY",
+            "CHANNEL_A",
+            Map.of("scene", "ORDER_PAY")
+        );
+    }
+
+    static PaymentAttempt attempt(long id, int attemptNo, AttemptStatus status) {
+        return new PaymentAttempt(id, "REQ-1001", "PAYREQ-8001", attemptNo, status, null);
+    }
+}

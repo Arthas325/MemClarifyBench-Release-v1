@@ -1,0 +1,35 @@
+﻿版本关系：本记录是另行制作的容错修复版样例测试，不属于 月度汇总_V7.xlsm 在 2026-10-08 14:23:09 的当前宏运行，也不据此推断共享目录中 04 至 12 号文件均已处理。
+
+修复版关键差异（仅摘录与 4101 容错相关的循环）：
+For i = 1 To files.Count
+    Set sourceWb = Workbooks.Open(Filename:=files(i), ReadOnly:=True, UpdateLinks:=0)
+    On Error GoTo HeaderError
+    headerRow = FindHeaderRow(sourceWb.Worksheets(1))
+    On Error GoTo 0
+    CopyDepartmentRows sourceWb.Worksheets(1), headerRow, resultWb.Worksheets(1), destRow
+    sourceWb.Close SaveChanges:=False
+    Set sourceWb = Nothing
+    GoTo NextFile
+HeaderError:
+    sourceWb.Close SaveChanges:=False
+    Set sourceWb = Nothing
+    Err.Clear
+    GoTo NextFile
+NextFile:
+Next i
+
+运行时间：2026-10-08 15:02:03
+文件：月度汇总_V7_容错测试.xlsm
+测试范围：仅附件中的 01、02、03 三个样例工作簿
+15:02:03 [INFO] fault_tolerant_test 开始
+15:02:03 [INFO] pattern=*.xlsx
+15:02:03 [INFO] enumerated_count=3
+15:02:04 [INFO] opened 01_一号车间制造费用_202609.xlsx header_row=3 data_rows=6
+15:02:04 [INFO] copied_file=01 rows=6 cumulative_rows=6 completed_files=1
+15:02:05 [INFO] opened 02_二号车间制造费用_202609.xlsx header_row=2 data_rows=6
+15:02:05 [INFO] copied_file=02 rows=6 cumulative_rows=12 completed_files=2
+15:02:05 [INFO] opened 03_三号车间制造费用_202609_修订.xlsx header_probe A3=部门名称 B3=费用科目
+15:02:05 [ERROR] caught VBA runtime error 4101 at 03; header mismatch
+15:02:05 [INFO] skipped_source=03 reason=header_not_found continued_after_skip=true
+15:02:06 [INFO] saved 月度汇总_容错测试结果.xlsx
+15:02:06 [INFO] fault_tolerant_test copied_rows=12 from_files=2 skipped_files=1 output_saved=1
