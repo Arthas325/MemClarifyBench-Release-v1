@@ -1,18 +1,31 @@
 .env
+.env.*
+!.env.example
 .DS_Store
 Thumbs.db
 __pycache__/
 *.py[cod]
 .pytest_cache/
 repro_venv/
+.venv/
 .reproduction/
-release/
-
-# Internal source-to-release trace; not part of the public GitHub tree.
-reproduction/source_snapshot/
-
-# Scratch runs, caches, and regenerated tables remain outside formal results.
-reproduction/work/*
-!reproduction/work/.gitkeep
+repro_env/
+reproduction/*.png
+reproduction/*_upload.py
 reproduction/cache/
-reproduction/generated/
+# Ignore scratch runs and generated scores inside the real work directory. The anchored
+# rules do not accidentally hide a repository-level directory named reproduction/.
+/reproduction/work/*
+!/reproduction/work/.gitkeep
+/reproduction/work/reproduction/**
+/config/
+/release/
+
+# Internal source-to-release trace and local publication helpers; not public GitHub files.
+reproduction/source_snapshot/
+/reproduction/git_*.py
+/reproduction/git_*.ps1
+# A publishing helper was once run with --root; its output lives below this ignored path.
+/reproduction/work/reproduction/
+/config/
+/release/

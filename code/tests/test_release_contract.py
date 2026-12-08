@@ -6,6 +6,7 @@ from pathlib import Path
 
 CODE = Path(__file__).resolve().parent.parent
 ROOT = CODE.parent
+sys.dont_write_bytecode = True
 sys.path.insert(0, str(CODE))
 
 from runner.config import ALL_CONDITIONS, batch_key, normalize_injection, split_condition
@@ -61,6 +62,94 @@ class ModeContractTests(unittest.TestCase):
             self.assertEqual(batch_key("NoMem", injection), "none")
             self.assertEqual(batch_key("Oracle-P", injection), injection)
         self.assertEqual(normalize_injection("C3"), "mcp")
+
+
+class LiveConfigurationContractTests(unittest.TestCase):
+    def test_mcp_launcher_imports_runner_from_unrelated_cwd(self):
+        import json
+        import os
+        import subprocess
+        import tempfile
+        from runner.memory.mount_helpers import launcher
+
+        argv, _, env = launcher("u_contract_check", token="not-a-secret")
+        env = dict(os.environ, **env)
+        requests = "\n".join([
+            json.dumps({"jsonrpc": "2.0", "id": 1, "method": "initialize",
+                        "params": {"protocolVersion": "2025-06-18", "capabilities": {},
+                                   "clientInfo": {"name": "test", "version": "1"}}}),
+            json.dumps({"jsonrpc": "2.0", "id": 2, "method": "tools/list"}),
+        ]) + "\n"
+        with tempfile.TemporaryDirectory() as cwd:
+            proc = subprocess.run(argv, cwd=cwd, env=env, input=requests,
+                                  capture_output=True, text=True, encoding="utf-8",
+                                  timeout=30)
+        replies = [json.loads(line) for line in proc.stdout.splitlines()
+                   if line.strip().startswith("{")]
+        tools = next((r for r in replies if r.get("id") == 2), {}).get(
+            "result", {}).get("tools") or []
+        self.assertEqual(proc.returncode, 0, proc.stderr[-500:])
+        self.assertIn("memory_search", {tool["name"] for tool in tools})
+
+    def test_explicit_environment_file_does_not_override_process_values(self):
+        import os
+        import tempfile
+        from unittest import mock
+        from runner.env_file import load_env_file
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "private.env"
+            path.write_text("EXP_SIM_MODEL=file-model\nEXP_NEW_FLAG='value with spaces'\n",
+                            encoding="utf-8")
+            with mock.patch.dict(os.environ, {"EXP_SIM_MODEL": "process-model"}, clear=False):
+                os.environ.pop("EXP_NEW_FLAG", None)
+                loaded = load_env_file(path)
+                self.assertEqual(os.environ["EXP_SIM_MODEL"], "process-model")
+                self.assertEqual(os.environ["EXP_NEW_FLAG"], "value with spaces")
+                self.assertIn("EXP_NEW_FLAG", loaded)
+                os.environ.pop("EXP_NEW_FLAG", None)
+
+    def test_virtual_date_reaches_prompts_and_trace_metadata(self):
+        import os
+        from unittest import mock
+        with mock.patch.dict(os.environ, {"EXP_TODAY": "2026-10-24"}, clear=False):
+            try:
+                # Most runner modules import config constants at load time. A new virtual
+                # date is a new protocol and its canonical entry point is a new process.
+                for name in [n for n in sys.modules if n.startswith("runner")]:
+                    sys.modules.pop(name)
+                from runner import config as dated_config
+                from runner import user_sim as dated_user_sim
+                from runner.data_loader import load_case as dated_load_case
+                self.assertEqual(dated_config.VIRTUAL_TODAY_ISO, "2026-10-24")
+                self.assertIn("2026年10月24日（星期六）", dated_config.SYSTEM_PROMPT)
+                sim = dated_user_sim.ReferenceBoundedSimulator(dated_load_case(1), client=None)
+                self.assertIn("2026年10月24日（星期六）", sim.system_for(None, "问题"))
+            finally:
+                os.environ.pop("EXP_TODAY", None)
+                for name in [n for n in sys.modules if n.startswith("runner")]:
+                    sys.modules.pop(name)
+                from runner import config as restore_config
+                restore_config.apply_virtual_today()
+
+
+class ReleaseIntegrityContractTests(unittest.TestCase):
+    def test_manifest_binds_exact_fixture_bytes(self):
+        import hashlib
+        import json
+        manifest = json.loads((ROOT / "MANIFEST.json").read_text(encoding="utf-8"))
+        fixture = next(
+            entry for entry in manifest["files"]
+            if entry["path"] == "attachments/files/id_13/id_13_支付回调故障复盘.md"
+        )
+        actual = hashlib.sha256((ROOT / fixture["path"]).read_bytes()).hexdigest()
+        self.assertEqual(fixture["sha256"], actual)
+
+    def test_release_metadata(self):
+        import json
+        manifest = json.loads((ROOT / "MANIFEST.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["release_version"], "1.0.1")
+        self.assertEqual(manifest["public_base"], "v1.0.1")
+        self.assertNotIn(manifest["generated_for_commit"], {"", "CI_UNBOUND"})
 
 
 class CredentialBoundaryTests(unittest.TestCase):

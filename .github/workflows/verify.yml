@@ -21,9 +21,16 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Verify package
         run: python verify_release.py
+      - name: Bind and verify release manifest
+        run: |
+          python -B code/scripts/build_public_manifest.py
+          git diff --exit-code -- MANIFEST.json SHA256SUMS.txt
+          python verify_release.py
       - name: Check dataset structure
-        run: python -m code.scripts.check_dataset
+        run: python -B -m code.scripts.check_dataset
       - name: Run contract tests
-        run: python -m unittest discover -s code/tests -v
+        run: python -B -m unittest discover -s code/tests -v
       - name: Check batch preview
-        run: python run.py runner.par_batch --cases 1 --conditions NoMem --agent codex --check --jobs 1
+        run: python -B run.py runner.par_batch --cases 1 --conditions NoMem --agent codex --check --jobs 1
+      - name: Check C3 launch wiring
+        run: python -B run.py runner.par_batch --cases 1 --conditions Oracle-P --agent codex --injection mcp --check --jobs 1

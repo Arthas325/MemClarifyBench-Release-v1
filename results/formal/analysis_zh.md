@@ -246,11 +246,11 @@ I 保持率在五家所有处理行中均低于 1，I 补回率则普遍在 **27
 
 ## 7. 建议的下一步（按优先级）
 
-1. **补全 NoMem 的正式隔离重跑**：用当前统一隔离配置重跑 Codex/OpenCode/Claude/OpenClaw 的 NoMem，把早期 1–4 号分片或烟测来源替换掉；这是最优先的口径修复。
-2. **把 C1/C2 并入 C3 的“wrote_files=[] + attachments 数量/存在性”硬检查**：在报告中同时给“全部 trace”和“严格只读”两版，避免临时抽取文件与真实执行任务混为一谈。
-3. **做 harness 内通道对照的统一样本**：Codex、Claude 的 MCP/prompt 差值已较大，但 C3 sandbox、strict config 等不统一；至少对 Codex 增加 read-only 或 MCP 预检索版本，拆开“通道效应”和“沙箱效应”。
+1. **补全统一 NoMem 与重复稳定性**：用最终 runner、统一隔离配置和固定权限口径，重跑 Codex/OpenCode prompt 行的三个条件各 3 次（40 case，720 Agent 单元）；不拼接早期 1–4 号分片或烟测。
+2. **固定权限口径并如实审计写文件**：Codex `read-only` 在当前版本读不到附件，OpenCode 无独立只读 adapter；因此沿用最终工作沙箱，披露写文件，不宣称硬只读。
+3. **做 harness 内通道对照的统一样本**：拆开“通道效应”和“沙箱效应”。
 4. **离线补 E1 记忆误用判定**：尤其 AllMem 中 N/I 的具体人名、邮箱、数字是否被当成事实；它与冗余率互补，能解释“少问但不是因为消化记忆”。
-5. **补齐统计层**：率指标已有 case-level bootstrap CI，但仍需对 M/I 与通道比较统一做 Holm 校正；正式论文还应补 persona 敏感性、重复运行方差与判分器一致性检验。
+5. **补齐统计层**：率指标已有 case-level bootstrap CI，但仍需对 M/I 与通道比较统一做 Holm 校正，并补 n=3 方差与判分器一致性检验；persona 不纳入本文实验。
 
 ## 8. 文件与复现
 

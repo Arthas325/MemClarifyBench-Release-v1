@@ -32,7 +32,7 @@ channel, and the same argument the claude adapter makes for a private CLAUDE_CON
 applies here.
 
 Usage:
-    from experiments.runner.memory.codex_home import build
+    from runner.memory.codex_home import build
     home = build(partition="u_2_oracle-p-c3", k=5, token=TOKEN)
 """
 import json
@@ -104,11 +104,14 @@ def _mcp_table(partition, k, token, repo=REPO):
         "",
         "[mcp_servers.tac-memory]",
         'command = "python"',
-        'args = ["-m", "experiments.runner.memory.tac_mcp_server"]',
+        'args = ["-m", "runner.memory.tac_mcp_server"]',
         # the server is launched as a module: without a pinned cwd the import only
         # resolves if codex happens to start inside the repo, and a batch runs in a
         # per-case work dir (same failure the claude mount had, measured 2026-11-24)
-        "cwd = %s" % json.dumps(repo, ensure_ascii=False),
+        "cwd = %s" % json.dumps(
+            os.path.join(repo, "code") if os.path.isfile(
+                os.path.join(repo, "code", "runner", "__init__.py")) else repo,
+            ensure_ascii=False),
         "",
         "[mcp_servers.tac-memory.env]",
     ]

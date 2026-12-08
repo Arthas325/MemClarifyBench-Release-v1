@@ -1,8 +1,10 @@
 cff-version: 1.2.0
 message: Cite this benchmark together with the associated manuscript.
 title: Memory-Guided Clarification Benchmark
-version: 1.0.0
-date-released: 2026-12-03
+version: 1.0.1
+date-released: 2026-12-07
+repository-code: https://github.com/Arthas325/MemClarifyBench-Release
+url: https://github.com/Arthas325/MemClarifyBench-Release
 license: CC-BY-4.0
 type: dataset
 abstract: A 200-case Chinese office-agent benchmark for distinguishing memory-covered ambiguity from decisions that require the current user's intent.

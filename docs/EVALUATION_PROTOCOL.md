@@ -131,11 +131,12 @@ Attachments, task category, M form, and harness are potential sources of heterog
 The public package provides the offline verifier and code imports. A live run also requires the corresponding harness binaries, an OpenAI-compatible simulator, and credential/environment configuration. See [REPRODUCTION.md](REPRODUCTION.md).
 
 ```bash
-python code/scripts/check_dataset.py
-python code/run.py runner.par_batch --cases 1 --conditions NoMem --agent codex --jobs 1
+python -m code.scripts.check_dataset
+python run.py --env-file private.env runner.par_batch --cases 1 --conditions NoMem --agent codex --probe --jobs 1
+python run.py --env-file private.env runner.par_batch --cases 1 --conditions NoMem --agent codex --jobs 1
 ```
 
-The latter is a one-case probe, not a full reproduction. It must produce a plan before any larger run starts.
+The configuration probe calls only the control endpoint and inspects the harness; the final command runs one benchmark unit and must produce a plan before any larger run starts. The full setup path is in [QUICKSTART.md](QUICKSTART.md).
 
 ## 10. Metric caveats
 

@@ -30,8 +30,11 @@ except ImportError:  # pragma: no cover - portable public-package path
 from .native_memory import probe_record
 
 NODE = shutil.which("node")
-#: Set EXP_CODEX_JS when the Codex CLI is not on PATH or is installed through a launcher.
-CODEX_JS = os.environ.get("EXP_CODEX_JS") or shutil.which("codex")
+
+
+def executable():
+    """Resolve config set after import (run.py --env-file is processed in main)."""
+    return os.environ.get("EXP_CODEX_JS") or shutil.which("codex")
 
 
 def _account_env(name):
@@ -94,12 +97,33 @@ class CodexAdapter:
         # ~/.codex and would otherwise leak the operator's own context into every run
         # (--ignore-user-config keeps CODEX_HOME for auth only).
         self.config = [
+            # A reproduction must terminate without a hidden interactive approval. The
+            # sandbox still bounds shell writes to the staged work directory.
+            "approval_policy=\"never\"",
             "features.memories=%s" % ("false" if native_memory_off else "true"),
             "memories.generate_memories=%s" % ("false" if native_memory_off else "true"),
             "memories.use_memories=%s" % ("false" if native_memory_off else "true"),
         ]
         if extra_config:
             self.config.extend(extra_config)
+        # A reproduction can define its own provider without editing the release. The
+        # values are ordinary Codex -c overrides, so the operator's existing setup remains
+        # valid when these variables are absent.
+        provider = os.environ.get("EXP_CODEX_PROVIDER")
+        self.provider_config = {}
+        if provider:
+            values = {
+                "name": os.environ.get("EXP_CODEX_PROVIDER_NAME") or provider,
+                "base_url": os.environ.get("EXP_CODEX_BASE_URL"),
+                "env_key": os.environ.get("EXP_CODEX_API_KEY_ENV"),
+                "wire_api": os.environ.get("EXP_CODEX_WIRE_API", "responses"),
+            }
+            self.provider_config = {k: v for k, v in values.items() if v}
+            self.config.append("model_provider=%s" % provider)
+            for key, value in self.provider_config.items():
+                self.config.append("model_providers.%s.%s=%s"
+                                   % (provider, key, json.dumps(value)))
+        self.provider = provider
         # NOTE: do NOT use --ignore-user-config here. Verified 2026-11-02: it makes every
         # request hang until timeout ("Reconnecting... request timed out"), because the
         # active provider (local proxy + bearer token) is defined IN config.toml — dropping
@@ -155,6 +179,14 @@ class CodexAdapter:
                 v = _account_env(k)
                 if v:
                     env[k] = v
+        # A provider declared by EXP_CODEX_PROVIDER normally names its own key variable.
+        # Propagate that value through the account env as well; Windows registry values are
+        # not automatically inherited by this non-interactive process.
+        key_env = os.environ.get("EXP_CODEX_API_KEY_ENV")
+        if self.provider and key_env and not env.get(key_env):
+            v = os.environ.get(key_env) or _account_env(key_env)
+            if v:
+                env[key_env] = v
         env.update(self.extra_env())
         self._env = env
         return env
@@ -170,7 +202,10 @@ class CodexAdapter:
         return ev
 
     def _spawn(self, args, cwd):
-        cmd = [NODE, CODEX_JS] + args
+        exe = executable()
+        if not NODE or not exe:
+            raise RuntimeError("set EXP_CODEX_JS to codex.js and put node on PATH")
+        cmd = [NODE, exe] + args
         t0 = time.time()
         try:
             p = subprocess.run(
@@ -238,7 +273,12 @@ class CodexAdapter:
         args = (["exec", "--json", "--skip-git-repo-check"]
                 + self.extra_flags
                 + ["-s", self.sandbox, "-C", str(cwd), "-m", self.model]
-                + self._cfg_args() + [prompt])
+                + self._cfg_args())
+        # Without a provider override this stays on the operator's current auth route. With
+        # one, skipping the user config prevents a second provider/login from shadowing it.
+        if self.provider:
+            args.append("--ignore-user-config")
+        args.append(prompt)
         rc, text, failed, evs, err, dur, tid = self._spawn_retry(args, cwd, self._extract)
         if tid:
             self._thread_id = tid

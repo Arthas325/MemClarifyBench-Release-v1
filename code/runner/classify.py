@@ -214,6 +214,11 @@ class QuestionClassifier:
         info = {"matched_by": res.get("matched_by", "llm"),
                 "match_confidence": res.get("confidence"),
                 "match_reason": res.get("reason")}
+        if info["matched_by"] == "llm_error":
+            hits, fallback = self._match_rule(q)
+            fallback.update(info, matched_by="rule_fallback",
+                            fallback_reason=res.get("reason"))
+            return hits, fallback
         return [self.points[i] for i in res.get("indices") or []], info
 
     def _match_rule(self, q):
@@ -249,7 +254,22 @@ class QuestionClassifier:
 
 
 
-def annotate_trace(trace, matcher="llm", llm=None, cover=None, judge=None):
+def build_query_matcher(case, matcher="llm", llm=None, cover=None):
+    """Prepare the condition-independent matcher once per case.
+
+    A shared LLM client and disk cache stay shared. Binding the query once avoids creating
+    a fresh matcher for every worker and lets post-run rescoring reuse this object.
+    """
+    case_llm = llm
+    if matcher == "llm" and case_llm is None:
+        from .llm_match import LLMMatcher, make_client
+        case_llm = LLMMatcher(client=make_client()).for_query(case["query"])
+    return QuestionClassifier(case, injected_memories=(), attachment_facts=(),
+                              matcher=matcher, llm=case_llm, cover=cover)
+
+
+def annotate_trace(trace, matcher="llm", llm=None, cover=None, judge=None,
+                   prepared=None):
     """Walk a finished trace and attach TWO independent layers of judgement.
 
     POINT level (llm_match): which ambiguity direction does the question touch?
@@ -263,11 +283,21 @@ def annotate_trace(trace, matcher="llm", llm=None, cover=None, judge=None):
     """
     injected = trace.get("memory_injected") or []
     from .data_loader import load_case
+
     case = load_case(trace["case_id"])
+    # Point matching does not depend on the memory condition. A condition evaluator passes
+    # the prepared matcher so it can synchronously extract M/I coverage from a finished
+    # trace instead of re-running all agent turns.
+    base = prepared if prepared is not None else build_query_matcher(
+        case, matcher=matcher, llm=llm, cover=cover)
+    if llm is None:
+        llm = getattr(base, "_llm", None)
+    if cover is None:
+        cover = getattr(base, "_cover", None)
     att_facts = []
     # facts the attachment already states are hard to enumerate; leave empty for now
     clf = QuestionClassifier(case, injected_memories=injected, attachment_facts=att_facts,
-                             matcher=matcher, llm=llm, cover=cover)
+                             matcher=matcher, llm=base._llm, cover=base._cover)
     hist = []
     for t in trace["turns"]:
         for qa in t.get("qa_pairs", []):

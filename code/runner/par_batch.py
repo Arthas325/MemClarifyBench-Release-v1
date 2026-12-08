@@ -28,14 +28,17 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import sys
 import threading
+from importlib.util import find_spec
 import time
 import traceback
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from .config import RUNS_DIR, EXP_ROOT, MAX_TURNS, MAX_QUESTIONS_PER_TURN, \
     SYSTEM_PROMPT, VIRTUAL_TODAY_ISO
+from .data_loader import load_case
 
 _LOCK = threading.Lock()
 _DONE = []
@@ -326,7 +329,12 @@ def one_unit(cid, cond, agent, opts, fp, parser, judge=None, retries=0):
     produced no plan" -- measured 2026-11-23: 66 such rows accumulated overnight, all of
     them `gateway timeout`, none of them an observation about the agent.
     """
-    from .run_case import run
+    # Date-dependent prompts and simulator records must be assembled after the batch has
+    # applied EXP_TODAY. Batch calls pass _run_case; leaving a direct import here made an
+    # explicit virtual-date override ineffective.
+    run = opts.get("_run_case")
+    if run is None:
+        from .run_case import run
     _INFRA = ("gateway timeout", "Unknown agent id", "registration failed",
               "requires credentials", "connect", "ECONNRESET", "ECONNREFUSED")
 
@@ -398,7 +406,10 @@ def main():
     ap.add_argument("--cases", default="1-200")
     ap.add_argument("--conditions", default="NoMem,Oracle-P,AllMem")
     ap.add_argument("--agent", default="codex",
-                    help="harness adapter: codex | opencode | claude | openclaw")
+                    help="harness adapter: codex | opencode | claude | openclaw | tac")
+    ap.add_argument("--probe", action="store_true",
+                    help="preflight only: verify the control endpoint and inspect the selected "
+                         "harness's binary, model, and credential prerequisites; run no case")
     ap.add_argument("--sim", default="llm", choices=["llm", "rule"])
     ap.add_argument("--matcher", default="llm", choices=["llm", "rule"])
     ap.add_argument("--parse", dest="parse_mode", default="llm", choices=["llm", "rule"],
@@ -431,35 +442,36 @@ def main():
                          "The run then sees NO attachments -- only for deliberate controls.")
     ap.add_argument("--injection", default="prompt", choices=["prompt", "native", "mcp"],
                     help="dimension C: prompt (C=1, memory block in the first user message, "
-                         "native memory OFF) | native (C=2, preloaded into the harness' own "
-                         "store, no prompt block) | mcp (C=3, not implemented)")
+                         "native memory OFF) | native (C=2, preloaded into the harness's own "
+                         "store, no prompt block) | mcp (C=3, route-B retrieval through the "
+                         "configured memory service)")
     a = ap.parse_args()
 
     cases = parse_cases(a.cases)
     conds = [c.strip() for c in a.conditions.split(",") if c.strip()]
     from .config import (normalize_injection, batch_key, injection_applies, is_nomem)
     injection = normalize_injection(a.injection)
-    # C=③ (mcp) is implemented on the experiment side (route B, user decision 2026-11-24).
-    # The token is checked HERE so a batch fails at launch, not after the first model turn.
-    #
-    # THE TOKEN MUST BE HANDED TO THE C=3 UNIT (measured 2026-11-25, tac row).
-    # one_unit_with_route_b(token=None) does NOT resolve the token itself; it forwards None
-    # to mount.make(), which then writes a mount artefact with NO TAC_MEMORY_TOKEN. The
-    # experiment-side prefetch still worked (it resolves the token itself), so the trace said
-    # `verified: true` while the AGENT-side server was unauthenticated and could only ever
-    # return an empty block. That is precisely the "C=3 run wearing a C=3 label" failure the
-    # C=3 verification layer exists to prevent, so the token now travels explicitly.
+    # config_fp, the agent prompt, the simulator, and trace metadata all need one date.
+    # Load run_case only after the date has been applied so its imported prompt constants
+    # cannot remain on the default day.
+    from . import config as run_config
+    try:
+        run_config.apply_virtual_today()
+    except ValueError as e:
+        raise SystemExit(str(e))
+    print("virtual today: %s%s" % (
+        run_config.VIRTUAL_TODAY_ISO,
+        " (formal anchor)" if run_config.VIRTUAL_TODAY_ISO == "2026-10-23"
+        else " (non-formal override)"))
+
+    valid_conditions = set(run_config.ALL_CONDITIONS)
+    unknown = [c for c in conds if c not in valid_conditions]
+    if unknown:
+        raise SystemExit("unknown condition %s; expected one of %s"
+                         % (", ".join(unknown), ", ".join(run_config.ALL_CONDITIONS)))
+    if injection == "mcp" and any(run_config.is_nomem(c) for c in conds):
+        raise SystemExit("injection=mcp cannot run NoMem: there is no partition to retrieve")
     c3_token = None
-    if injection == "mcp" and a.agent not in ("tac", "openclaw"):
-        from .memory.tac_client import TacClient, TacError
-        try:
-            # Resolve once in the owning process. Harness children receive the token through
-            # their generated per-run configuration, which is outside trace data.
-            c3_token = TacClient("u_launch_check").token
-        except TacError as e:
-            raise SystemExit("--injection mcp cannot start: %s" % e)
-        print("C=3 (mcp): route B, top-k=%d, token=%s"
-              % (C3_K, c3_token[:6] + "***" + c3_token[-4:]))
     # ONE fingerprint per condition, because NoMem is filed under a single shared key
     # (user 2026-11-19). With a per-batch fingerprint the NoMem rows of a --injection
     # prompt batch and a --injection native batch would still differ, and the shared row
@@ -493,8 +505,10 @@ def main():
             print("  fingerprint PINNED  %-10s %s (computed %s)"
                   % (cond, fp, fps[cond]))
             fps[cond] = fp
+    from .run_case import run as _run_case
     opts = {"max_turns": a.max_turns, "sim": a.sim, "matcher": a.matcher,
             "parse_mode": a.parse_mode, "injection": injection,
+            "_run_case": _run_case,
             # k participates in resume identity via opts + config_fp below
             "c3_k": C3_K,
             # the resolved token travels with the unit so the MOUNT carries it too (see the
@@ -549,7 +563,47 @@ def main():
         print("note: %d unit(s) are already claimed by another RUNNING batch and were "
               "skipped (their traces will appear when that batch finishes)"
               % claimed_elsewhere)
-    if a.check or not units:
+    c3_token = ""
+    if injection == "mcp":
+        from .memory.batch_c3 import check_route_b
+        from .memory.tac_client import TacClient, TacError
+        if a.check or a.probe:
+            # The setup preview launches only the local stdio MCP server. Remote retrieval
+            # and Agent adapters require live dependencies; checking those here would make
+            # a read-only CI check depend on optional packages.
+            _, detail = check_route_b(live=False)
+            print("C=3 (mcp): %s; k=%d%s" % (
+                detail, C3_K, " (read-only preview)" if a.check else ""))
+        else:
+            if find_spec("websockets") is None:
+                raise SystemExit(
+                    "injection=mcp needs websockets; install requirements-live.txt")
+            try:
+                c3_token = TacClient("u_launch_check").token
+                c3_token, detail = check_route_b(token=c3_token, live=True)
+            except (TacError, RuntimeError) as e:
+                raise SystemExit("injection=mcp cannot start: %s" % e)
+            print("C=3 (mcp): %s; k=%d" % (detail, C3_K))
+    if a.check:
+        return
+    if a.probe:
+        from .data_loader import stage_attachments
+        from .preflight import probe_harness
+        if conds != ["NoMem"]:
+            raise SystemExit("--probe supports NoMem only; do not reserve or bill a treatment row")
+        probe_dir = stage_attachments(cases[0], "preflight_%d" % os.getpid())[0]
+        try:
+            result = probe_harness(a.agent, injection)
+        finally:
+            shutil.rmtree(probe_dir.parent, ignore_errors=True)
+        for item in result["checks"]:
+            print("[%s] %s: %s" % (item["status"].upper(), item["name"], item["detail"]))
+        if not result["ok"]:
+            raise SystemExit("configuration preflight failed; no case was run")
+        print("configuration preflight: PASS (no case was run)")
+        return
+    if not units:
+        print("nothing to run: every requested unit already has a matching trace")
         return
 
     # openclaw: one Gateway for the whole batch. Booting the embedded runtime per turn

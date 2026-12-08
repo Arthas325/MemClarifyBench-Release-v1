@@ -240,6 +240,14 @@ def _rec(relation, hits, level, slot, reason, by):
             "ask_slot": slot, "reason": reason, "routed_by": by}
 
 
+def replay_saved_route(case_id, query, points, question):
+    """Recover a live router decision only when the exact input is already cached."""
+    key = "%s|%s|%s" % (case_id, _fingerprint(points), (question or "").strip())
+    with _LOCK:
+        hit = _load_cache().get(key)
+    return dict(hit) if hit is not None else None
+
+
 def make_router(enabled=True):
     if not enabled:
         return None

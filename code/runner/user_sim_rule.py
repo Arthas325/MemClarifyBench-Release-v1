@@ -42,7 +42,7 @@ def _topic_keys(point):
 
 
 class RuleUserSimulator:
-    """Deterministic persona-driven user."""
+    """Deterministic rule control; not part of the formal persona or paper claims."""
 
     name = "rule"
 

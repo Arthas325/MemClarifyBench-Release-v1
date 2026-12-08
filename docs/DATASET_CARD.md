@@ -26,7 +26,7 @@ All 200 cases contain both M and I points. There is no pure-M or pure-I case.
 
 The 7 first-level task types cover document editing, data analysis, technical work, meetings and coordination, content creation, information synthesis, and project execution. There are 31 second-level task types. The Python release verifies the counts above and the 128-case attachment index.
 
-The attachments are synthetic `.docx`, `.xlsx`, `.csv`, `.txt`, `.pdf`, `.pptx`, `.md`, and `.yaml` files. They contain business materials, not answers to the ambiguity points. The package includes an explicit leak guard in `code/scripts/check_dataset.py`.
+The attachments are synthetic `.docx`, `.xlsx`, `.csv`, `.txt`, `.pdf`, `.pptx`, `.md`, and `.yaml` files. They contain business materials, not answers to the ambiguity points. The package includes an explicit leak guard in `code/scripts/check_dataset.py`. Run it as `python -m code.scripts.check_dataset` from the repository root.
 
 ## 3. Field contract
 
@@ -61,7 +61,7 @@ The full case, fixed simulator answers, and all attachments are in the release. 
 
 The data card `data/dataset_guide_zh.md` documents the intended five-stage pipeline: source scenario selection, generation of queries and attachment specifications, generation of candidate ambiguity points followed by M selection, construction of P and I answers plus N/I memories, and human review after initial runs.
 
-The available evidence does **not** support claiming that every stage has a complete machine-readable construction log. The released snapshot preserves the frozen CSV, attachments, index, persona answers, and review records. Missing raw candidate pools and some generation intermediates must be reported as provenance limitations, not reconstructed after the fact.
+The available evidence does **not** support claiming that every stage has a complete machine-readable construction log. The released snapshot preserves the frozen CSV, attachments, index, fixed point-level answers, and review records. Missing raw candidate pools and some generation intermediates must be reported as provenance limitations, not reconstructed after the fact.
 
 The 40-case human review covers 198 dataset points and 118 independently written human points. It reports:
 
@@ -74,6 +74,8 @@ The 40-case human review covers 198 dataset points and 118 independently written
 This is a targeted audit subset, not a probability sample of the 200 cases and not an independent duplicate annotation study. No Cohen's kappa for M/I relabeling is reported or claimed. Read the [human review report](../audit/human_review/Human_Review_Report.docx) for design and scope.
 
 ## 6. Recommended use
+
+The complete live-run setup and scoring sequence is in [QUICKSTART.md](QUICKSTART.md); field-level Chinese semantics and construction details are in [data/dataset_guide_zh.md](../data/dataset_guide_zh.md).
 
 Use the benchmark for within-case comparisons among memory conditions and harness configurations under one fixed protocol. Report absolute and paired metrics separately. Pair each treated case with the same case's NoMem run and state the exact number of complete pairs.
 

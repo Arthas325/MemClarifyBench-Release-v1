@@ -70,7 +70,7 @@ def make(agent, partition, run_id, k=5, token=None, base_dir=None, profile=None)
         from .opencode_config import REPO
         cfg = {"mcpServers": {"tac-memory": {
             "type": "stdio", "command": "python",
-            "args": ["-m", "experiments.runner.memory.tac_mcp_server"],
+            "args": ["-m", "runner.memory.tac_mcp_server"],
             "env": env, "cwd": REPO}}}
         with open(path, "w", encoding="utf-8", newline="\n") as f:
             json.dump(cfg, f, ensure_ascii=False, indent=1)
@@ -109,7 +109,7 @@ def make(agent, partition, run_id, k=5, token=None, base_dir=None, profile=None)
         bootstrap = (
             "import runpy,sys; sys.argv=['tac_mcp_server']; "
             "sys.path.insert(0, %r); "
-            "runpy.run_module('experiments.runner.memory.tac_mcp_server', "
+            "runpy.run_module('runner.memory.tac_mcp_server', "
             "run_name='__main__')" % REPO)
         env = {"PYTHONIOENCODING": "utf-8", "TAC_USER_ID": partition,
                "TAC_AGENT_ID": "omnimemeval", "TAC_SEARCH_MODE": "real", "TAC_K": str(k)}

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memory-Guided Clarification Benchmark · v1.0.1</title>
+  <style>
+    :root {
+      --ink: #1f2937; --muted: #64748b; --navy: #17324d; --teal: #0f766e;
+      --amber: #b45309; --line: #d9e2e6; --pale: #edf6f3; --paper: #fbfcfb;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper);
+      font: 16px/1.55 "Segoe UI", "Microsoft YaHei", sans-serif; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+    header { background: var(--navy); color: white; padding: 44px 0 34px; }
+    .eyebrow { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #9fd6ce; font-weight: 700; }
+    h1 { font-size: clamp(26px, 3.2vw, 42px); line-height: 1.12; margin: 10px 0 14px; font-weight: 650; }
+    header p { max-width: 790px; margin: 0; color: #dbe9ec; font-size: 17px; }
+    .badges { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .badges span { border: 1px solid #4d687b; border-radius: 3px; padding: 3px 9px; font-size: 12px; color: #e9f3f4; }
+    main { padding-bottom: 56px; }
+    section { border-bottom: 1px solid var(--line); padding: 30px 0; }
+    h2 { font-size: 21px; margin: 0 0 14px; color: var(--navy); }
+    h3 { font-size: 15px; margin: 0 0 7px; }
+    p { margin: 0 0 12px; }
+    a { color: #0e6669; text-underline-offset: 3px; }
+    .stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+    .stat { background: var(--pale); border-top: 3px solid var(--teal); padding: 13px 12px; min-height: 84px; }
+    .stat strong { display: block; color: var(--navy); font-size: 23px; line-height: 1.2; }
+    .stat span { font-size: 11px; color: var(--muted); }
+    .paths { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    ol, ul { margin: 6px 0 0; padding-left: 22px; }
+    li { margin: 7px 0; }
+    .callout { border-left: 4px solid var(--amber); background: #fff7eb; padding: 14px 16px; margin-top: 16px; }
+    .callout strong { color: #8b4207; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+    th { background: var(--navy); color: white; text-align: left; padding: 8px 10px; }
+    td { border-bottom: 1px solid var(--line); padding: 8px 10px; vertical-align: top; }
+    td:last-child { white-space: nowrap; }
+    footer { background: #edf1f2; color: #52616a; font-size: 12px; padding: 20px 0; }
+    @media (max-width: 820px) {
+      .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .paths { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .wrap { padding: 0 16px; }
+      header { padding-top: 28px; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      table { font-size: 12px; }
+      th, td { padding: 6px; }
+      td:last-child { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Open-source benchmark · version 1.0.1 candidate</div>
+    <h1>Memory-Guided Clarification Benchmark</h1>
+    <p>Can an agent stop re-asking facts that the user's prior memory already supplies, while still asking decisions that only the current user can make?</p>
+    <div class="badges">
+      <span>200 synthetic office tasks</span>
+      <span>Chinese source data</span>
+      <span>Frozen dataset v1.0</span>
+      <span>CC BY 4.0 data / MIT code</span>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section>
+    <h2>What it measures</h2>
+    <p>Each task has an underspecified request and, for 128 cases, synthetic work attachments. <strong>M points</strong> can be filled by a plausible prior-user memory; when the memory is supplied, the agent should use it instead of asking again. <strong>I points</strong> require a current decision; unrelated memory must not silence them.</p>
+    <p>NoMem, Oracle-P, and AllMem are paired conditions. A lower question count is not automatically better: an agent can save a question by dropping a necessary I point.</p>
+    <div class="stats">
+      <div class="stat"><strong>200</strong><span>office tasks</span></div>
+      <div class="stat"><strong>1,023</strong><span>ambiguity points</span></div>
+      <div class="stat"><strong>1,152</strong><span>memory records</span></div>
+      <div class="stat"><strong>128 / 321</strong><span>attachment cases / files</span></div>
+      <div class="stat"><strong>14 / 33</strong><span>harness-channel / condition rows</span></div>
+      <div class="stat"><strong>1,510</strong><span>formal selection cells</span></div>
+    </div>
+  </section>
+  <section>
+    <h2>Start here</h2>
+    <div class="paths">
+      <div>
+        <h3>Run or inspect the benchmark</h3>
+        <ol>
+          <li><a href="../README.md">Project README</a> — purpose, contents, and quick verification</li>
+          <li><a href="QUICKSTART.md">Quickstart</a> — configure, probe, run a scored pair</li>
+          <li><a href="../USAGE.md">Usage and output contract</a> — input boundaries and reportable metrics</li>
+          <li><a href="DATASET_CARD.md">Dataset card</a> — composition, labels, provenance, limits</li>
+          <li><a href="EVALUATION_PROTOCOL.md">Evaluation protocol</a> — conditions, pairing, and definitions</li>
+          <li><a href="REPRODUCTION.md">Reproduction guide</a> — offline checks and live-run boundaries</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Inspect results and maintenance</h3>
+        <ol>
+          <li><a href="RESULTS.md">Results summary</a> — main numbers and what they omit</li>
+          <li><a href="../results/formal/">Formal result CSVs</a> — authoritative numeric files</li>
+          <li><a href="../audit/human_review/">40-case human review</a> — report and raw workbook</li>
+          <li><a href="SECURITY_AND_LICENSING.md">Security and licensing</a> — public limits and licenses</li>
+          <li><a href="../CONTRIBUTING.md">Contributing</a> — versioning, review, and release rules</li>
+          <li><a href="RELEASE_RECORD.md">Release record</a> — candidate status and evidence boundary</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>Evaluation shape</h2>
+    <table>
+      <thead><tr><th>Condition</th><th>What the agent receives</th><th>What the condition tests</th></tr></thead>
+      <tbody>
+        <tr><td>NoMem</td><td>Query and this case's attachments</td><td>Baseline clarification with native memory disabled</td></tr>
+        <tr><td>Oracle-P</td><td>Baseline plus this case's relevant P records</td><td>Use of prior memory without related noise</td></tr>
+        <tr><td>AllMem</td><td>Baseline plus P, related N, and unrelated I-memory</td><td>Use of relevant memory while resisting distractors</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section>
+    <h2>Evidence boundary</h2>
+    <p>The public project includes the dataset, synthetic attachments, runnable code, result tables, and public human-review material. It excludes raw historical model traces, scoring caches, private deployment configuration, and reviewer-only validity evidence.</p>
+    <p>The prepared archive verifies 446 files from a clean extraction. The 1,510 formal cells are not all directly replayable from public traces: 1,310 resolve to packaged traces in the reviewer evidence, 181 retain only a source identifier, and 19 treatment cells use harness-local NoMem substitution.</p>
+    <div class="callout">
+      <strong>Reviewer evidence is separate.</strong> The manuscript reviewer package is a fixed evidence archive with raw traces, router calibration, repetition evidence, and attachments. Reviewers should use that package rather than this public project's live-run source. The two deliverables intentionally need not share identical code or entry points.
+    </div>
+  </section>
+  <section>
+    <h2>Release status</h2>
+    <ul>
+      <li><strong>v1.0.0</strong> is the immutable initial GitHub tag; its remote commit is <code>9374e88</code>.</li>
+      <li><strong>v1.0.1 candidate</strong> is a local, clean-verified maintenance snapshot. Final commit, hosted CI, and tag remain release actions.</li>
+      <li>The dataset SHA-256 is <code>624a9464928859b67df45997a833eeee0bf7537673c37ccfd4741b3342eab9e0</code>.</li>
+      <li>Cite the repository and associated manuscript separately once the manuscript metadata is fixed.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="wrap">Local static entry for the prepared public package. No script, network request, or model call is required.</div>
+</footer>
+</body>
+</html>

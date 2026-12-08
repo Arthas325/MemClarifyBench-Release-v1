@@ -31,10 +31,14 @@ import shutil
 from .native_memory import probe_record
 from .base import BaseAdapter, NODE, parse_json_lines
 
-OPENCODE_EXE = os.environ.get("EXP_OPENCODE_EXE") or shutil.which("opencode")
 OPENCODE_CONFIG = os.environ.get("OPENCODE_CONFIG") or os.path.expanduser(
     os.path.join("~", ".config", "opencode", "opencode.json")
 )
+
+
+def executable():
+    """Resolve a later PATH/EXP_OPENCODE_EXE setting instead of freezing import time."""
+    return os.environ.get("EXP_OPENCODE_EXE") or shutil.which("opencode")
 
 
 class OpencodeAdapter(BaseAdapter):
@@ -180,7 +184,10 @@ class OpencodeAdapter(BaseAdapter):
 
     # ---------- internals ----------
     def _base_argv(self):
-        argv = [OPENCODE_EXE, "run", "--format", "json", "--pure"]
+        exe = executable()
+        if not exe:
+            raise RuntimeError("set EXP_OPENCODE_EXE or put opencode on PATH")
+        argv = [exe, "run", "--format", "json", "--pure"]
         if self.model:
             argv += ["--model", self.model]
         if self.agent_name:

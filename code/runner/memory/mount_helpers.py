@@ -8,8 +8,10 @@ absolute Python path and bootstrap, without an import cycle through `mount.py`.
 import os
 import sys
 
-REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                    "..", "..", ".."))
+#: runner/memory lives in <repository>/code, and `runner` is imported from it.
+CODE_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                         "..", ".."))
+REPO = os.path.dirname(CODE_ROOT)
 
 
 def launcher(partition, k=5, token=None):
@@ -17,8 +19,8 @@ def launcher(partition, k=5, token=None):
     bootstrap = (
         "import runpy,sys; sys.argv=['tac_mcp_server']; "
         "sys.path.insert(0, %r); "
-        "runpy.run_module('experiments.runner.memory.tac_mcp_server', "
-        "run_name='__main__')" % REPO)
+        "runpy.run_module('runner.memory.tac_mcp_server', "
+        "run_name='__main__')" % CODE_ROOT)
     env = {"PYTHONIOENCODING": "utf-8", "TAC_USER_ID": partition,
            "TAC_AGENT_ID": "omnimemeval", "TAC_SEARCH_MODE": "real", "TAC_K": str(k)}
     if token:

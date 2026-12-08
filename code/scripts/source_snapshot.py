@@ -18,7 +18,6 @@ RELATIVE_PAIRS = {
     "data/attachment_index/attachment_index.json": "data/attachment_index/attachment_index.json",
     "data/attachment_index/case_files.json": "data/attachment_index/case_files.json",
     "attachments/files": "attachments/files",
-    "experiments/gold/persona_coarse.json": "data/persona_coarse.json",
     "experiments/主实验汇总": "results/formal",
     "experiments/全局汇总/主实验汇总与分析结论.md": "results/formal/analysis_zh.md",
     "deliverables/数据集审计交付物/人工审查材料": "audit/human_review",

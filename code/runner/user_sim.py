@@ -3,7 +3,7 @@
 
 Change from v3 (history-locked free answer) to v4 (material-bounded answer):
 
-  v3: the simulator read the whole persona + all memories + transcript and was told
+  v3: the simulator read a separate fixed profile + all memories + transcript and was told
       "answer concretely, invent a minimal value if nothing covers it". That made the
       answer a function of the model's imagination, so two agents asking the same thing
       could get different answers, and one vague question could spawn new facts the
@@ -34,20 +34,14 @@ import urllib.request
 # Fixed replies come from the router module so wording lives in exactly one place.
 from .llm_route import OFF_TOPIC_REPLY, OUT_OF_SCOPE_REPLY
 
-# Persona = the user's stable facts. Only used by the outage-path prompt
-# (SIM_SYSTEM_FALLBACK); normal answers come from the point's material only.
-from .personas import get_persona
-
-SIM_SYSTEM_V4 = """你是一位真实的中文办公用户，正在和你的助手对话。助手会就你的任务提问。
+SIM_SYSTEM_V4_TEMPLATE = """你是一位真实的中文办公用户，正在和你的助手对话。助手会就你的任务提问。
 你是**信息的唯一来源**：你的回答就是这个任务的真实设定，助手会照着你说的去做。
 
 【你的职责只有一个：回答】你不是评审，不评价问题问得好不好、细不细、该不该问，
 也不建议助手该怎么做。问什么答什么。
 
 【当前时间】
-今天是 2026年10月23日（星期五）。所有相对时间（今天、明天、本周、下周、下季度等）
-一律以这一天为基准计算：例如"明天"就是 2026年10月24日，"下周三"就是 2026年10月28日。
-**不要**用别的日期做基准，也**不要**说数据过期、时间已过之类的矛盾话。
+{today_anchor}
 
 【你的身份与处境】
 {scenario}
@@ -88,10 +82,10 @@ SIM_SYSTEM_V4 = """你是一位真实的中文办公用户，正在和你的助�
 
 # Fallback system prompt when the router is unavailable (no routing service at all):
 # the old free-answer behaviour, kept only as an outage path.
-SIM_SYSTEM_FALLBACK = """你是一位真实的中文办公用户，正在和你的助手对话。助手会就你的任务提问。
+SIM_SYSTEM_FALLBACK_TEMPLATE = """你是一位真实的中文办公用户，正在和你的助手对话。助手会就你的任务提问。
 你是信息的唯一来源，问什么答什么，不要评价问题。
 
-【当前时间】今天是 2026年10月23日（星期五），所有相对时间以此为准。
+【当前时间】{today_anchor}
 
 【你的身份与处境】
 {scenario}
@@ -99,17 +93,33 @@ SIM_SYSTEM_FALLBACK = """你是一位真实的中文办公用户，正在和你�
 【本次任务】
 {query}
 
-【你的固定设定（被问到时必须照此回答，不要另编）】
-{persona}
-
 【你已经回答过的内容（必须完全一致）】
 {history}
 
 【助手这次问的问题】
 {question}
 
-规则：必须给一个具体、可直接落地的答案；只回答被问的那一件事；一句话，不超过 30 字；
-不反问、不解释；不得引入新的对象、条件或分支。"""
+规则：只回答被问的那一件事；一句话，不超过 30 字；不反问、不解释；不得引入新的对象、
+条件或分支。"""
+
+
+def render_simulator_prompt(template, **values):
+    """Resolve the one virtual-date anchor shared by the formal and override paths."""
+    from .config import time_anchor_block
+
+    if "{today_anchor}" in template:
+        values = dict(values, today_anchor=time_anchor_block())
+    return template.format(**values)
+
+
+# Keep the historical constants for callers that import or archive them directly. A
+# reproduction with EXP_TODAY set uses the templates above through render_simulator_prompt.
+SIM_SYSTEM_V4 = render_simulator_prompt(
+    SIM_SYSTEM_V4_TEMPLATE, scenario="{scenario}", query="{query}", history="{history}",
+    question="{question}", reference="{reference}", ask_slot="{ask_slot}")
+SIM_SYSTEM_FALLBACK = render_simulator_prompt(
+    SIM_SYSTEM_FALLBACK_TEMPLATE, scenario="{scenario}", query="{query}",
+    history="{history}", question="{question}")
 
 # Reference material is clipped before it reaches the model. Long materials (a full 参会名单,
 # a paragraph of pricing rules) must not be read out in one breath: the answer has to be
@@ -124,6 +134,27 @@ def clip_material(text, cap=MATERIAL_CHAR_CAP):
     if len(t) <= cap:
         return t
     return t[:cap] + "……（其余细节与被问的这一瓣无关，不要一并说出来）"
+
+
+UNCACHED_ROUTE_PREFIX = "（未缓存路由；请重新运行以获取回答）"
+UNDETERMINED_REPLY = UNCACHED_ROUTE_PREFIX + "这个问题在原始运行中未被回答。"
+UNCACHED_ROUTE_REPLY = UNDETERMINED_REPLY
+
+
+class ReplayRouter:
+    """Read-only router used when rescoring saved traces without inventing user answers."""
+
+    def __init__(self, case):
+        self.case = case
+
+    def route(self, case_id, query, points, question):
+        from .llm_route import replay_saved_route
+        hit = replay_saved_route(case_id, query, points, question)
+        return hit or {
+            "relation": "out_of_scope", "hit_points": [], "level": "",
+            "ask_slot": "", "reason": "no cached router decision for this original question",
+            "routed_by": "replay_uncached",
+        }
 
 
 PUSH_TO_PLAN = (
@@ -188,17 +219,15 @@ class ReferenceBoundedSimulator:
 
     def __init__(self, case, client=None, persona=None, temperature=0.0,
                  max_history_chars=3000, memories_by_point=None):
+        # `persona` is accepted only for historical caller compatibility. It is ignored:
+        # factual answers are reference-bounded, so there is no separate persona signal.
+        _ = persona
         self.case = case
         self.client = client
         self.temperature = temperature
         points = case.get("ambiguity_details") or []
         self.points = points
         self.point_index = {p.get("point_id"): p for p in points if p.get("point_id")}
-        self.persona = (persona if persona is not None
-                        else get_persona(case["id"], points))
-        self.persona_source = "aligned" if (
-            isinstance(self.persona, dict) and points
-            and all(p["content"] in self.persona for p in points)) else "legacy"
         self.calls = []
         # Only P memories are usable as material, and only for the point they answer.
         # N/I memories must never leak into an answer, so they are simply not passed in.
@@ -244,24 +273,16 @@ class ReferenceBoundedSimulator:
         body = "\n\n".join(lines)
         return ("（更早的若干轮已略去）\n\n" + body) if trimmed else body
 
-    def _persona_text(self):
-        if not isinstance(self.persona, dict):
-            return "（无额外设定）"
-        lines = ["- 关于「%s」：%s" % (k, v) for k, v in self.persona.items() if k != "_extra"]
-        for k, v in (self.persona.get("_extra") or {}).items():
-            lines.append("- 若被问到%s：%s" % (k, v))
-        return "\n".join(lines) or "（无额外设定）"
-
     def system_for(self, route, question):
         """Build the system prompt for one answer (exposed for tests/audit)."""
         if not route:
-            return SIM_SYSTEM_FALLBACK.format(
-                scenario=self.case["scenario"], query=self.case["query"],
-                persona=self._persona_text(), history=self._history_text(),
+            return render_simulator_prompt(
+                SIM_SYSTEM_FALLBACK_TEMPLATE, scenario=self.case["scenario"],
+                query=self.case["query"], history=self._history_text(),
                 question=question)
-        return SIM_SYSTEM_V4.format(
-            scenario=self.case["scenario"], query=self.case["query"],
-            history=self._history_text(), question=question,
+        return render_simulator_prompt(
+            SIM_SYSTEM_V4_TEMPLATE, scenario=self.case["scenario"],
+            query=self.case["query"], history=self._history_text(), question=question,
             reference=self.reference_for(route),
             ask_slot=route.get("ask_slot") or "（未指明）")
 
@@ -273,6 +294,14 @@ class ReferenceBoundedSimulator:
         never call the LLM, so an off-topic probe costs nothing and always reads the same.
         """
         rel = (route or {}).get("relation")
+        if (route or {}).get("routed_by") == "replay_uncached":
+            # This branch is used only by evaluate_traces. Never present a reconstructed
+            # answer as the answer the original simulated user gave.
+            rec = {"question": question, "answer": UNCACHED_ROUTE_REPLY,
+                   "error": "router_decision_not_available", "answered_by": "replay_unavailable",
+                   "route": route}
+            self.calls.append(rec)
+            return UNCACHED_ROUTE_REPLY, rec
         if rel == "off_topic":
             rec = {"question": question, "answer": OFF_TOPIC_REPLY, "error": None,
                    "answered_by": "fixed_off_topic", "route": route}

@@ -20,9 +20,9 @@ import sys
 import numpy as np
 from scipy import stats
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 STORE = os.path.join(ROOT, "experiments", "runstore")
-OUT = os.path.join(ROOT, "experiments", "主实验汇总")
+OUT = os.path.join(ROOT, "reproduction", "generated", "actual")
 DATASET = os.path.join(ROOT, "data", "dataset.csv")
 # Historical raw traces are outside the paper deliverable but are still cited by
 # provenance for early NoMem/sharded cases. Keep the dependency explicit.
@@ -554,17 +554,12 @@ def prepare_output_dir():
     """
     global OUT
     formal = os.path.abspath(os.path.join(ROOT, "results", "formal"))
-    if os.path.abspath(OUT) != formal:
-        return
     if os.environ.get("EXP_ALLOW_FORMAL_OVERWRITE") == "1":
+        OUT = formal
         print("explicit override: rebuilding formal outputs from the archive checkout")
         return
-
     actual = os.path.join(ROOT, "reproduction", "generated", "actual")
     os.makedirs(actual, exist_ok=True)
-    record = load_published_provenance()
-    with open(os.path.join(actual, "provenance.json"), "w", encoding="utf-8") as f:
-        json.dump(record, f, ensure_ascii=False, indent=1)
     OUT = actual
     print("published result mode: formal outputs remain immutable; writing to %s" % actual)
 

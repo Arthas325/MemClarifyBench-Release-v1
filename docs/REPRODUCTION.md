@@ -1,5 +1,7 @@
 # Reproduction Guide
 
+The frozen released dataset and formal tables remain at tag `v1.0.0`. The workflow below reflects the enhanced live-run entry points on `main` and does not move that tag.
+
 ## 1. What can be verified without external services
 
 Use Python 3.12 or newer. The offline checks require only the standard library:
@@ -11,13 +13,15 @@ python -m unittest discover -s code/tests -v
 python run.py runner.par_batch --cases 1 --conditions NoMem --agent codex --check --jobs 1
 ```
 
-Run from the repository root. The last command is a read-only preview, not a model call. `check_dataset.py` is run as a module so its relative `data/` and `attachments/` paths resolve consistently. Expected results:
+Run from the repository root. The last command is a read-only preview, not a model call. `check_dataset.py` is run as a module so its relative `data/` and `attachments/` paths resolve consistently. This repository has thin wrappers at `run.py` and `verify_release.py`; commands that begin `code/run.py` or `code/verify_release.py` work from the same root as well. Expected results:
 
 - `check_dataset.py`: all checks pass, 200 cases, 1,023 points, 1,152 memories, and 128 case/attachment matches.
 - `verify_release.py`: dataset SHA-256 `624a9464...ab9e0`, 321 indexed attachments, all three human-review counts, seven table shapes, 33 seed-provenance rows, and every packaged file hash pass.
 - Contract tests: six tests pass and stage only case 1's attachment into a temporary package-local work directory. Remove any test artifact under `reproduction/work/` afterward.
 
 These checks do not call a model, harness, or memory service. They verify package integrity, not the behavior described by a new benchmark run.
+
+The complete configuration-to-result walkthrough, with Windows commands and common failures, is in the [quickstart](QUICKSTART.md) and its fuller [Chinese version](QUICKSTART.zh-CN.md).
 
 ## 2. Rebuilding formal outputs
 
@@ -32,21 +36,21 @@ export EXP_ALLOW_FORMAL_OVERWRITE=1
 python code/run.py scripts.build_master_analysis
 ```
 
-On PowerShell, use `$env:PAPER_HISTORY_RUNS="..."` and `$env:EXP_ALLOW_FORMAL_OVERWRITE="1"`. The script refuses to write formal results without that opt-in. It fails on any case point-set mismatch before writing tables.
+On PowerShell, use `$env:PAPER_HISTORY_RUNS="..."` and `$env:EXP_ALLOW_FORMAL_OVERWRITE="1"`. Without the explicit opt-in, new analysis is written under `reproduction/generated/actual/` and the released `results/formal/` is left untouched. With it, the script requires the matching archive structure and fails on any case point-set mismatch before writing tables.
 
 Do **not** publish those raw traces merely to make the formal tables independently regenerable. They can contain unrelated model output and private endpoint details. To publish an independently reproducible trace subset in a future version, ingest, redact, and review it as a separate artifact with explicit hashes.
 
 ## 3. Live model runs
 
-Live runs need substantially more than the four Python packages used by the formal analysis:
+Install the live extras with `python -m pip install -r requirements-live.txt`. Live runs then need:
 
 1. An installed harness executable matching the adapter: Codex CLI, Claude Code, OpenCode, OpenClaw, or a Tac WebSocket server.
 2. An OpenAI-compatible endpoint for the agent and control-plane calls.
-3. An OpenAI-compatible endpoint and key for the simulator, supplied through `EXP_SIM_BASE_URL`, `EXP_SIM_MODEL`, and `EXP_SIM_API_KEY`.
-4. A matching model identifier in the relevant `EXP_*_MODEL` variable.
+3. An OpenAI-compatible Chat Completions endpoint and key for the simulator, supplied through `EXP_SIM_BASE_URL`, `EXP_SIM_MODEL`, and `EXP_SIM_API_KEY`. `EXP_SIM_BASE_URL` includes the final `/chat/completions`.
+4. A matching model identifier and provider/authentication route for the selected harness. For Codex, `EXP_*` provider variables or the existing `~/.codex/config.toml` are both supported; the [quickstart](QUICKSTART.md) covers both.
 5. For C3, `TAC_MEMORY_BASE` and `TAC_MEMORY_TOKEN`, plus the route-B MCP configuration.
 
-No credentials or private service URL is embedded in this release. Use a secret manager or an untracked environment file; do not write a key into `code/`, `config`, or a trace. The sample values in `.env.example` are placeholders.
+No credentials or private service URL is embedded in this release. Use a secret manager or an untracked environment file; do not write a key into `code/`, `config`, or a trace. The runner does not auto-load `.env`, so pass an explicit file using `python run.py --env-file private.env ...` or export process variables. The sample values in `.env.example` are placeholders.
 
 Optional variables:
 
@@ -65,20 +69,24 @@ The formal run used a fixed virtual date of 2026-10-23. Do not change it without
 
 ## 4. Required run sequence
 
-Start with a one-case preview and a one-case live probe. A batch without a successful probe is not a valid reproduction.
+Start with a read-only preview and a configuration probe. A batch without a successful probe is not a valid run.
 
 ```bash
 # Read-only preview: configuration fingerprint and unit count; no model call.
-python code/run.py runner.par_batch --cases 1 --conditions NoMem --agent codex --check --jobs 1
+python run.py runner.par_batch --cases 1 --conditions NoMem --agent codex --check --jobs 1
 
-# Live probe: requires Codex and the simulator environment. It must produce a plan.
-python code/run.py runner.par_batch --cases 1 --conditions NoMem --agent codex --jobs 1 --tag probe
+# Configuration check: one control-model call plus CLI/provider inspection; no benchmark unit.
+python run.py --env-file private.env runner.par_batch --cases 1 --conditions NoMem --agent codex --probe --jobs 1
+
+# First live unit: requires both the control model and the selected harness.
+python run.py --env-file private.env runner.par_batch --cases 1 --conditions NoMem --agent codex --jobs 1 --tag probe
 ```
 
-Check the probe trace under the redirected or default `reproduction/work/` tree. Then run a limited case set before considering a full batch:
+Check the probe trace under `$EXP_ROOT` (or the default ignored `reproduction/work/` tree). Then run a pair before considering a larger batch:
 
 ```bash
-python code/run.py runner.par_batch --cases 1-3 --conditions NoMem,Oracle-P,AllMem --agent codex --injection prompt --jobs 2 --tag smoke_prompt
+python run.py --env-file private.env runner.par_batch --cases 1 --conditions NoMem,Oracle-P --agent codex --injection prompt --jobs 1 --tag smoke_prompt
+python run.py --env-file private.env runner.evaluate_traces --traces "/absolute/path/to/runs/*.json" --name smoke_scores
 ```
 
 It is a new protocol if the prompt text, parser, matcher, simulator, turn budget, virtual date, point set, or 200-case input changes. Record the resulting `config_fp`; never merge rows with different fingerprints into a single formal table.
@@ -97,15 +105,16 @@ The code is an experiment harness, not a hardened production service. Some adapt
 
 ## 6. Analysis dependencies
 
-`code/requirements-analysis.txt` pins the supported lower bounds used by the table builder. If an exact environment lock is required for a new paper revision, freeze a platform-specific lock from a tested environment and publish both the lock and the Python patch version. The released tables were not generated in a fresh venv, so this file is an analysis requirement, not a claim of byte-for-byte environment identity for the historical runs.
+`requirements-analysis.txt` (equivalently `code/requirements-analysis.txt`) defines the supported lower bounds used by the table builder. If an exact environment lock is required for a new paper revision, freeze a platform-specific lock from a tested environment and publish both the lock and the Python patch version. The released tables were not generated in a fresh venv, so this file is an analysis requirement, not a claim of byte-for-byte environment identity for the historical runs.
 
 ## 7. Expected output mapping
 
 | Script | Output |
 |---|---|
-| `code/scripts/check_dataset.py` | Console structural checks |
-| `code/verify_release.py` | Console integrity checks |
-| `code/run.py scripts.build_master_analysis` | Safety default: `reproduction/generated/actual/` |
-| `code/run.py runner.par_batch` | Per-run traces and bundles under `reproduction/work/` |
+| `python -m code.scripts.check_dataset` | Console structural checks |
+| `python verify_release.py` or `python code/verify_release.py` | Console integrity checks |
+| `python code/run.py scripts.build_master_analysis` | Safety default: `reproduction/generated/actual/` |
+| `python run.py runner.par_batch` | Per-run traces and bundles under `EXP_ROOT` (default ignored `reproduction/work/`) |
+| `python run.py runner.evaluate_traces` | Rescored traces and aggregate under `EXP_ROOT/scores/` |
 
 Never edit `results/formal/*.csv` by hand. Regenerate, compare, and document any difference in a new release version.

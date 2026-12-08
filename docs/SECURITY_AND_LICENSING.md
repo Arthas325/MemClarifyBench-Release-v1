@@ -32,7 +32,9 @@ The private run archive includes full agent conversations, failures, tool output
 
 The public package instead includes a seed provenance file that records condition archive names and search patterns with raw per-case selections removed. Consequently, the released formal tables are auditable for schema, counts, metric definitions, and provenance structure, but they are not independently recomputable without the private traces.
 
-If a future release publishes trace data, create a separate reviewed trace artifact:
+The manuscript reviewer archive is exactly this kind of separate artifact: it keeps raw traces for controlled review and explicitly does not claim public redistribution safety. It records 2,219 files containing original model aliases, one failed-request private hostname, and 22 files with local-path shapes, while finding no API-key-shaped text in its 2,733 runstore JSON files. Do not move that tree into this public repository.
+
+If a future release publishes trace data, create another separately reviewed trace artifact:
 
 1. Select only traces needed to reproduce the reported table.
 2. Redact endpoint hostnames, tokens, account paths, headers, and unrelated content.
@@ -44,7 +46,7 @@ Do not claim that the current formal CSV can be rebuilt from the public package 
 
 ## 4. Dataset license
 
-The synthetic dataset (`data/dataset.csv`, `data/persona_coarse.json`, and `attachments/files/**`) is released under the **Creative Commons Attribution 4.0 International license (CC BY 4.0)**: https://creativecommons.org/licenses/by/4.0/
+The synthetic dataset (`data/dataset.csv` and `attachments/files/**`) is released under the **Creative Commons Attribution 4.0 International license (CC BY 4.0)**: https://creativecommons.org/licenses/by/4.0/
 
 This permits sharing and adaptation, including commercial use, with attribution. The release must preserve the dataset name, version, source link, and modification notice. Users must not imply that the authors endorse a derived benchmark without a separate agreement.
 

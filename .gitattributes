@@ -6,11 +6,12 @@
 *.yaml text eol=lf
 *.cff text eol=lf
 *.json text eol=lf
+data/**/*.json -text
 *.toml text eol=lf
 *.ps1 text eol=lf
 README text eol=lf
 LICENSE-* text eol=lf
-requirements-analysis.txt text eol=lf
+requirements-*.txt text eol=lf
 .env.example text eol=lf
 .gitignore text eol=lf
 
@@ -18,6 +19,7 @@ requirements-analysis.txt text eol=lf
 data/dataset.csv -text
 
 # Synthetic fixtures include deliberate encodings and must not be line-ending converted.
+# The fixture override comes after the global text rules because later patterns win.
 attachments/** -text
 audit/human_review/** -text
 results/formal/** -text

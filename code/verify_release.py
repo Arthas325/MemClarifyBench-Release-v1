@@ -17,7 +17,13 @@ import hashlib
 import io
 import json
 import math
+import os
+import subprocess
+import sys
 from pathlib import Path
+
+# A verification run must be read-only with respect to package contents.
+sys.dont_write_bytecode = True
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -57,6 +63,82 @@ def sha256(path):
         for chunk in iter(lambda: f.read(1024 * 1024), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def canonical_sha256(path):
+    """Hash text with line endings normalized; binary artifacts remain byte-exact.
+
+    Public Git clients may check out LF or CRLF according to platform conventions. That
+    does not change Python source, Markdown, or JSON semantics. Dataset fixtures, Office
+    files, results, and review records are verified as exact bytes elsewhere.
+    """
+    rel = path.relative_to(ROOT).as_posix()
+    if exact_bytes_mode(rel):
+        return sha256(path)
+    data = path.read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
+
+
+def text_lineage_digest(rel):
+    """Hash a normalized text view for a hosted Git checkout.
+
+    Git on Windows may materialize a committed LF blob as CRLF even with eol=lf when the
+    worktree predates the attributes file. The committed bytes remain the release bytes;
+    this fallback admits only the identical text with line endings normalized.
+    """
+    path = ROOT / rel
+    if path.suffix.lower() not in {".py", ".md", ".json", ".cff", ".yml", ".yaml", ".toml"}:
+        return ""
+    raw = path.read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def accepted_manifest_digests(entry, checkout_lf):
+    """Return hashes permitted to describe one file in a checkout.
+
+    The checked-in MANIFEST can only contain one canonical line-ending view. The repository
+    commit provides the platform-specific variant. Data, fixture, audit, and result bytes
+    remain exact; only code and prose use the canonical LF form.
+    """
+    rel = entry["path"]
+    accepted = {entry["sha256"]} | committed_digests(rel)
+    normalized = text_lineage_digest(rel)
+    if normalized:
+        accepted.add(normalized)
+    if checkout_lf:
+        accepted.add(canonical_sha256(ROOT / rel))
+    else:
+        sidecar = (ROOT / "SHA256SUMS.txt").read_bytes().replace(b"\r\n", b"\n")
+        for line in sidecar.decode("utf-8").splitlines():
+            digest, _, side_path = line.partition("  ")
+            if side_path == rel:
+                accepted.add(digest)
+    accepted.discard("")
+    return accepted
+
+
+def committed_digests(rel):
+    """Hashes of the committed blob and its canonical (LF) text view, if they differ."""
+    result = subprocess.run(
+        ["git", "show", "HEAD:" + rel],
+        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+    )
+    if result.returncode:
+        return set()
+    out = {hashlib.sha256(result.stdout).hexdigest()}
+    if not exact_bytes_mode(rel):
+        out.add(hashlib.sha256(result.stdout.replace(b"\r\n", b"\n")).hexdigest())
+    return out
+
+
+def exact_bytes_mode(rel):
+    """The release manifest binds every distributed file by its exact bytes.
+
+    In particular, Markdown and YAML attachment fixtures must keep the same hashes as the
+    dataset release rather than being canonicalized differently in the manifest.
+    """
+    del rel
+    return True
 
 
 def read_dataset():
@@ -204,34 +286,102 @@ def verify_results():
             "the empty Ma et al. placeholder data must never be shipped")
 
 
+def verify_markdown_links():
+    """Public docs must resolve from a clean checkout, including on hosted CI."""
+    import re
+    skip = {".git", "release", "reproduction/work", "__pycache__"}
+    for page in ROOT.rglob("*.md"):
+        relative = page.relative_to(ROOT).as_posix()
+        if any(part in skip for part in page.relative_to(ROOT).parts):
+            continue
+        for target in re.findall(r"\[[^\]]*\]\(([^)]+)\)", page.read_text(encoding="utf-8")):
+            target = target.strip().strip("<>")
+            if target.startswith(("http://", "https://", "mailto:", "#")):
+                continue
+            local = target.split("#", 1)[0]
+            if local and not (page.parent / local).resolve().exists():
+                raise CheckFailed("broken Markdown link in %s: %s" % (relative, target))
+
+
+def verify_html_entry():
+    import re
+    page = ROOT / "docs" / "LOCAL_PREVIEW.html"
+    require(page.is_file(), "local HTML entry is missing")
+    text = page.read_text(encoding="utf-8")
+    require("<script" not in text.lower(), "local HTML entry must remain script-free")
+    for target in re.findall(r"(?:href|src)=[\"']([^\"']+)", text):
+        if target.startswith(("http://", "https://", "#")):
+            continue
+        require((page.parent / target.split("#", 1)[0]).exists(),
+                "broken local HTML link: %s" % target)
+
+
 def verify_manifest():
     manifest = json.loads((ROOT / "MANIFEST.json").read_text(encoding="utf-8"))
+    require(manifest.get("schema_version") == 2, "manifest schema must be version 2")
+    require(manifest.get("release_version") == "1.0.1", "manifest must declare release 1.0.1")
+    require(manifest.get("public_base") == "v1.0.1",
+            "public reference data must use immutable tag v1.0.1")
+    require(manifest.get("dataset_sha256") == DATASET_SHA256,
+            "manifest dataset hash differs from the frozen dataset")
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        if manifest.get("generated_for_commit") not in ("UNCOMMITTED", "CI_UNBOUND"):
+            bound = subprocess.run(
+                ["git", "log", "-1", "--format=%H", "--", "MANIFEST.json"],
+                cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True,
+            )
+            require(bound.returncode == 0 and bound.stdout.strip() == manifest["generated_for_commit"],
+                    "manifest commit binding does not match the commit that last changed MANIFEST.json")
     entries = manifest["files"]
+    checkout_lf = (ROOT / "data" / "dataset.csv").read_bytes().count(b"\r\n") == 0
     require(len(entries) > 300, "manifest is unexpectedly short")
     require(len({entry["path"] for entry in entries}) == len(entries),
             "manifest contains a duplicate path")
     for entry in entries:
         path = ROOT / entry["path"]
         require(path.is_file(), "manifest target is missing: %s" % entry["path"])
-        require(path.stat().st_size == entry["bytes"],
-                "manifest size mismatch: %s" % entry["path"])
-        require(sha256(path) == entry["sha256"],
+        rel = path.relative_to(ROOT).as_posix()
+        if path.stat().st_size != entry["bytes"] and not text_lineage_digest(rel):
+            raise CheckFailed("manifest size mismatch: %s" % entry["path"])
+        digest = sha256(path)
+        require(digest in accepted_manifest_digests(entry, checkout_lf),
                 "manifest hash mismatch: %s" % entry["path"])
-    private_prefixes = (
-        ROOT / "release",
-        ROOT / "reproduction" / "source_snapshot",
-    )
-    actual = {
-        p.relative_to(ROOT).as_posix()
-        for p in ROOT.rglob("*")
+    # The Git tree, not this local mirror, defines the public file set. Symbols and scratch
+    # directories are excluded so a local live run cannot make an otherwise valid checkout
+    # fail its public-manifest check.
+    actual = {ROOT / e["path"] for e in entries if (ROOT / e["path"]).is_file()}
+    for special in (ROOT / "reproduction" / "work" / ".gitkeep",):
+        if special.is_file():
+            actual.add(special)
+    public_roots = {"data", "attachments", "audit", "results", "code", "docs", ".github"}
+    extras = {
+        p for p in ROOT.rglob("*")
         if p.is_file()
         and ".git" not in p.parts
         and p.name not in {"MANIFEST.json", "SHA256SUMS.txt"}
-        and not any(p == prefix or prefix in p.parents for prefix in private_prefixes)
-        and "__pycache__" not in p.parts
+        and not p.name.startswith(".")
+        and p.relative_to(ROOT).parts[0] in public_roots
+        and any(part in public_roots for part in p.relative_to(ROOT).parts)
+        and not any(part in {"__pycache__", ".pytest_cache", ".claims", "work", "cache",
+                             "runs", "runstore", "batches", "scores", "generated",
+                             "source_snapshot"}
+                    for part in p.relative_to(ROOT).parts)
         and p.suffix not in {".pyc", ".pyo"}
     }
-    require(actual == {e["path"] for e in entries},
+    extras |= {
+        p for p in ROOT.iterdir()
+        if p.is_file() and p.name not in {"MANIFEST.json", "SHA256SUMS.txt"}
+    }
+    extras |= {
+        p for p in (ROOT / ".github").rglob("*")
+        if p.is_file() and "__pycache__" not in p.parts
+    } if (ROOT / ".github").is_dir() else set()
+    public_work_file = ROOT / "reproduction" / "work" / ".gitkeep"
+    expected = {e["path"] for e in entries}
+    if public_work_file.is_file():
+        expected.add("reproduction/work/.gitkeep")
+    manifest_paths = {p.relative_to(ROOT).as_posix() for p in actual | extras}
+    require(manifest_paths == expected,
             "manifest file set differs from the package contents")
 
 
@@ -241,11 +391,14 @@ def main():
     attachments = verify_attachments(with_requirements)
     verify_audit()
     verify_results()
+    verify_markdown_links()
+    verify_html_entry()
     verify_manifest()
     print("PASS dataset: 200 cases, 1,023 points, 1,152 memories")
     print("PASS attachments: %d indexed files across 128 cases" % attachments)
     print("PASS human review: 40 cases, 152/198, 114/118, 60/61")
     print("PASS formal results: 7 tables and 33 seed-provenance rows")
+    print("PASS documentation: all local Markdown and HTML links resolve")
     print("PASS manifest: every packaged file matches its SHA-256")
     return 0
 

@@ -235,7 +235,7 @@ scenario: 用户是电商平台推荐算法工程师，负责推荐策略与模�
 开跑、审阅和发布前运行：
 
 ```bash
-python scripts/check_dataset.py
+python -m code.scripts.check_dataset
 ```
 
 该检查核对 CSV 编码与列、M 与 P 及 I 答案的绑定、附件目录是否夹带答案材料和附件规格-文件覆盖。当前结果为：200 个连续 case；1,023 点；360 个 M 与 360 条 P 一对一绑定；663 个 I 均有非空答案；1,152 条记忆；128 个附件规格与 `attachments/files/id_<N>/` 文件覆盖一致。
@@ -253,4 +253,4 @@ python scripts/check_dataset.py
 - 附件读取能力可能与澄清能力混杂；应报有/无附件分层，不能把附件读取失败当作 Agent 不澄清。
 - 没有任何人工设计可以替代实际运行后的审阅记录。论文必须同时报告本五步流水线的自动检查结果、抽样人工质量和已知缺口。
 
-具体的点集、P 与覆盖审计和交付清单见 [`评测方案/数据集构建严谨性方案.md`](../评测方案/数据集构建严谨性方案.md)。
+具体的点集、P 与覆盖审计见[数据集卡](../docs/DATASET_CARD.md)和[人工审阅报告](../audit/human_review/Human_Review_Report.docx)。

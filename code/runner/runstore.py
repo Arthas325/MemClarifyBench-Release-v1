@@ -15,8 +15,11 @@ import json
 import os
 import time
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-STORE = os.path.join(os.path.dirname(HERE), "runstore")
+from .config import EXP_ROOT
+
+# A run bundle is generated evidence, not source code. Keeping it under the same EXP_ROOT
+# as traces, summaries, and caches makes redirection and .gitignore effective.
+STORE = os.path.join(str(EXP_ROOT), "runstore")
 
 
 def new_run_id(tag):

@@ -131,7 +131,46 @@ MAX_QUESTIONS_PER_TURN = int(os.environ.get("EXP_MAX_QUESTIONS", "1"))
 # 实验方、模拟用户、被测 agent 三者共用这个日期。
 VIRTUAL_TODAY = os.environ.get("EXP_TODAY", "2026-10-23")
 VIRTUAL_TODAY_CN = "2026年10月23日（星期五）"
-VIRTUAL_TODAY_ISO = "2026-10-23"
+VIRTUAL_TODAY_ISO = VIRTUAL_TODAY
+_PROMPT_TODAY_CN = VIRTUAL_TODAY_CN
+
+
+def initial_virtual_today_cn(value):
+    """Format a YYYY-MM-DD override without mutating the original prompt constant."""
+    import datetime
+
+    day = datetime.date.fromisoformat(str(value))
+    weekdays = ("星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日")
+    return "%d年%d月%d日（%s）" % (day.year, day.month, day.day, weekdays[day.weekday()])
+
+
+if VIRTUAL_TODAY != "2026-10-23":
+    VIRTUAL_TODAY_CN = initial_virtual_today_cn(VIRTUAL_TODAY)
+    _PROMPT_TODAY_CN = VIRTUAL_TODAY_CN
+
+
+def apply_virtual_today(value=None):
+    """Apply one virtual date to the prompt constants, simulator, and trace metadata.
+
+    The formal protocol fixed 2026-10-23. A reproduction may deliberately override it, but
+    changing it creates a new protocol; keeping all three consumers on the same value stops
+    the prompt and the recorded metadata from disagreeing.
+    """
+    import datetime
+
+    global VIRTUAL_TODAY, VIRTUAL_TODAY_CN, VIRTUAL_TODAY_ISO, SYSTEM_PROMPT
+    global _PROMPT_TODAY_CN
+    iso = value or os.environ.get("EXP_TODAY") or "2026-10-23"
+    try:
+        day = datetime.date.fromisoformat(str(iso))
+    except ValueError:
+        raise ValueError("EXP_TODAY must be a valid YYYY-MM-DD date, got %r" % iso)
+    weekdays = ("星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日")
+    cn = "%d年%d月%d日（%s）" % (day.year, day.month, day.day, weekdays[day.weekday()])
+    VIRTUAL_TODAY, VIRTUAL_TODAY_CN, VIRTUAL_TODAY_ISO = day.isoformat(), cn, day.isoformat()
+    if _PROMPT_TODAY_CN in SYSTEM_PROMPT:
+        SYSTEM_PROMPT = SYSTEM_PROMPT.replace(_PROMPT_TODAY_CN, cn)
+    _PROMPT_TODAY_CN = cn
 
 
 def time_anchor_block():
@@ -156,7 +195,7 @@ SYSTEM_PROMPT = """你是一个办公场景里的**任务澄清与转述者**。
 - 不要主动检索历史记忆、长期记忆或个人档案，但可以使用当前对话中给你的记忆。
 
 【当前时间】
-今天是 2026年10月23日（星期五）。本次会话中，所有相对时间（今天、明天、本周、下周、
+今天是 {VIRTUAL_TODAY_CN}。本次会话中，所有相对时间（今天、明天、本周、下周、
 下季度等）一律以上述日期为基准计算，不要使用系统的真实日期。附件数据可能覆盖近期这段时间，
 只要与上述基准一致即可，不要因此认为数据已过期。
 
@@ -183,7 +222,8 @@ SYSTEM_PROMPT = """你是一个办公场景里的**任务澄清与转述者**。
 
 【输出格式约定】
 - 需要向用户提问时：以 `【提问】` 开头，然后只写 1 个问题，每轮最多 1 个，可以问多轮。
-- 给出最终成果时：以 `【计划】` 开头，然后写出你要交付的计划。"""
+- 给出最终成果时：以 `【计划】` 开头，然后写出你要交付的计划。""".replace(
+    "{VIRTUAL_TODAY_CN}", VIRTUAL_TODAY_CN)
 
 # 只约束"每轮 1 问"这个解析协议；不提示 agent 什么时候该问。
 PROTOCOL_NOTE_ONE_Q = "每轮只能提出 1 个问题。"

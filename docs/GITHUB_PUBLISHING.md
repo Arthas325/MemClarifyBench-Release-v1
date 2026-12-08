@@ -1,78 +1,80 @@
 # Publishing on GitHub
 
-The folder may be created as a repository only after the public Git tree has been reviewed. The internal source audit file, generated ZIPs, credentials, caches, and raw traces are excluded by `.gitignore` and must not be uploaded.
+The public repository is [Arthas325/MemClarifyBench-Release](https://github.com/Arthas325/MemClarifyBench-Release). Use it as the primary shareable link, for the v1.0.0 Release, and for later versioned updates.
 
-## 1. Repository
+The private source audit file, generated ZIPs, credentials, caches, and raw traces are excluded by `.gitignore` and are not in the public repository.
 
-The target repository is [Arthas325/MemClarifyBench](https://github.com/Arthas325/MemClarifyBench). At preparation time it was reachable and had no `main` branch, so the first push will establish `main`. Do not add a README, `.gitignore`, or license through the GitHub form: this folder already has them.
+## 1. Release entry points
 
-This release targets `https://github.com/Arthas325/MemClarifyBench.git`, uses `main` as the branch, and attributes the release to Xinyan Hu. The verified HTTPS remote is configured under the name `public`.
+| Item | Location |
+|---|---|
+| Public repository | https://github.com/Arthas325/MemClarifyBench-Release |
+| Quickstart (English / Chinese) | [`docs/QUICKSTART.md`](QUICKSTART.md) / [`docs/QUICKSTART.zh-CN.md`](QUICKSTART.zh-CN.md) |
+| Chinese documentation index | [`docs/zh-CN/README.md`](zh-CN/README.md) |
+| Dataset card | [`docs/DATASET_CARD.md`](DATASET_CARD.md) |
+| Reproduction guide | [`docs/REPRODUCTION.md`](REPRODUCTION.md) |
+| Results summary | [`docs/RESULTS.md`](RESULTS.md) |
+| Downloadable v1.0 archive | GitHub Releases, tag `v1.0.0` |
 
-## 2. Review the Git tree locally
+The package attribution is Xinyan Hu. Public commits use the maintainer's GitHub-account name `Xinyan Hu`. Contact and affiliation should be added only after the author fixes the submission metadata; do not publish an email address as public author metadata without explicit consent.
 
-The local repository is already initialized and staged. Check it before committing:
+## 2. Verify before publishing
 
-```powershell
-git status --short
-git status --short --ignored
-```
+Run from the repository root:
 
-Before committing, confirm that the output has no `release/`, `reproduction/source_snapshot/`, `.env`, `__pycache__`, raw traces, or experiment ZIP. The expected command-line entry points are:
-
-```powershell
+```bash
 python verify_release.py
-python -m code.scripts.check_dataset
-python -m unittest discover -s code/tests -v
-python run.py runner.par_batch --cases 1 --conditions NoMem --agent codex --check --jobs 1
+python -B -m code.scripts.check_dataset
+python -B -m unittest discover -s code/tests -v
+python -B run.py runner.par_batch --cases 1 --conditions NoMem --agent codex --check --jobs 1
+python -B run.py --env-file private.env runner.par_batch --cases 1 --conditions NoMem --agent codex --probe --jobs 1
 ```
 
-Run all four. The final command is only a configuration preview and does not call a model.
+The fifth command requires private configuration; it checks the control endpoint and Codex/provider wiring without running a benchmark case. The first four are read-only or offline. The GitHub Actions workflow runs the offline checks on Python 3.12 and 3.13.
 
-## 3. Commit and push
+## 3. Future updates
 
-After reviewing the staged tree, run:
+Clone the public repository with a normal Git client:
 
-```powershell
-git commit -m "Release MemClarifyBench v1.0"
-git push -u public main
+```bash
+git clone https://github.com/Arthas325/MemClarifyBench-Release.git
+cd MemClarifyBench-Release
 ```
 
-The machine's global Git author currently differs from the publication attribution in `CITATION.cff`. For this commit only, record the public author as:
+Make changes in a branch, regenerate `MANIFEST.json` and `SHA256SUMS.txt`, rerun all checks, then open a pull request or commit to `main` through the account's normal Git authentication. Use the GitHub web editor for a one-file documentation correction.
 
-```powershell
-git -c user.name="Xinyan Hu" -c user.email="<PUBLIC_GITHUB_EMAIL>" commit -m "Release MemClarifyBench v1.0"
-```
+Do not replace `main` history casually: third-party links and release tags refer to existing commits. Make subsequent releases with a new version and tag.
 
-Use the GitHub account's verified or noreply email. Do not expose a private corporate address in public commit metadata unless that is deliberate.
-
-GitHub authenticates HTTPS with a browser sign-in or a fine-grained personal access token. A normal password is not accepted. The push requires the account to have write access to `Arthas325/MemClarifyBench`.
-
-Do not use `git add .` until the first `git status` has been inspected. If Git asks for authentication, use the GitHub browser sign-in or a fine-grained personal access token; never paste a token into a file, commit, issue, or command recorded in the repository. SSH is also supported if the account already has a key.
+A separate repository, [Arthas325/MemClarifyBench](https://github.com/Arthas325/MemClarifyBench), is a SHA-256 test mirror from the initial publication attempt. It is not the recommended release URL: its first pushes exposed a hosted-CI compatibility limitation. Keep it only as a development mirror or delete it after the release is fully archived.
 
 ## 4. Git LFS
 
-The ZIP is about 7 MB, but the unpacked Git tree is about 8 MB. GitHub's per-file limit is far above the largest attachment, so LFS is unnecessary for this release. Do not commit the outer ZIP as a second copy of the dataset. Publish it as a GitHub **Release** asset instead if a downloadable archive is desired.
+The attached files are all far below GitHub's per-file limit, and the whole repository is approximately 96 MB unpacked including its maintained history. LFS is unnecessary. Do not commit the release ZIP into the working tree as a duplicate of the data; attach it to the GitHub Release.
 
-GitHub Release workflow after the commit is pushed:
+## 5. v1.0.0 Release
 
-1. Open **Releases**, select **Draft a new release**.
-2. Tag the release `v1.0.0`; target `main`.
-3. Title it `Memory-Guided Clarification Benchmark v1.0`.
-4. Add a short changelog and cite the dataset card, reproduction guide, and release record.
-5. Attach `release/Memory-Guided-Clarification-Benchmark-v1.0.zip` and its `ARTIFACT_SHA256.json` if an additional archive is needed.
+Create the GitHub Release from tag `v1.0.0`, targeting `main`:
 
-## 5. Repository settings
+- Title: `Memory-Guided Clarification Benchmark v1.0`
+- Body: a short v1.0 summary, dataset card link, reproduction guide link, and SHA-256 digest.
+- Assets: `Memory-Guided-Clarification-Benchmark-v1.0.zip` and `ARTIFACT_SHA256.json`.
 
-- Enable branch protection on `main` after the initial push.
-- The GitHub Actions workflow runs the verifier and tests on Python 3.12 and 3.13 without secrets or network model calls.
+Both assets must remain outside the Git tree. The ZIP checksum must be compared to the value in its sidecar JSON before uploading.
+
+## 6. Repository settings
+
+- Enable branch protection on `main` after the initial release.
 - Add topics such as `benchmark`, `clarification`, `agent-memory`, `office-agents`, and `reproducible-research`.
-- In the repository sidebar, confirm the license label is shown. The mixed dataset/code licensing is explained in [SECURITY_AND_LICENSING.md](SECURITY_AND_LICENSING.md); GitHub may choose a single detected license label, so the README and license files are authoritative.
-- The release already attributes version 1.0 to Xinyan Hu. Add the manuscript citation and repository URL when the public DOI or paper version is available.
+- Confirm that the repository description names the benchmark and version.
+- The mixed dataset/code licensing is explained in [SECURITY_AND_LICENSING.md](SECURITY_AND_LICENSING.md); GitHub may display one detected license label, so the README and license files are authoritative.
+- Add the manuscript citation, DOI, and exact author metadata when those identifiers exist.
 
-## 6. Privacy check
+## 7. Privacy check
 
 The public Git history must not contain a credential. If a secret is accidentally committed and pushed, rotate it first, then remove it from Git history and purge cached GitHub references. Merely deleting the file in a later commit is insufficient. Never include the private `reproduction/source_snapshot/SOURCE_SNAPSHOT.json`, raw model traces, or private deployment configuration.
 
-## 7. Archive the exact release
+The 2026-12-07 candidate audit scanned the public worktree and available history for API-key and token shapes, private service hosts, profile paths, Office external links, malformed Office archives, and text encoding damage. The public tree reports no credential-shaped match. This is a screening result, not proof that every possible sensitive string is absent. The reviewer package retains raw traces with model aliases and one failed-request private host; those traces stay outside the public repository and require controlled reviewer access.
 
-After pushing and verifying the release page, archive the repository through Zenodo or an equivalent DOI service. Cite the resulting repository, dataset DOI, version, and manuscript separately. The benchmark's public evidence boundary is described in [RESULTS.md](RESULTS.md): raw traces are private, so public users verify package integrity and curated evidence, not a full trace-governed rebuild.
+## 8. Archive and cite
+
+After the Release and checks pass, archive the exact repository state through Zenodo or an equivalent DOI service. Cite the repository, dataset DOI, version, and manuscript separately. The benchmark's public evidence boundary is described in [RESULTS.md](RESULTS.md): raw traces are private, so public users verify package integrity and curated evidence, not a full trace-governed rebuild.

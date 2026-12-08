@@ -150,6 +150,9 @@ class LLMMatcher:
             res = self._ask(points, question)
             res["matched_by"] = "llm"
         except Exception as e:
+            # The classifier falls back to a thread-local lexical matcher. Marking the
+            # failed LLM verdict as "llm" would hide that fallback and make a degraded
+            # trace look like a completed semantic comparison.
             return {"indices": [], "confidence": 0.0,
                     "reason": "llm_failed: %s" % str(e)[:120], "matched_by": "llm_error"}
 

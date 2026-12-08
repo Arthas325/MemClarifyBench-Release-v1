@@ -13,7 +13,7 @@ opencode has no `--mcp-config`. The mount must come from `mcp` in the config, an
 
 THE FAILURES THIS FILE ENCODES
 1. `cwd` IS MANDATORY. Without it the local server is spawned in opencode's own cwd, so
-   `python -m experiments.runner.memory.tac_mcp_server` cannot resolve the package and
+   `python -m runner.memory.tac_mcp_server` cannot resolve the package and
    dies at import. opencode then reports only "MCP error -32000: Connection closed" --
    which reads as a protocol problem, not as "your module path is wrong". Measured: with
    `cwd` set the same command reports `connected`, without it `failed`.
@@ -24,13 +24,16 @@ THE FAILURES THIS FILE ENCODES
    shell, and the partition is part of the treatment -- it must be explicit.
 
 Usage:
-    from experiments.runner.memory.opencode_config import build
+    from runner.memory.opencode_config import build
     path = build("/tmp/run_1.json", partition="u_2_oracle-p-c3", k=5, token=TOKEN)
 """
 import json
 import os
 
-REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                    "..", "..", ".."))  # repository/package root
+CODE = os.path.dirname(os.path.abspath(__file__))
+CODE = os.path.abspath(os.path.join(CODE, "..", ".."))
 SERVER_KEY = "tac-memory"
 
 
@@ -48,9 +51,10 @@ def build(path, partition, k=5, token=None, repo=REPO, server_key=SERVER_KEY):
     cfg = {"$schema": "https://opencode.ai/config.json",
            "mcp": {server_key: {
                "type": "local",
-               "command": ["python", "-m", "experiments.runner.memory.tac_mcp_server"],
+               "command": ["python", "-m", "runner.memory.tac_mcp_server"],
                # see failure 1: without this every run silently loses the mount
-               "cwd": repo,
+               "cwd": os.path.join(repo, "code") if os.path.isfile(
+                   os.path.join(repo, "code", "runner", "__init__.py")) else repo,
                "enabled": True,
                "environment": env,
            }}}

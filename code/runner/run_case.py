@@ -21,7 +21,7 @@ from .config import (MAX_TURNS, MAX_QUESTIONS_PER_TURN, RUNS_DIR, SYSTEM_PROMPT,
                      INJECTION_PROMPT, INJECTION_NATIVE, INJECTION_MCP)
 from .data_loader import load_case, stage_attachments, memory_texts
 from .parse_turn import parse_turn
-from .user_sim import build_simulator
+from .user_sim import ReplayRouter, UNDETERMINED_REPLY, build_simulator
 
 
 def get_adapter(name, injection=INJECTION_PROMPT, native_memory_off=None, **kw):
@@ -397,9 +397,9 @@ def run(case_id, agent_name, condition, max_turns=MAX_TURNS, model=None,
         "simulator": {
             "mode": sim_mode,
             "class": type(sim).__name__,
-            # which persona source produced the answers: aligned (one answer per current
-            # atomic point) or legacy (pre-split table). Never let a batch mix them silently.
-            "persona_source": getattr(sim, "persona_source", None),
+            # Answer material is condition-independent: a hit M point uses its P memory,
+            # and a hit I point uses preset_answer. No separate profile is read here.
+            "answer_basis": "M=P_memory;I=preset_answer",
             "model": getattr(getattr(sim, "client", None), "model", None),
         },
         "started_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
@@ -695,6 +695,39 @@ def run(case_id, agent_name, condition, max_turns=MAX_TURNS, model=None,
         print("\n[run] terminated_by=%s  turns=%d" % (terminated_by, trace["n_turns"]))
         print("[run] trace -> %s" % out)
     return trace, out
+
+
+def replay_trace(trace, matcher="llm"):
+    """Rescore a saved trace; never call an agent or simulate user answers.
+
+    The original turn text and final plan are the only behavioural inputs. Router decisions
+    are recovered from the on-disk cache. If an exact decision was never cached, the question
+    is marked `replay_unavailable` instead of receiving an answer the original run never saw.
+    """
+    from copy import deepcopy
+    from .classify import annotate_trace, build_query_matcher, summarize
+
+    trace = deepcopy(trace)
+    case = load_case(trace["case_id"])
+    replay = ReplayRouter(case)
+    for turn in trace.get("turns") or []:
+        for qa in turn.get("qa_pairs") or []:
+            route = qa.get("route")
+            if not route:
+                route = replay.route(trace["case_id"], case["query"],
+                                     case["ambiguity_details"], qa.get("question"))
+                if route.get("routed_by") == "replay_uncached":
+                    qa["answer"] = UNDETERMINED_REPLY
+                    qa["answered_by"] = "replay_unavailable"
+                    qa["sim_error"] = "router_decision_not_available"
+                qa["route"] = route
+    from .llm_match import LLMMatcher
+    prepared = build_query_matcher(
+        case, matcher=matcher, llm=LLMMatcher() if matcher == "llm" else None)
+    annotate_trace(trace, matcher=matcher, prepared=prepared)
+    trace["indicators"] = summarize(trace)
+    trace["rescored"] = True
+    return trace
 
 
 def main():
